@@ -3,127 +3,1521 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧙‍♂️ Новогодний квест в Хогвартсе — Математика ОГЭ</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <title>Новогоднее приключение в Хогвартсе</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Georgia&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 50%, #0f1a3a 100%);
+            min-height: 100vh;
+            color: #e8d5a3;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Снег */
+        .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .snowflake {
+            position: absolute; top: -10px; color: white;
+            animation: fall linear infinite; opacity: 0.8; user-select: none;
+        }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+
+        /* Свечи */
+        .candles-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+        .candle {
+            position: absolute; width: 4px; height: 30px;
+            background: linear-gradient(to bottom, #f5e6c8, #d4a574); border-radius: 2px;
+        }
+        .candle::before {
+            content: ''; position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
+            width: 12px; height: 18px;
+            background: radial-gradient(ellipse at center, #ffeb3b 0%, #ff9800 40%, #ff5722 70%, transparent 100%);
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.3s infinite alternate;
+            box-shadow: 0 0 20px #ff9800, 0 0 40px #ff5722;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 0.85; }
+        }
+
+        /* Canvas для частиц и фейерверков */
+        #particles-canvas, #fireworks-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 50;
+        }
+        #fireworks-canvas { z-index: 4; }
+
+        /* Экраны */
+        .screen {
+            display: none; min-height: 100vh; padding: 20px;
+            position: relative; z-index: 10;
+        }
+        .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        .screen-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            z-index: -1;
+        }
+        .screen-bg::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 26, 0.75);
+        }
+
+        /* Стартовый экран */
+        #start-screen { text-align: center; }
+        #start-screen .screen-bg { background-image: url('большой зал.jpg'); }
+
+        .hogwarts-crest {
+            width: 180px; height: 180px; margin: 0 auto 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .title {
+            font-family: 'Cinzel Decorative', serif; font-size: 3.2em; color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.6); margin-bottom: 20px;
+            letter-spacing: 0.05em; line-height: 1.3;
+        }
+        .subtitle {
+            font-size: 1.3em; color: #e8d5a3; margin-bottom: 40px; max-width: 750px;
+            line-height: 1.9; word-spacing: 0.12em; letter-spacing: 0.02em; padding: 0 20px;
+        }
+        .dumbledore-letter {
+            background: linear-gradient(135deg, #f4e4bc 0%, #d4b896 100%); color: #3a2a1a;
+            padding: 25px 35px; border-radius: 5px; max-width: 650px; margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-style: italic; font-size: 1.1em;
+            line-height: 1.8; word-spacing: 0.1em; position: relative; border: 2px solid #8b6914;
+        }
+        .dumbledore-letter::before {
+            content: '📜'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
+            font-size: 2em; background: #0a0a1a; padding: 0 10px;
+        }
+        .dumbledore-letter strong { color: #8b0000; font-style: normal; }
+
+        .btn {
+            background: linear-gradient(135deg, #8b0000 0%, #5c0000 100%); color: #d4af37;
+            border: 2px solid #d4af37; padding: 16px 40px; font-size: 1.2em;
+            font-family: 'Cinzel', serif; cursor: pointer; border-radius: 5px;
+            transition: all 0.3s; text-transform: uppercase; letter-spacing: 2px;
+            word-spacing: 0.1em; font-weight: 600;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #a00000 0%, #700000 100%);
+            transform: scale(1.05); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+        .btn:disabled { background: #333; border-color: #666; color: #666; cursor: not-allowed; transform: none; }
+        .btn-small { padding: 10px 22px; font-size: 1em; }
+
+        /* Карта */
+        #map-screen { padding: 30px 20px; align-items: stretch; }
+        #map-screen .screen-bg { background-image: url('карта хогварца.jpg'); }
+
+        .map-header { text-align: center; margin-bottom: 30px; position: relative; z-index: 2; }
+        .map-title {
+            font-family: 'Cinzel Decorative', serif; font-size: 2.5em; color: #d4af37;
+            letter-spacing: 0.05em; margin-bottom: 10px; text-shadow: 0 0 15px rgba(0,0,0,0.8);
+        }
+        .map-subtitle {
+            font-size: 1.1em; color: #e8d5a3; word-spacing: 0.1em;
+            text-shadow: 0 0 10px rgba(0,0,0,0.9);
+        }
+
+        .map-container {
+            position: relative; max-width: 1300px; margin: 0 auto; width: 100%; z-index: 2;
+        }
+        .map-path-svg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .path-line {
+            stroke: #d4af37; stroke-width: 3; fill: none;
+            stroke-dasharray: 8, 6; opacity: 0.5;
+        }
+        .path-line.completed { stroke: #00cc66; opacity: 0.8; stroke-dasharray: none; }
+        .path-line.current { stroke: #ff6b6b; opacity: 1; stroke-dasharray: none; animation: pathPulse 1.5s infinite; }
+        @keyframes pathPulse {
+            0%, 100% { stroke-opacity: 1; stroke-width: 3; }
+            50% { stroke-opacity: 0.5; stroke-width: 5; }
+        }
+
+        .locations-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px; position: relative; z-index: 2;
+        }
+
+        .location-card {
+            background: rgba(20, 20, 40, 0.88); border: 3px solid #d4af37; border-radius: 12px;
+            padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s;
+            position: relative; overflow: hidden; min-height: 260px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .location-card:hover:not(.locked):not(.completed) {
+            transform: translateY(-8px); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+            border-color: #ffd700;
+        }
+        .location-card.locked { opacity: 0.4; cursor: not-allowed; border-color: #555; filter: grayscale(0.7); }
+        .location-card.completed { border-color: #00cc66; background: rgba(0, 204, 102, 0.15); }
+        .location-card.current { border-color: #ff6b6b; animation: pulse-border 2s infinite; }
+        @keyframes pulse-border {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+        }
+
+        .location-icon { width: 110px; height: 110px; margin-bottom: 15px; }
+        .location-icon svg { width: 100%; height: 100%; }
+        .location-name {
+            font-family: 'Cinzel', serif; font-size: 1.3em; font-weight: bold;
+            margin-bottom: 10px; color: #d4af37; letter-spacing: 0.03em;
+        }
+        .location-task-num { font-size: 0.95em; color: #a0a0a0; margin-bottom: 10px; }
+        .location-status { font-size: 1em; color: #c0c0c0; word-spacing: 0.08em; }
+        .lock-icon {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 3em; color: #666; text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        /* Анимация открытия двери */
+        .door-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95); z-index: 300;
+            align-items: center; justify-content: center; flex-direction: column;
+        }
+        .door-overlay.show { display: flex; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .door-container {
+            position: relative; width: 280px; height: 400px; perspective: 1000px;
+        }
+        .door-frame {
+            position: absolute; width: 100%; height: 100%;
+            border: 8px solid #8b6914; border-radius: 140px 140px 0 0;
+            background: linear-gradient(135deg, #2a1a0a, #1a0a00);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(0,0,0,0.8);
+        }
+        .door {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #4a2a0a, #2a1505);
+            border-radius: 140px 140px 0 0;
+            transform-origin: left center;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .door.open { transform: rotateY(-110deg); }
+        .door-handle {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            width: 20px; height: 20px; background: #d4af37; border-radius: 50%;
+            box-shadow: 0 0 10px #d4af37;
+        }
+        .door-glow {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border-radius: 140px 140px 0 0;
+            background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.8) 0%, transparent 70%);
+            opacity: 0; transition: opacity 0.5s;
+        }
+        .door-glow.show { opacity: 1; animation: glowPulse 1s infinite; }
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .door-text {
+            font-family: 'Cinzel Decorative', serif; font-size: 2em; color: #d4af37;
+            margin-top: 30px; text-align: center; letter-spacing: 0.05em;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+        }
+
+        /* Экран задания */
+        #task-screen { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        #task-screen .screen-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
+        #task-screen .screen-bg::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 26, 0.82);
+        }
+
+        .task-container {
+            background: rgba(15, 15, 35, 0.92); border: 3px solid #d4af37; border-radius: 15px;
+            padding: 35px; width: 100%; box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+            position: relative; z-index: 2;
+        }
+        .task-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; padding-bottom: 18px; border-bottom: 2px solid #d4af37;
+            flex-wrap: wrap; gap: 10px;
+        }
+        .task-location {
+            font-family: 'Cinzel', serif; font-size: 1.7em; color: #d4af37; letter-spacing: 0.04em;
+        }
+        .task-number {
+            background: linear-gradient(135deg, #8b0000, #5c0000); padding: 8px 18px;
+            border-radius: 5px; font-size: 1em; font-family: 'Cinzel', serif;
+            letter-spacing: 0.05em; border: 1px solid #d4af37;
+        }
+
+        .task-scene {
+            background: rgba(0, 0, 0, 0.4); border: 2px solid #8b6914; border-radius: 10px;
+            padding: 20px; margin-bottom: 25px; font-size: 1.1em; line-height: 1.7;
+            color: #c0b080; font-style: italic; word-spacing: 0.1em;
+        }
+        .task-scene::before { content: '🕯️ '; }
+
+        .task-text {
+            font-size: 1.35em; line-height: 1.9; margin-bottom: 25px;
+            color: #f0e6d2; word-spacing: 0.12em; letter-spacing: 0.02em;
+        }
+
+        .answer-input {
+            width: 100%; padding: 16px; font-size: 1.3em; font-family: Georgia, serif;
+            background: rgba(255, 255, 255, 0.08); border: 2px solid #d4af37; border-radius: 5px;
+            color: #d4af37; margin-bottom: 18px; letter-spacing: 0.05em;
+        }
+        .answer-input:focus {
+            outline: none; border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); background: rgba(255, 255, 255, 0.12);
+        }
+
+        .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .choice-btn {
+            background: rgba(139, 0, 0, 0.3); color: #e8d5a3; border: 2px solid #d4af37;
+            padding: 14px 20px; font-size: 1.15em; font-family: Georgia, serif;
+            cursor: pointer; border-radius: 5px; transition: all 0.3s; word-spacing: 0.08em;
+        }
+        .choice-btn:hover {
+            background: rgba(139, 0, 0, 0.6); transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        .choice-btn.selected {
+            background: rgba(212, 175, 55, 0.4); border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .task-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; }
+
+        .hint-button {
+            background: linear-gradient(135deg, #4a0080, #2d004d); color: #d4af37;
+            border: 2px solid #d4af37; padding: 12px 25px; font-size: 1.05em;
+            font-family: 'Cinzel', serif; cursor: pointer; border-radius: 5px;
+            transition: all 0.3s; letter-spacing: 0.04em;
+        }
+        .hint-button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #6000a0, #400070);
+            transform: scale(1.03); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        .hint-button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        .dumbledore-hint-btn { background: linear-gradient(135deg, #1a4a8a, #0a2a5a); position: relative; }
+        .dumbledore-hint-btn:hover:not(:disabled) { background: linear-gradient(135deg, #2a5a9a, #1a3a6a); }
+        .hint-count {
+            background: #d4af37; color: #000; padding: 2px 8px; border-radius: 10px;
+            font-size: 0.85em; margin-left: 8px; font-weight: bold;
+        }
+
+        .feedback {
+            padding: 16px; border-radius: 8px; margin-top: 18px; font-size: 1.2em;
+            display: none; line-height: 1.7; word-spacing: 0.1em;
+        }
+        .feedback.success {
+            background: rgba(0, 204, 102, 0.2); border: 2px solid #00cc66;
+            color: #90ee90; display: block;
+        }
+        .feedback.error {
+            background: rgba(255, 50, 50, 0.2); border: 2px solid #ff3333;
+            color: #ff9999; display: block;
+        }
+
+        .reward {
+            margin-top: 20px; padding: 22px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(139, 105, 20, 0.25));
+            border: 2px solid #d4af37; border-radius: 10px; display: none; text-align: center;
+        }
+        .reward.show { display: block; animation: slideIn 0.6s; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .reward-title {
+            font-family: 'Cinzel Decorative', serif; font-size: 1.5em; color: #d4af37;
+            margin-bottom: 12px; letter-spacing: 0.04em;
+        }
+        .reward-image {
+            width: 180px; height: 180px; margin: 15px auto; border-radius: 10px;
+            border: 3px solid #d4af37; box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            object-fit: cover; background: rgba(0,0,0,0.4);
+        }
+        .reward-text { font-size: 1.3em; color: #f0e6d2; word-spacing: 0.12em; }
+        .reward-points {
+            font-family: 'Cinzel', serif; color: #ffd700; font-size: 1.2em;
+            margin-top: 10px; letter-spacing: 0.05em;
+        }
+
+        /* Модальные окна */
+        .overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.75); z-index: 150;
+        }
+        .overlay.show { display: block; }
+
+        .hint-modal, .dumbledore-modal, .achievement-modal {
+            display: none; position: fixed; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border: 3px solid #d4af37; border-radius: 15px; padding: 35px;
+            max-width: 600px; width: 90%; z-index: 200;
+        }
+        .hint-modal { background: linear-gradient(135deg, #1a1a3e, #0a0a2e); box-shadow: 0 0 60px rgba(212, 175, 55, 0.6); }
+        .hint-modal.show, .dumbledore-modal.show, .achievement-modal.show { display: block; animation: modalSlide 0.4s; }
+        @keyframes modalSlide { from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+
+        .dumbledore-modal { background: linear-gradient(135deg, #1a3a6a, #0a1a3a); border-color: #6ab0ff; box-shadow: 0 0 60px rgba(106, 176, 255, 0.6); }
+        .achievement-modal { background: linear-gradient(135deg, #3a1a0a, #1a0a00); border-color: #ffd700; box-shadow: 0 0 60px rgba(255, 215, 0, 0.6); text-align: center; }
+
+        .hint-modal-title, .achievement-title {
+            font-family: 'Cinzel Decorative', serif; font-size: 1.7em; color: #d4af37;
+            margin-bottom: 18px; text-align: center; letter-spacing: 0.04em;
+        }
+        .hint-question {
+            font-size: 1.25em; line-height: 1.7; color: #f0e6d2; margin-bottom: 18px;
+            word-spacing: 0.12em; text-align: center; padding: 15px;
+            background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid #8b6914;
+        }
+        .hint-input {
+            width: 100%; padding: 14px; font-size: 1.2em; font-family: Georgia, serif;
+            background: rgba(255, 255, 255, 0.08); border: 2px solid #d4af37; border-radius: 5px;
+            color: #d4af37; margin-bottom: 15px; letter-spacing: 0.05em;
+        }
+        .hint-input:focus { outline: none; border-color: #ffd700; }
+        .hint-reveal {
+            display: none; padding: 18px; background: rgba(212, 175, 55, 0.2);
+            border: 2px solid #d4af37; border-radius: 10px; margin-top: 18px;
+            font-size: 1.2em; line-height: 1.8; color: #f0e6d2; word-spacing: 0.12em;
+        }
+        .hint-reveal.show { display: block; animation: slideIn 0.5s; }
+        .close-modal {
+            position: absolute; top: 12px; right: 12px; background: #8b0000;
+            border: 2px solid #d4af37; color: #d4af37; width: 35px; height: 35px;
+            border-radius: 50%; cursor: pointer; font-size: 1.2em;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+        }
+        .close-modal:hover { background: #a00000; transform: scale(1.1); }
+
+        .dumbledore-avatar { font-size: 4em; text-align: center; margin-bottom: 15px; }
+        .dumbledore-text {
+            font-size: 1.2em; line-height: 1.8; color: #f0e6d2;
+            word-spacing: 0.12em; font-style: italic; text-align: center;
+        }
+
+        .achievement-icon { font-size: 5em; margin: 15px 0; animation: achievementPop 0.8s; }
+        @keyframes achievementPop {
+            0% { transform: scale(0) rotate(-180deg); }
+            60% { transform: scale(1.3) rotate(10deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+        .achievement-name {
+            font-family: 'Cinzel Decorative', serif; font-size: 1.8em; color: #ffd700;
+            margin-bottom: 10px; letter-spacing: 0.05em;
+        }
+        .achievement-desc { font-size: 1.15em; color: #f0e6d2; word-spacing: 0.1em; line-height: 1.6; }
+
+        /* Инвентарь */
+        .inventory {
+            position: fixed; top: 20px; right: 20px;
+            background: rgba(10, 10, 30, 0.95); border: 2px solid #d4af37;
+            border-radius: 12px; padding: 15px; z-index: 100; max-width: 260px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .inventory-title {
+            font-family: 'Cinzel', serif; font-size: 1.15em; margin-bottom: 10px;
+            text-align: center; border-bottom: 1px solid #d4af37;
+            padding-bottom: 8px; letter-spacing: 0.05em; color: #d4af37;
+        }
+        .inventory-items { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 45px; }
+        .inventory-item {
+            width: 55px; height: 55px; background: rgba(212, 175, 55, 0.25);
+            border: 1px solid #d4af37; border-radius: 6px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: help; position: relative; transition: transform 0.2s; overflow: hidden;
+        }
+        .inventory-item:hover { transform: scale(1.15); }
+        .inventory-item img { width: 100%; height: 100%; object-fit: cover; }
+        .inventory-item:hover::after {
+            content: attr(data-name); position: absolute; bottom: -38px; left: 50%;
+            transform: translateX(-50%); background: rgba(0, 0, 0, 0.95);
+            padding: 5px 10px; border-radius: 5px; font-size: 0.75em; white-space: nowrap;
+            z-index: 101; font-family: Georgia, serif; color: #e8d5a3; border: 1px solid #d4af37;
+        }
+        .inventory-empty { color: #666; font-size: 0.9em; font-style: italic; text-align: center; width: 100%; }
+
+        /* Статус бар */
+        .status-bar {
+            position: fixed; top: 20px; left: 20px;
+            background: rgba(10, 10, 30, 0.95); border: 2px solid #d4af37;
+            border-radius: 12px; padding: 12px 18px; z-index: 100;
+            font-family: 'Cinzel', serif; font-size: 1em; color: #d4af37;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5); min-width: 220px;
+        }
+        .status-bar div { margin: 4px 0; word-spacing: 0.08em; }
+        .progress-bar-container {
+            width: 100%; height: 12px; background: rgba(0,0,0,0.5);
+            border-radius: 6px; margin-top: 8px; overflow: hidden; border: 1px solid #d4af37;
+        }
+        .progress-bar-fill {
+            height: 100%; background: linear-gradient(90deg, #d4af37, #ffd700, #ffed4e);
+            border-radius: 6px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+        }
+        .score-display {
+            font-family: 'Cinzel Decorative', serif; font-size: 1.3em;
+            color: #ffd700; text-align: center; margin-top: 6px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .back-btn {
+            position: fixed; bottom: 20px; left: 20px;
+            background: rgba(10, 10, 30, 0.95); border: 2px solid #d4af37;
+            color: #d4af37; padding: 12px 22px; border-radius: 5px;
+            cursor: pointer; font-family: 'Cinzel', serif; z-index: 100;
+            font-size: 1em; letter-spacing: 0.04em; transition: all 0.3s;
+        }
+        .back-btn:hover { background: rgba(139, 0, 0, 0.95); transform: scale(1.05); }
+
+        /* Финальный экран */
+        #final-screen { text-align: center; }
+        #final-screen .screen-bg { background-image: url('парадный зал.jpg'); }
+        .final-title {
+            font-family: 'Cinzel Decorative', serif; font-size: 3.2em; color: #d4af37;
+            margin-bottom: 30px; animation: glow 2s ease-in-out infinite alternate;
+            letter-spacing: 0.05em; text-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+            position: relative; z-index: 2;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            to { text-shadow: 0 0 40px rgba(212, 175, 55, 0.9), 0 0 60px rgba(255, 215, 0, 0.5); }
+        }
+        .final-message {
+            font-size: 1.35em; line-height: 2; max-width: 800px; margin: 0 auto 35px;
+            color: #f0e6d2; word-spacing: 0.13em; letter-spacing: 0.02em; padding: 0 20px;
+            position: relative; z-index: 2;
+        }
+        .final-message p { margin-bottom: 18px; }
+        .final-stats {
+            display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+            margin: 25px auto; padding: 20px; background: rgba(0,0,0,0.5);
+            border-radius: 15px; border: 2px solid #d4af37; max-width: 700px;
+            position: relative; z-index: 2;
+        }
+        .final-stat {
+            text-align: center; font-family: 'Cinzel', serif;
+        }
+        .final-stat-value {
+            font-family: 'Cinzel Decorative', serif; font-size: 2.5em; color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        .final-stat-label { font-size: 1em; color: #e8d5a3; margin-top: 5px; word-spacing: 0.08em; }
+
+        .final-artifacts {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 15px;
+            margin: 30px auto; padding: 25px; background: rgba(0,0,0,0.5);
+            border-radius: 15px; border: 2px solid #d4af37; max-width: 800px;
+            position: relative; z-index: 2;
+        }
+        .final-artifact {
+            width: 100px; height: 100px; border-radius: 10px; border: 2px solid #d4af37;
+            overflow: hidden; animation: float 2s ease-in-out infinite;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); cursor: help; position: relative;
+        }
+        .final-artifact img { width: 100%; height: 100%; object-fit: cover; }
+        .final-artifact:hover::after {
+            content: attr(data-name); position: absolute; bottom: -30px; left: 50%;
+            transform: translateX(-50%); background: rgba(0, 0, 0, 0.95);
+            padding: 5px 10px; border-radius: 5px; font-size: 0.8em; white-space: nowrap;
+            color: #e8d5a3; border: 1px solid #d4af37;
+        }
+        .final-artifact:nth-child(2) { animation-delay: 0.2s; }
+        .final-artifact:nth-child(3) { animation-delay: 0.4s; }
+        .final-artifact:nth-child(4) { animation-delay: 0.6s; }
+        .final-artifact:nth-child(5) { animation-delay: 0.8s; }
+
+        /* Уведомление о достижениях */
+        .achievement-toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: linear-gradient(135deg, #3a1a0a, #1a0a00);
+            border: 3px solid #ffd700; border-radius: 12px; padding: 15px 25px;
+            z-index: 400; display: none; align-items: center; gap: 15px;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+            animation: toastSlide 0.5s;
+        }
+        .achievement-toast.show { display: flex; }
+        @keyframes toastSlide {
+            from { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+        .toast-icon { font-size: 2.5em; }
+        .toast-content { text-align: left; }
+        .toast-title { font-family: 'Cinzel Decorative', serif; color: #ffd700; font-size: 1.1em; letter-spacing: 0.04em; }
+        .toast-name { color: #e8d5a3; font-size: 0.95em; word-spacing: 0.08em; }
+
+        @media (max-width: 768px) {
+            .title { font-size: 2em; }
+            .map-title { font-size: 1.8em; }
+            .locations-grid { grid-template-columns: 1fr; }
+            .task-container { padding: 20px; }
+            .task-location { font-size: 1.3em; }
+            .task-text { font-size: 1.15em; }
+            .subtitle, .final-message { font-size: 1.1em; }
+            .inventory { max-width: 200px; top: 10px; right: 10px; padding: 10px; }
+            .status-bar { top: 10px; left: 10px; padding: 8px 12px; font-size: 0.85em; min-width: 180px; }
+            .hogwarts-crest { width: 130px; height: 130px; }
+            .final-artifact { width: 70px; height: 70px; }
+            .door-container { width: 220px; height: 320px; }
+        }
+    </style>
 </head>
 <body>
-    <!-- Снежинки -->
-    <div id="snowflakes"></div>
+    <div class="snow" id="snow"></div>
+    <div class="candles-container" id="candles"></div>
+    <canvas id="particles-canvas"></canvas>
+    <canvas id="fireworks-canvas"></canvas>
 
-    <!-- Гирлянда -->
-    <div id="garland"></div>
-
-    <div id="app">
-        <!-- Стартовый экран -->
-        <div id="start-screen" class="screen active">
-            <div class="start-content">
-                <div class="hogwarts-crest">🏰</div>
-                <h1 class="title-main">Новогодний Квест</h1>
-                <h2 class="title-sub">в Хогвартсе</h2>
-                <div class="divider">✨ ⭐ ✨</div>
-                <p class="story-text">
-                    Тёмные силы украли новогодние артефакты Хогвартса!<br>
-                    Только настоящий волшебник, владеющий магией чисел,<br>
-                    сможет вернуть их и спасти Новый год!
-                </p>
-                <div class="start-info">
-                    <p>📚 Повторение математики ОГЭ (задания 6–19)</p>
-                    <p>🎯 10 локаций • 🔑 Ключи и артефакты • 💡 Подсказки Дамблдора</p>
-                </div>
-                <button id="btn-start" class="btn-magic" onclick="startGame()">
-                    ✨ Начать приключение ✨
-                </button>
-            </div>
-        </div>
-
-        <!-- Экран карты -->
-        <div id="map-screen" class="screen">
-            <div class="map-header">
-                <h2 class="map-title">🗺️ Карта Хогвартса</h2>
-                <div class="dumbledore-hints">
-                    💡 Подсказки Дамблдора: <span id="hints-count">3</span>
-                </div>
-            </div>
-            <div class="map-container">
-                <div id="map-locations"></div>
-                <svg id="map-lines" class="map-svg"></svg>
-            </div>
-            <div id="inventory-panel" class="inventory-panel">
-                <h3>🎒 Инвентарь</h3>
-                <div id="inventory-items" class="inventory-items"></div>
-            </div>
-        </div>
-
-        <!-- Экран задания -->
-        <div id="task-screen" class="screen">
-            <div class="task-container">
-                <div class="task-location-header">
-                    <span id="task-location-icon"></span>
-                    <span id="task-location-name"></span>
-                </div>
-                <div class="task-card" id="task-card">
-                    <div class="task-badge" id="task-badge"></div>
-                    <div class="task-oge-num" id="task-oge-num"></div>
-                    <div class="task-question" id="task-question"></div>
-                    <div id="task-options" class="task-options"></div>
-                    <div id="task-input-area" class="task-input-area" style="display:none;">
-                        <input type="text" id="task-input" class="task-input" placeholder="Введите ответ...">
-                        <button class="btn-check" onclick="checkInputAnswer()">Проверить</button>
-                    </div>
-                    <div id="task-feedback" class="task-feedback"></div>
-                    <div id="task-hint-area" class="task-hint-area" style="display:none;">
-                        <button class="btn-hint" id="btn-use-hint" onclick="useHint()">💡 Использовать подсказку</button>
-                        <div id="hint-text" class="hint-text" style="display:none;"></div>
-                    </div>
-                    <div id="task-dumbledore-area" class="task-dumbledore-area" style="display:none;">
-                        <button class="btn-dumbledore" onclick="useDumbledoreHint()">🧙‍♂️ Попросить подсказку у Дамблдора</button>
-                        <div id="dumbledore-hint-text" class="dumbledore-hint-text" style="display:none;"></div>
-                    </div>
-                </div>
-                <div id="task-nav" class="task-nav"></div>
-            </div>
-        </div>
-
-        <!-- Экран награды -->
-        <div id="reward-screen" class="screen">
-            <div class="reward-container">
-                <div class="reward-icon" id="reward-icon"></div>
-                <h2 class="reward-title" id="reward-title"></h2>
-                <p class="reward-text" id="reward-text"></p>
-                <button class="btn-magic" onclick="returnToMap()">🗺️ Вернуться к карте</button>
-            </div>
-        </div>
-
-        <!-- Финальный экран -->
-        <div id="final-screen" class="screen">
-            <div class="final-content">
-                <div class="final-fireworks">🎆✨🎆</div>
-                <h1 class="final-title">🎄 Поздравляем! 🎄</h1>
-                <h2 class="final-subtitle">Квест пройден!</h2>
-                <div class="final-tree">🎄</div>
-                <div class="final-message">
-                    <p>Ты доказал, что настоящий волшебник — это не только тот, кто владеет магией палочки, но и тот, кто дружит с <strong>математикой</strong>!</p>
-                    <br>
-                    <p>Все новогодние артефакты возвращены, и праздник состоится! 🌟</p>
-                    <br>
-                    <p class="final-wishes-title">Пусть Новый год принесёт тебе:</p>
-                    <ul class="final-wishes">
-                        <li>✨ Отличные оценки и лёгкую учёбу</li>
-                        <li>🧙‍♂️ Смелость покорять новые вершины</li>
-                        <li>🤝 Верных друзей, как у Гарри</li>
-                        <li>📚 Любознательность Гермионы</li>
-                        <li>💪 Мужество Рона</li>
-                        <li>🎯 И немного настоящего волшебства каждый день!</li>
-                    </ul>
-                    <br>
-                    <p class="final-big-text">🎆 С Новым годом! 🎆</p>
-                </div>
-                <button class="btn-magic" onclick="restartGame()">🔄 Пройти ещё раз</button>
-            </div>
+    <!-- Уведомление о достижении -->
+    <div class="achievement-toast" id="achievement-toast">
+        <div class="toast-icon" id="toast-icon">🏆</div>
+        <div class="toast-content">
+            <div class="toast-title">🎉 ДОСТИЖЕНИЕ!</div>
+            <div class="toast-name" id="toast-name"></div>
         </div>
     </div>
 
-    <script type="module" src="script.js"></script>
+    <!-- Статус бар -->
+    <div class="status-bar" id="status-bar" style="display: none;">
+        <div>📍 Локация: <span id="status-location">—</span></div>
+        <div>🎯 Заданий: <span id="status-progress">0</span>/10</div>
+        <div>🔮 Подсказки Дамблдора: <span id="status-hints">2</span></div>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="score-display">⭐ <span id="score-value">0</span> очков</div>
+    </div>
+
+    <!-- Инвентарь -->
+    <div class="inventory" id="inventory" style="display: none;">
+        <div class="inventory-title">🎒 Инвентарь</div>
+        <div class="inventory-items" id="inventory-items">
+            <div class="inventory-empty">Пусто</div>
+        </div>
+    </div>
+
+    <!-- Кнопка назад -->
+    <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта Хогвартса</button>
+
+    <!-- Анимация открытия двери -->
+    <div class="door-overlay" id="door-overlay">
+        <div class="door-container">
+            <div class="door-frame">
+                <div class="door-glow" id="door-glow"></div>
+                <div class="door" id="door">
+                    <div class="door-handle"></div>
+                </div>
+            </div>
+        </div>
+        <div class="door-text" id="door-text">Открываем дверь...</div>
+    </div>
+
+    <!-- Стартовый экран -->
+    <div class="screen active" id="start-screen">
+        <div class="screen-bg"></div>
+        <div class="hogwarts-crest">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="100" r="95" fill="#1a1a2e" stroke="#d4af37" stroke-width="4"/>
+                <path d="M100,20 L100,180 M20,100 L180,100" stroke="#d4af37" stroke-width="2" opacity="0.5"/>
+                <text x="100" y="70" font-size="50" text-anchor="middle" fill="#d4af37" font-family="serif" font-weight="bold">H</text>
+                <text x="100" y="130" font-size="18" text-anchor="middle" fill="#d4af37" font-family="serif">DRACO</text>
+                <text x="100" y="150" font-size="14" text-anchor="middle" fill="#d4af37" font-family="serif">DORMIENS</text>
+                <text x="100" y="170" font-size="14" text-anchor="middle" fill="#d4af37" font-family="serif">NUMQUAM</text>
+                <circle cx="100" cy="100" r="85" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.4"/>
+            </svg>
+        </div>
+        <h1 class="title">Новогоднее приключение<br>в Хогвартсе</h1>
+        <div class="dumbledore-letter">
+            <strong>Дорогой ученик!</strong><br><br>
+            Накануне Нового года тёмные силы похитили <strong>9 новогодних артефактов</strong>, без которых праздник в Хогвартсе не наступит. Большой Зал замер, ёлка погасла, а Дед Мороз застрял где-то между платформой 9¾ и Диагон-аллеей.<br><br>
+            Пройди через все локации замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
+            <em>С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</em>
+        </div>
+        <button class="btn" onclick="startQuest()">🗺️ Взять карту и начать</button>
+    </div>
+
+    <!-- Карта Хогвартса -->
+    <div class="screen" id="map-screen">
+        <div class="screen-bg"></div>
+        <div class="map-header">
+            <h2 class="map-title">🗺️ Карта Хогвартса</h2>
+            <p class="map-subtitle">Выбери локацию и реши магическое задание, чтобы получить артефакт</p>
+        </div>
+        <div class="map-container">
+            <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
+            <div class="locations-grid" id="locations-grid"></div>
+        </div>
+    </div>
+
+    <!-- Экран задания -->
+    <div class="screen" id="task-screen">
+        <div class="screen-bg" id="task-bg"></div>
+        <div class="task-container">
+            <div class="task-header">
+                <div class="task-location" id="task-location"></div>
+                <div class="task-number" id="task-number"></div>
+            </div>
+            <div class="task-scene" id="task-scene"></div>
+            <div class="task-text" id="task-text"></div>
+            <div id="answer-area"></div>
+            <div class="task-actions">
+                <button class="btn" id="check-btn" onclick="checkAnswer()">✨ Проверить заклинание</button>
+                <button class="hint-button" onclick="showHintModal()">💡 Подсказка (решить пример)</button>
+                <button class="hint-button dumbledore-hint-btn" id="dumbledore-btn" onclick="showDumbledoreHint()">
+                    🧙‍♂️ Помощь Дамблдора<span class="hint-count" id="dumbledore-count">2</span>
+                </button>
+            </div>
+            <div class="feedback" id="feedback"></div>
+            <div class="reward" id="reward"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно подсказки -->
+    <div class="overlay" id="overlay"></div>
+    <div class="hint-modal" id="hint-modal">
+        <button class="close-modal" onclick="closeHintModal()">✕</button>
+        <h3 class="hint-modal-title">🔮 Магический вопрос</h3>
+        <p class="hint-question" id="hint-question"></p>
+        <input type="text" class="hint-input" id="hint-input" placeholder="Введите ответ...">
+        <button class="btn btn-small" onclick="checkHintAnswer()">Проверить</button>
+        <div class="hint-reveal" id="hint-reveal"></div>
+    </div>
+
+    <!-- Модальное окно Дамблдора -->
+    <div class="overlay" id="dumbledore-overlay"></div>
+    <div class="dumbledore-modal" id="dumbledore-modal">
+        <button class="close-modal" onclick="closeDumbledoreModal()">✕</button>
+        <div class="dumbledore-avatar">🧙‍♂️</div>
+        <p class="dumbledore-text" id="dumbledore-text"></p>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-small" onclick="closeDumbledoreModal()">Благодарю, профессор!</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно достижения -->
+    <div class="overlay" id="achievement-overlay"></div>
+    <div class="achievement-modal" id="achievement-modal">
+        <button class="close-modal" onclick="closeAchievementModal()">✕</button>
+        <div class="achievement-icon" id="achievement-icon">🏆</div>
+        <div class="achievement-name" id="achievement-name"></div>
+        <div class="achievement-desc" id="achievement-desc"></div>
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn btn-small" onclick="closeAchievementModal()">Продолжить</button>
+        </div>
+    </div>
+
+    <!-- Финальный экран -->
+    <div class="screen" id="final-screen">
+        <div class="screen-bg"></div>
+        <h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
+        <div class="final-stats" id="final-stats"></div>
+        <div class="final-artifacts" id="final-artifacts"></div>
+        <div class="final-message">
+            <p>Ты собрал все <strong>9 новогодних артефактов</strong> и спас праздник в Хогвартсе! 🎄</p>
+            <p>Настоящая магия — это не палочка и не заклинания, а твоё умение мыслить логически и не сдаваться перед трудностями.</p>
+            <p><strong>С Новым 2027 годом! ✨🎆</strong></p>
+            <p>Пусть в новом году твои нейронные связи работают быстрее, чем «Молния», а любые задачи — от школьных до жизненных — щёлкаются как орешки (или открываются как «Алохомора»).</p>
+            <p>Желаю крутых оценок на ОГЭ, верных друзей рядом, времени на любимые хобби и никаких «хвостов». Помни: ты уже волшебник — просто иногда нужно чуть больше практики в математике. 🦉</p>
+            <p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
+        </div>
+        <button class="btn" onclick="location.reload()">🔄 Пройти ещё раз</button>
+    </div>
+
+    <script>
+        // ====== ПУТИ К КАРТИНКАМ ======
+        const IMG_PATH = '';
+        const locationImages = {
+            greatHall: IMG_PATH + 'большой зал.jpg',
+            map: IMG_PATH + 'карта хогварца.jpg',
+            library: IMG_PATH + 'библиотека.jpg',
+            greenhouse: IMG_PATH + 'оранжерея.jpg',
+            potions: IMG_PATH + 'класс зельеварения.jpg',
+            astronomy: IMG_PATH + 'башня астрономии.jpg',
+            predictions: IMG_PATH + 'комната предсказаний.jpg',
+            forest: IMG_PATH + 'запретный лес.jpg',
+            requirements: IMG_PATH + 'комната требований.jpg',
+            basement: IMG_PATH + 'подвал.jpg',
+            paradeHall: IMG_PATH + 'парадный зал.jpg'
+        };
+        const itemImages = {
+            map: IMG_PATH + 'карта хогварца.jpg',
+            key: IMG_PATH + 'ключ.jpg',
+            branch: IMG_PATH + 'ветка.jpg',
+            invisibility: IMG_PATH + 'зелье невидимости.jpg',
+            compass: IMG_PATH + 'звёздный компас.jpg',
+            crystalBall: IMG_PATH + 'хрустальный шар.jpg',
+            staff: IMG_PATH + 'волшебный посох.jpg',
+            basementKey: IMG_PATH + 'ключ от подвала.jpg',
+            stone: IMG_PATH + 'философский камень.jpg',
+            star: IMG_PATH + 'новогодняя звезда.jpg'
+        };
+
+        // ====== SVG ИКОНКИ ЛОКАЦИЙ ======
+        const locationIcons = {
+            greatHall: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a0a" stroke="#d4af37" stroke-width="3"/><rect x="40" y="110" width="120" height="50" fill="#8b0000" opacity="0.7" rx="3"/><path d="M50,110 L50,80 L100,60 L150,80 L150,110" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="70" cy="95" r="4" fill="#ffd700"/><circle cx="100" cy="85" r="4" fill="#ffd700"/><circle cx="130" cy="95" r="4" fill="#ffd700"/><line x1="70" y1="99" x2="70" y2="110" stroke="#d4af37" stroke-width="1.5"/><line x1="100" y1="89" x2="100" y2="110" stroke="#d4af37" stroke-width="1.5"/><line x1="130" y1="99" x2="130" y2="110" stroke="#d4af37" stroke-width="1.5"/></svg>`,
+            library: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#2a1810" stroke="#8b4513" stroke-width="3"/><rect x="45" y="70" width="25" height="70" fill="#8b0000" rx="2"/><rect x="75" y="60" width="25" height="80" fill="#006400" rx="2"/><rect x="105" y="75" width="25" height="65" fill="#00008b" rx="2"/><rect x="135" y="65" width="25" height="75" fill="#4b0082" rx="2"/><line x1="50" y1="85" x2="65" y2="85" stroke="#d4af37" stroke-width="1"/><line x1="80" y1="80" x2="95" y2="80" stroke="#d4af37" stroke-width="1"/><line x1="110" y1="90" x2="125" y2="90" stroke="#d4af37" stroke-width="1"/><line x1="140" y1="85" x2="155" y2="85" stroke="#d4af37" stroke-width="1"/></svg>`,
+            greenhouse: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a2a1a" stroke="#00cc66" stroke-width="3"/><path d="M60,140 Q60,80 100,70 Q140,80 140,140 Z" fill="#006400" opacity="0.6"/><path d="M100,140 L100,100" stroke="#00cc66" stroke-width="2"/><path d="M100,120 Q85,110 80,100" stroke="#00cc66" stroke-width="2" fill="none"/><path d="M100,115 Q115,105 120,95" stroke="#00cc66" stroke-width="2" fill="none"/><circle cx="85" cy="95" r="5" fill="#ff69b4"/><circle cx="115" cy="90" r="5" fill="#ff69b4"/><circle cx="100" cy="85" r="4" fill="#ffd700"/></svg>`,
+            potions: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0f0f1e" stroke="#00ff00" stroke-width="3"/><path d="M75,145 L75,95 Q75,85 85,85 L115,85 Q125,85 125,95 L125,145 Z" fill="#00ff00" opacity="0.3"/><path d="M80,145 L80,100 Q80,90 90,90 L110,90 Q120,90 120,100 L120,145" fill="none" stroke="#00ff00" stroke-width="2"/><circle cx="90" cy="120" r="3" fill="#00ff00"/><circle cx="105" cy="125" r="2" fill="#00ff00"/><circle cx="110" cy="115" r="2.5" fill="#00ff00"/><circle cx="95" cy="110" r="2" fill="#00ff00"/><path d="M85,85 L85,70 Q85,65 90,65 L110,65 Q115,65 115,70 L115,85" fill="none" stroke="#00ff00" stroke-width="2"/></svg>`,
+            astronomy: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a0a2e" stroke="#6ab0ff" stroke-width="3"/><circle cx="100" cy="100" r="60" fill="none" stroke="#6ab0ff" stroke-width="1" opacity="0.5"/><circle cx="100" cy="100" r="40" fill="none" stroke="#6ab0ff" stroke-width="1" opacity="0.7"/><circle cx="100" cy="100" r="20" fill="#6ab0ff" opacity="0.3"/><circle cx="70" cy="70" r="2" fill="#fff"/><circle cx="130" cy="80" r="1.5" fill="#fff"/><circle cx="80" cy="130" r="2" fill="#fff"/><circle cx="140" cy="120" r="1.5" fill="#fff"/><circle cx="60" cy="110" r="1.5" fill="#fff"/><circle cx="120" cy="60" r="2" fill="#fff"/></svg>`,
+            predictions: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a2e" stroke="#9b59b6" stroke-width="3"/><circle cx="100" cy="100" r="50" fill="none" stroke="#9b59b6" stroke-width="2"/><circle cx="100" cy="100" r="45" fill="#9b59b6" opacity="0.2"/><circle cx="85" cy="90" r="3" fill="#fff" opacity="0.8"/><circle cx="110" cy="95" r="2" fill="#fff" opacity="0.6"/><circle cx="95" cy="110" r="2.5" fill="#fff" opacity="0.7"/><path d="M100,50 L100,30 M90,40 L110,40" stroke="#9b59b6" stroke-width="2"/></svg>`,
+            forest: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a1a0a" stroke="#2ecc71" stroke-width="3"/><path d="M70,140 L70,90 L55,90 L85,60 L85,75 L100,75 L100,140 Z" fill="#1a4a1a"/><path d="M110,140 L110,85 L95,85 L125,50 L125,70 L140,70 L140,140 Z" fill="#1a4a1a"/><circle cx="80" cy="100" r="2" fill="#ffd700"/><circle cx="120" cy="90" r="2" fill="#ffd700"/><circle cx="100" cy="110" r="1.5" fill="#ffd700"/></svg>`,
+            requirements: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a1a1a" stroke="#e67e22" stroke-width="3"/><rect x="60" y="70" width="80" height="70" fill="#2a1a0a" rx="3"/><circle cx="100" cy="105" r="20" fill="none" stroke="#e67e22" stroke-width="2"/><circle cx="100" cy="105" r="10" fill="#e67e22" opacity="0.4"/><path d="M80,80 L120,80 M80,90 L120,90 M80,100 L120,100" stroke="#e67e22" stroke-width="1" opacity="0.5"/></svg>`,
+            basement: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a0a" stroke="#c0392b" stroke-width="3"/><path d="M70,130 L70,90 Q70,70 100,70 Q130,70 130,90 L130,130 Z" fill="#4a0000" opacity="0.6"/><circle cx="100" cy="100" r="25" fill="#c0392b" opacity="0.5"/><circle cx="100" cy="100" r="15" fill="#ff6b6b" opacity="0.7"/><circle cx="95" cy="95" r="4" fill="#fff" opacity="0.8"/><path d="M85,70 L85,55 M115,70 L115,55" stroke="#c0392b" stroke-width="2"/></svg>`,
+            paradeHall: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a1a0a" stroke="#ffd700" stroke-width="3"/><polygon points="100,40 115,75 150,75 122,97 132,132 100,112 68,132 78,97 50,75 85,75" fill="#ffd700" opacity="0.8"/><circle cx="100" cy="85" r="8" fill="#fff" opacity="0.9"/></svg>`
+        };
+
+        // ====== ДАННЫЕ КВЕСТА ======
+        const questData = [
+            { id: 0, name: 'Большой Зал', icon: locationIcons.greatHall, bgImage: locationImages.greatHall, taskNum: 'Введение', scene: 'Ты входишь в Большой Зал. Свечи мерцают, но новогодняя ёлка погасла. Дамблдор вручает тебе карту Хогвартса...', text: 'Это стартовая локация. Нажми «Получить карту», чтобы начать путешествие.', type: 'start', answer: null, choices: null, reward: { name: 'Карта Хогвартса', image: itemImages.map } },
+            { id: 1, name: 'Библиотека', icon: locationIcons.library, bgImage: locationImages.library, taskNum: 'ОГЭ №6', scene: 'Мадам Пинс разрешает взять древний свиток, но только если ты докажешь своё мастерство в вычислениях...', text: 'Найдите значение выражения: (2⁵ · 2³) / 2⁶', type: 'input', answer: '4', choices: null, reward: { name: 'Ключ от оранжереи', image: itemImages.key } },
+            { id: 2, name: 'Оранжерея', icon: locationIcons.greenhouse, bgImage: locationImages.greenhouse, taskNum: 'ОГЭ №7', scene: 'Профессор Спраут просит помочь с магическим уравнением, чтобы вырастить новогоднюю мандрагору...', text: 'Решите уравнение: 1/(x−3) = 2/(x+1). В ответе запишите корень уравнения.', type: 'input', answer: '7', choices: null, reward: { name: 'Волшебная ветка', image: itemImages.branch } },
+            { id: 3, name: 'Класс зельеварения', icon: locationIcons.potions, bgImage: locationImages.potions, taskNum: 'ОГЭ №8', scene: 'Снейп требует сварить зелье невидимости. Но сначала — задача на проценты!', text: 'Товар стоил некоторое количество рублей. После снижения цены на 20% он стал стоить 480 рублей. Найдите первоначальную цену товара (в рублях).', type: 'input', answer: '600', choices: null, reward: { name: 'Зелье невидимости', image: itemImages.invisibility } },
+            { id: 4, name: 'Башня астрономии', icon: locationIcons.astronomy, bgImage: locationImages.astronomy, taskNum: 'ОГЭ №9', scene: 'Профессор Синистра показывает звёздную карту. Чтобы найти путь, реши текстовую задачу...', text: 'Моторная лодка прошла против течения реки 112 км и вернулась в пункт отправления, затратив на обратный путь на 6 часов меньше. Найдите скорость лодки в стоячей воде, если скорость течения реки равна 3 км/ч. (Ответ в км/ч)', type: 'input', answer: '11', choices: null, reward: { name: 'Звёздный компас', image: itemImages.compass } },
+            { id: 5, name: 'Комната предсказаний', icon: locationIcons.predictions, bgImage: locationImages.predictions, taskNum: 'ОГЭ №10', scene: 'Хрустальный шар показывает будущее, но только если ты ответишь на вопрос о вероятности...', text: 'В среднем из 1000 садовых насосов, поступивших в продажу, 5 подтекают. Найдите вероятность того, что один случайно выбранный для контроля насос не подтекает.', type: 'input', answer: '0.995', choices: null, reward: { name: 'Хрустальный шар', image: itemImages.crystalBall } },
+            { id: 6, name: 'Запретный лес', icon: locationIcons.forest, bgImage: locationImages.forest, taskNum: 'ОГЭ №11', scene: 'Единорог преградил путь. Он пропустит тебя, если ты узнаешь, какая точка лежит на графике функции...', text: 'График какой функции проходит через точку (1; 1)?', type: 'choice', answer: 'y = −2x + 3', choices: ['y = 2x − 3', 'y = −2x + 3', 'y = 2x + 3', 'y = −2x − 3'], reward: { name: 'Светящийся посох', image: itemImages.staff } },
+            { id: 7, name: 'Комната требований', icon: locationIcons.requirements, bgImage: locationImages.requirements, taskNum: 'ОГЭ №12-13', scene: 'Дверь открывается только тем, кто знает законы прогрессий...', text: 'В арифметической прогрессии первый член a₁ = 3, разность d = 4. Найдите пятый член прогрессии a₅.', type: 'choice', answer: '19', choices: ['15', '17', '19', '21'], reward: { name: 'Ключ от подвала', image: itemImages.basementKey } },
+            { id: 8, name: 'Подвал Хогвартса', icon: locationIcons.basement, bgImage: locationImages.basement, taskNum: 'ОГЭ №14-15', scene: 'В темном подвале блестит Философский камень. Но его охраняет формула...', text: 'Площадь треугольника можно вычислить по формуле S = (a · b · sin α) / 2. Найдите sin α, если a = 10, b = 12, S = 30.', type: 'input', answer: '0.5', choices: null, reward: { name: 'Философский камень', image: itemImages.stone } },
+            { id: 9, name: 'Парадный зал', icon: locationIcons.paradeHall, bgImage: locationImages.paradeHall, taskNum: 'ОГЭ №16-19', scene: 'Финальная локация! Чтобы зажечь новогоднюю звезду, найди угол треугольника...', text: 'В треугольнике ABC угол A равен 45°, угол B равен 60°. Найдите угол C (в градусах).', type: 'input', answer: '75', choices: null, reward: { name: 'Новогодняя звезда', image: itemImages.star } }
+        ];
+
+        const hintQuestions = [
+            { q: 'Сколько будет 7 × 8?', a: '56' }, { q: 'Чему равен квадрат числа 9?', a: '81' },
+            { q: 'Сколько будет 144 ÷ 12?', a: '12' }, { q: 'Чему равен куб числа 3?', a: '27' },
+            { q: 'Сколько будет 15 + 27?', a: '42' }, { q: 'Чему равен корень из 169?', a: '13' },
+            { q: 'Сколько будет 100 − 37?', a: '63' }, { q: 'Чему равно 2 в степени 6?', a: '64' },
+            { q: 'Сколько будет 25 × 4?', a: '100' }, { q: 'Чему равен корень из 81?', a: '9' }
+        ];
+
+        const taskHints = {
+            1: 'Используй свойства степеней: aᵐ · aⁿ = aᵐ⁺ⁿ и aᵐ / aⁿ = aᵐ⁻ⁿ. Сначала сложи показатели в числителе, потом вычти показатель знаменателя.',
+            2: 'Умножь обе части уравнения на (x−3)(x+1), чтобы избавиться от дробей. Получится линейное уравнение. Не забудь проверить, что знаменатель не равен нулю!',
+            3: 'Если цена снизилась на 20%, значит новая цена составляет 80% от старой (100% − 20% = 80%). Составь пропорцию или уравнение: 0.8 · x = 480.',
+            4: 'Пусть x — скорость лодки в стоячей воде. Тогда скорость по течению = x+3, против течения = x−3. Время = расстояние / скорость. Разность времён = 6 часов.',
+            5: 'Вероятность того, что насос НЕ подтекает = 1 − вероятность того, что подтекает. P(подтекает) = 5/1000 = 0.005.',
+            6: 'Подставь координаты точки в уравнение функции. Если y = −2x + 3 и точка (1; 1), то проверь: −2·1 + 3 = 1. Совпадает!',
+            7: 'Формула n-го члена арифметической прогрессии: aₙ = a₁ + d(n−1). Подставь a₁=3, d=4, n=5.',
+            8: 'Вырази sin α из формулы: S = (a·b·sin α)/2 → sin α = 2S/(a·b). Подставь значения.',
+            9: 'Сумма углов треугольника = 180°. Если два угла известны, третий = 180° − (сумма двух известных).'
+        };
+
+        const dumbledoreHints = {
+            1: 'Вспомни правило умножения степеней с одинаковым основанием. 2⁵ · 2³ = 2⁸. А при делении показатели вычитаются: 2⁸ / 2⁶ = 2² = 4.',
+            2: 'Умножь крест-накрест: 1·(x+1) = 2·(x−3). Раскрой скобки: x+1 = 2x−6. Перенеси x вправо, числа влево: 1+6 = 2x−x. Ответ: x = 7.',
+            3: 'Новая цена — это 80% от старой. Значит, 480 рублей = 0.8 · старая цена. Раздели 480 на 0.8. Получится 600.',
+            4: 'Составь уравнение: 112/(x−3) − 112/(x+3) = 6. Приведи к общему знаменателю. После упрощения получишь x² = 121, значит x = 11.',
+            5: 'Из 1000 насосов 5 подтекают, значит 995 — исправны. Вероятность = 995/1000 = 0.995.',
+            6: 'Подставь x=1 в функцию y = −2x + 3. Получится y = −2·1 + 3 = 1. Точка (1; 1) лежит на графике!',
+            7: 'a₅ = a₁ + d·(5−1) = 3 + 4·4 = 3 + 16 = 19.',
+            8: 'sin α = 2S/(a·b) = 2·30/(10·12) = 60/120 = 0.5.',
+            9: 'Сумма углов треугольника = 180°. Угол C = 180° − 45° − 60° = 75°.'
+        };
+
+        // ====== ДОСТИЖЕНИЯ ======
+        const achievements = [
+            { id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено первое задание', check: s => s.completedTasks.length >= 1 },
+            { id: 'halfway', name: 'Половина пути', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.completedTasks.length >= 5 },
+            { id: 'wizard', name: 'Настоящий волшебник', icon: '🧙', desc: 'Пройдены все 10 заданий', check: s => s.completedTasks.length >= 10 },
+            { id: 'no_hints', name: 'Самостоятельный ум', icon: '🎓', desc: 'Пройдено без подсказок Дамблдора', check: s => s.completedTasks.length >= 10 && s.dumbledoreHintsUsed === 0 },
+            { id: 'dumbledore_friend', name: 'Друг Дамблдора', icon: '🤝', desc: 'Использованы все подсказки Дамблдора', check: s => s.dumbledoreHintsUsed >= 2 },
+            { id: 'quick_mind', name: 'Быстрый ум', icon: '⚡', desc: 'Решено 3 простых примера подряд', check: s => s.consecutiveHintCorrect >= 3 },
+            { id: 'collector', name: 'Коллекционер', icon: '🎒', desc: 'Собрано 5 артефактов', check: s => s.inventory.length >= 5 }
+        ];
+
+        // ====== СОСТОЯНИЕ ИГРЫ ======
+        let gameState = {
+            currentTaskId: null, selectedChoice: null, completedTasks: [],
+            inventory: [], dumbledoreHintsLeft: 2, dumbledoreHintsUsed: 0,
+            unlockedLocations: [0], score: 0, hintsCorrect: 0, hintsWrong: 0,
+            consecutiveHintCorrect: 0, unlockedAchievements: new Set(),
+            tasksWithoutDumbledore: 0
+        };
+
+        // ====== ЗВУКИ (Web Audio API) ======
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; }
+            }
+            return audioCtx;
+        }
+        function playTone(freq, duration, type = 'sine', volume = 0.15, delay = 0) {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+            gain.gain.setValueAtTime(0, ctx.currentTime + delay);
+            gain.gain.linearRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + delay);
+            osc.stop(ctx.currentTime + delay + duration);
+        }
+        function playSuccess() {
+            playTone(523, 0.15, 'sine', 0.15, 0);
+            playTone(659, 0.15, 'sine', 0.15, 0.1);
+            playTone(784, 0.3, 'sine', 0.15, 0.2);
+        }
+        function playError() {
+            playTone(200, 0.2, 'sawtooth', 0.1, 0);
+            playTone(150, 0.3, 'sawtooth', 0.1, 0.15);
+        }
+        function playClick() { playTone(800, 0.05, 'square', 0.08); }
+        function playHint() {
+            playTone(440, 0.1, 'sine', 0.1, 0);
+            playTone(554, 0.1, 'sine', 0.1, 0.08);
+            playTone(659, 0.15, 'sine', 0.1, 0.16);
+        }
+        function playAchievement() {
+            [523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.2, 'sine', 0.12, i * 0.1));
+        }
+        function playDoorOpen() {
+            playTone(150, 0.5, 'sawtooth', 0.08, 0);
+            playTone(300, 0.8, 'sine', 0.1, 0.3);
+        }
+        function playFinal() {
+            const melody = [523, 659, 784, 1047, 784, 1047, 1319];
+            melody.forEach((f, i) => playTone(f, 0.25, 'sine', 0.12, i * 0.15));
+        }
+
+        // ====== ЧАСТИЦЫ (Canvas) ======
+        const particlesCanvas = document.getElementById('particles-canvas');
+        const pCtx = particlesCanvas.getContext('2d');
+        let particles = [];
+        function resizeParticles() {
+            particlesCanvas.width = window.innerWidth;
+            particlesCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeParticles);
+        resizeParticles();
+
+        function spawnMagicParticles(x, y, count = 40) {
+            const colors = ['#d4af37', '#ffd700', '#ffed4e', '#ff6b6b', '#00cc66', '#6ab0ff'];
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count;
+                const speed = 2 + Math.random() * 4;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 1,
+                    decay: 0.015 + Math.random() * 0.01,
+                    size: 3 + Math.random() * 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    gravity: 0.05
+                });
+            }
+        }
+        function animateParticles() {
+            pCtx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.life -= p.decay;
+                pCtx.globalAlpha = p.life;
+                pCtx.fillStyle = p.color;
+                pCtx.shadowBlur = 10;
+                pCtx.shadowColor = p.color;
+                pCtx.beginPath();
+                pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                pCtx.fill();
+            });
+            pCtx.globalAlpha = 1;
+            pCtx.shadowBlur = 0;
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ====== ФЕЙЕРВЕРКИ (Canvas) ======
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+        let fireworks = [];
+        function resizeFireworks() {
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeFireworks);
+        resizeFireworks();
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * fwCanvas.width;
+                this.y = fwCanvas.height;
+                this.targetY = Math.random() * fwCanvas.height * 0.5;
+                this.speed = 4 + Math.random() * 3;
+                this.exploded = false;
+                this.particles = [];
+                this.color = ['#d4af37', '#ff3333', '#00ff88', '#6ab0ff', '#ff69b4', '#ffd700', '#9b59b6'][Math.floor(Math.random() * 7)];
+            }
+            update() {
+                if (!this.exploded) {
+                    this.y -= this.speed;
+                    if (this.y <= this.targetY) {
+                        this.explode();
+                    }
+                } else {
+                    this.particles.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.05;
+                        p.life -= 0.015;
+                    });
+                    this.particles = this.particles.filter(p => p.life > 0);
+                }
+            }
+            explode() {
+                this.exploded = true;
+                const count = 60 + Math.floor(Math.random() * 30);
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count;
+                    const speed = 1 + Math.random() * 4;
+                    this.particles.push({
+                        x: this.x, y: this.y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 1, color: this.color
+                    });
+                }
+            }
+            draw() {
+                if (!this.exploded) {
+                    fwCtx.fillStyle = this.color;
+                    fwCtx.shadowBlur = 10;
+                    fwCtx.shadowColor = this.color;
+                    fwCtx.beginPath();
+                    fwCtx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    fwCtx.fill();
+                } else {
+                    this.particles.forEach(p => {
+                        fwCtx.globalAlpha = p.life;
+                        fwCtx.fillStyle = p.color;
+                        fwCtx.shadowBlur = 8;
+                        fwCtx.shadowColor = p.color;
+                        fwCtx.beginPath();
+                        fwCtx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                        fwCtx.fill();
+                    });
+                    fwCtx.globalAlpha = 1;
+                }
+                fwCtx.shadowBlur = 0;
+            }
+            isDead() { return this.exploded && this.particles.length === 0; }
+        }
+
+        function animateFireworks() {
+            fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+            fireworks = fireworks.filter(f => !f.isDead());
+            fireworks.forEach(f => { f.update(); f.draw(); });
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+        function launchFireworks(duration = 10000) {
+            const start = Date.now();
+            const interval = setInterval(() => {
+                fireworks.push(new Firework());
+                if (Date.now() - start > duration) clearInterval(interval);
+            }, 400);
+        }
+
+        // ====== СНЕГ И СВЕЧИ ======
+        function createSnow() {
+            const container = document.getElementById('snow');
+            for (let i = 0; i < 60; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = '❄';
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+                flake.style.opacity = Math.random() * 0.6 + 0.3;
+                container.appendChild(flake);
+            }
+        }
+        function createCandles() {
+            const container = document.getElementById('candles');
+            const positions = [
+                {x: 5, y: 15}, {x: 15, y: 8}, {x: 25, y: 12},
+                {x: 75, y: 10}, {x: 85, y: 15}, {x: 95, y: 8},
+                {x: 50, y: 5}, {x: 40, y: 12}, {x: 60, y: 10}
+            ];
+            positions.forEach(pos => {
+                const candle = document.createElement('div');
+                candle.className = 'candle';
+                candle.style.left = pos.x + '%';
+                candle.style.top = pos.y + '%';
+                candle.style.animationDelay = Math.random() * 0.5 + 's';
+                container.appendChild(candle);
+            });
+        }
+
+        // ====== ДОСТИЖЕНИЯ ======
+        function checkAchievements() {
+            achievements.forEach(ach => {
+                if (!gameState.unlockedAchievements.has(ach.id) && ach.check(gameState)) {
+                    gameState.unlockedAchievements.add(ach.id);
+                    showAchievementToast(ach);
+                    setTimeout(() => showAchievementModal(ach), 2500);
+                    playAchievement();
+                }
+            });
+        }
+        function showAchievementToast(ach) {
+            document.getElementById('toast-icon').textContent = ach.icon;
+            document.getElementById('toast-name').textContent = ach.name + ' — ' + ach.desc;
+            const toast = document.getElementById('achievement-toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        function showAchievementModal(ach) {
+            document.getElementById('achievement-icon').textContent = ach.icon;
+            document.getElementById('achievement-name').textContent = ach.name;
+            document.getElementById('achievement-desc').textContent = ach.desc;
+            document.getElementById('achievement-modal').classList.add('show');
+            document.getElementById('achievement-overlay').classList.add('show');
+        }
+        function closeAchievementModal() {
+            document.getElementById('achievement-modal').classList.remove('show');
+            document.getElementById('achievement-overlay').classList.remove('show');
+        }
+
+        // ====== ОСНОВНАЯ ЛОГИКА ======
+        function startQuest() {
+            playClick();
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('map-screen').classList.add('active');
+            document.getElementById('inventory').style.display = 'block';
+            document.getElementById('back-btn').style.display = 'block';
+            document.getElementById('status-bar').style.display = 'block';
+            updateStatusBar();
+            renderMap();
+        }
+
+        function updateStatusBar() {
+            const currentTask = gameState.currentTaskId !== null ? questData[gameState.currentTaskId] : null;
+            document.getElementById('status-location').textContent = currentTask ? currentTask.name : '—';
+            document.getElementById('status-progress').textContent = gameState.completedTasks.length;
+            document.getElementById('status-hints').textContent = gameState.dumbledoreHintsLeft;
+            document.getElementById('dumbledore-count').textContent = gameState.dumbledoreHintsLeft;
+            document.getElementById('score-value').textContent = gameState.score;
+            const progress = (gameState.completedTasks.length / questData.length) * 100;
+            document.getElementById('progress-bar-fill').style.width = progress + '%';
+            if (gameState.dumbledoreHintsLeft <= 0) {
+                document.getElementById('dumbledore-btn').disabled = true;
+            }
+        }
+
+        function renderMap() {
+            const grid = document.getElementById('locations-grid');
+            grid.innerHTML = '';
+
+            questData.forEach((loc, idx) => {
+                const card = document.createElement('div');
+                card.className = 'location-card';
+                const isUnlocked = gameState.unlockedLocations.includes(idx);
+                const isCompleted = gameState.completedTasks.includes(idx);
+                const isCurrent = !isCompleted && isUnlocked && idx === Math.min(...gameState.unlockedLocations.filter(i => !gameState.completedTasks.includes(i)));
+
+                if (!isUnlocked) card.classList.add('locked');
+                if (isCompleted) card.classList.add('completed');
+                if (isCurrent) card.classList.add('current');
+
+                let statusText = '';
+                if (isCompleted) statusText = '✅ Пройдено';
+                else if (isUnlocked) statusText = '🔓 Доступно';
+                else statusText = '🔒 Заблокировано';
+
+                card.innerHTML = `
+                    <div class="location-icon">${loc.icon}</div>
+                    <div class="location-name">${loc.name}</div>
+                    <div class="location-task-num">${loc.taskNum}</div>
+                    <div class="location-status">${statusText}</div>
+                    ${!isUnlocked ? '<div class="lock-icon">🔒</div>' : ''}
+                `;
+
+                if (isUnlocked && !isCompleted) {
+                    card.onclick = () => openTaskWithDoor(idx);
+                } else if (isCompleted) {
+                    card.style.cursor = 'default';
+                }
+
+                grid.appendChild(card);
+            });
+
+            drawMapPath();
+        }
+
+        function drawMapPath() {
+            const svg = document.getElementById('map-path-svg');
+            svg.innerHTML = '';
+            const cards = document.querySelectorAll('.location-card');
+            if (cards.length < 2) return;
+
+            const svgRect = svg.getBoundingClientRect();
+            const points = [];
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                points.push({
+                    x: rect.left + rect.width / 2 - svgRect.left,
+                    y: rect.top + rect.height / 2 - svgRect.top
+                });
+            });
+
+            for (let i = 0; i < points.length - 1; i++) {
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', points[i].x);
+                line.setAttribute('y1', points[i].y);
+                line.setAttribute('x2', points[i+1].x);
+                line.setAttribute('y2', points[i+1].y);
+                line.setAttribute('class', 'path-line');
+
+                const iCompleted = gameState.completedTasks.includes(i);
+                const iPlus1Completed = gameState.completedTasks.includes(i+1);
+                if (iCompleted && iPlus1Completed) {
+                    line.classList.add('completed');
+                } else if (iCompleted && !iPlus1Completed) {
+                    line.classList.add('current');
+                }
+                svg.appendChild(line);
+            }
+        }
+
+        function openTaskWithDoor(idx) {
+            playClick();
+            const overlay = document.getElementById('door-overlay');
+            const door = document.getElementById('door');
+            const glow = document.getElementById('door-glow');
+            const text = document.getElementById('door-text');
+
+            overlay.classList.add('show');
+            door.classList.remove('open');
+            glow.classList.remove('show');
+            text.textContent = 'Открываем дверь...';
+
+            setTimeout(() => {
+                playDoorOpen();
+                glow.classList.add('show');
+                door.classList.add('open');
+                text.textContent = questData[idx].name;
+            }, 800);
+
+            setTimeout(() => {
+                overlay.classList.remove('show');
+                openTask(idx);
+            }, 2200);
+        }
+
+        function openTask(idx) {
+            gameState.currentTaskId = idx;
+            gameState.selectedChoice = null;
+            const task = questData[idx];
+
+            document.getElementById('map-screen').classList.remove('active');
+            document.getElementById('task-screen').classList.add('active');
+
+            const taskBg = document.getElementById('task-bg');
+            taskBg.style.backgroundImage = `url('${task.bgImage}')`;
+
+            document.getElementById('task-location').textContent = task.name;
+            document.getElementById('task-number').textContent = task.taskNum;
+            document.getElementById('task-scene').textContent = task.scene;
+            document.getElementById('task-text').textContent = task.text;
+            document.getElementById('feedback').className = 'feedback';
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('reward').classList.remove('show');
+
+            const answerArea = document.getElementById('answer-area');
+            const checkBtn = document.getElementById('check-btn');
+
+            if (task.type === 'start') {
+                answerArea.innerHTML = '';
+                checkBtn.textContent = '🗺️ Получить карту';
+                checkBtn.onclick = () => completeTask();
+            } else if (task.type === 'input') {
+                answerArea.innerHTML = `<input type="text" class="answer-input" id="answer-input" placeholder="Введите ответ..." autofocus>`;
+                checkBtn.textContent = '✨ Проверить заклинание';
+                checkBtn.onclick = checkAnswer;
+                setTimeout(() => document.getElementById('answer-input').focus(), 100);
+            } else if (task.type === 'choice') {
+                let choicesHTML = '<div class="choices">';
+                task.choices.forEach(choice => {
+                    choicesHTML += `<button class="choice-btn" data-value="${choice}" onclick="selectChoice(this)">${choice}</button>`;
+                });
+                choicesHTML += '</div>';
+                answerArea.innerHTML = choicesHTML;
+                checkBtn.textContent = '✨ Проверить заклинание';
+                checkBtn.onclick = checkAnswer;
+            }
+
+            updateStatusBar();
+        }
+
+        function selectChoice(btn) {
+            playClick();
+            document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            gameState.selectedChoice = btn.getAttribute('data-value');
+        }
+
+        function checkAnswer() {
+            const task = questData[gameState.currentTaskId];
+            const feedback = document.getElementById('feedback');
+            let userAnswer = '';
+
+            if (task.type === 'input') {
+                userAnswer = document.getElementById('answer-input').value.trim();
+            } else if (task.type === 'choice') {
+                userAnswer = gameState.selectedChoice;
+                if (!userAnswer) {
+                    feedback.className = 'feedback error';
+                    feedback.innerHTML = '⚠️ Выбери один из вариантов ответа!';
+                    feedback.style.display = 'block';
+                    playError();
+                    return;
+                }
+            }
+
+            if (userAnswer === task.answer) {
+                feedback.className = 'feedback success';
+                feedback.innerHTML = '✨ Правильно! Заклинание сработало! Артефакт твой!';
+                feedback.style.display = 'block';
+                playSuccess();
+
+                // Частицы в центре экрана
+                const rect = document.getElementById('task-screen').getBoundingClientRect();
+                spawnMagicParticles(rect.width / 2, rect.height / 2, 60);
+
+                completeTask();
+            } else {
+                feedback.className = 'feedback error';
+                let errorMsg = '❌ Неверно. Попробуй ещё раз!';
+                if (task.type === 'input') {
+                    errorMsg += '<br><small style="color: #aaa;">Или используй подсказку — реши простой пример</small>';
+                }
+                feedback.innerHTML = errorMsg;
+                feedback.style.display = 'block';
+                playError();
+            }
+        }
+
+        function completeTask() {
+            const task = questData[gameState.currentTaskId];
+
+            if (!gameState.completedTasks.includes(gameState.currentTaskId)) {
+                gameState.completedTasks.push(gameState.currentTaskId);
+
+                // Начисление очков
+                let points = 100;
+                if (task.type === 'start') points = 50;
+                gameState.score += points;
+
+                gameState.inventory.push(task.reward);
+                updateInventory();
+
+                const nextIdx = gameState.currentTaskId + 1;
+                if (nextIdx < questData.length && !gameState.unlockedLocations.includes(nextIdx)) {
+                    gameState.unlockedLocations.push(nextIdx);
+                }
+
+                const reward = document.getElementById('reward');
+                reward.innerHTML = `
+                    <div class="reward-title">🎁 Артефакт получен!</div>
+                    <img class="reward-image" src="${task.reward.image}" alt="${task.reward.name}">
+                    <div class="reward-text">${task.reward.name}</div>
+                    <div class="reward-points">+${points} очков ✨</div>
+                    <button class="btn" onclick="showMap()" style="margin-top: 18px;">${gameState.completedTasks.length === questData.length ? '🎄 К финалу!' : '🗺️ Вернуться к карте'}</button>
+                `;
+                reward.classList.add('show');
+
+                checkAchievements();
+
+                if (gameState.completedTasks.length === questData.length) {
+                    setTimeout(showFinalScreen, 3000);
+                }
+            }
+            updateStatusBar();
+        }
+
+        function updateInventory() {
+            const container = document.getElementById('inventory-items');
+            container.innerHTML = '';
+            if (gameState.inventory.length === 0) {
+                container.innerHTML = '<div class="inventory-empty">Пусто</div>';
+                return;
+            }
+            gameState.inventory.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'inventory-item';
+                itemDiv.setAttribute('data-name', item.name);
+                itemDiv.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function showMap() {
+            playClick();
+            document.getElementById('task-screen').classList.remove('active');
+            document.getElementById('map-screen').classList.add('active');
+            gameState.currentTaskId = null;
+            renderMap();
+            updateStatusBar();
+        }
+
+        function showHintModal() {
+            const task = questData[gameState.currentTaskId];
+            if (task.type === 'start') return;
+            playHint();
+
+            const randomQ = hintQuestions[Math.floor(Math.random() * hintQuestions.length)];
+            gameState.currentHintQuestion = randomQ;
+
+            document.getElementById('hint-question').textContent = randomQ.q;
+            document.getElementById('hint-input').value = '';
+            document.getElementById('hint-reveal').classList.remove('show');
+            document.getElementById('hint-modal').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+            setTimeout(() => document.getElementById('hint-input').focus(), 100);
+        }
+
+        function closeHintModal() {
+            document.getElementById('hint-modal').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        function checkHintAnswer() {
+            const input = document.getElementById('hint-input').value.trim();
+            const correct = gameState.currentHintQuestion.a;
+
+            if (input === correct) {
+                playSuccess();
+                const task = questData[gameState.currentTaskId];
+                document.getElementById('hint-reveal').innerHTML = `<strong>💡 Подсказка от Гермионы:</strong><br><br>${taskHints[task.id]}`;
+                document.getElementById('hint-reveal').classList.add('show');
+
+                gameState.hintsCorrect++;
+                gameState.consecutiveHintCorrect++;
+                gameState.score += 25;
+                updateStatusBar();
+                checkAchievements();
+
+                // Частицы
+                const rect = document.getElementById('hint-modal').getBoundingClientRect();
+                spawnMagicParticles(rect.width / 2, rect.height / 2, 30);
+            } else {
+                playError();
+                gameState.hintsWrong++;
+                gameState.consecutiveHintCorrect = 0;
+                alert('Неверно! Попробуй ещё раз.');
+                document.getElementById('hint-input').value = '';
+                document.getElementById('hint-input').focus();
+            }
+        }
+
+        function showDumbledoreHint() {
+            if (gameState.dumbledoreHintsLeft <= 0) return;
+            const task = questData[gameState.currentTaskId];
+            if (task.type === 'start') return;
+
+            playHint();
+            document.getElementById('dumbledore-text').innerHTML = `<em>«${dumbledoreHints[task.id]}»</em><br><br>— Альбус Дамблдор`;
+            document.getElementById('dumbledore-modal').classList.add('show');
+            document.getElementById('dumbledore-overlay').classList.add('show');
+
+            gameState.dumbledoreHintsLeft--;
+            gameState.dumbledoreHintsUsed++;
+            updateStatusBar();
+            checkAchievements();
+        }
+
+        function closeDumbledoreModal() {
+            document.getElementById('dumbledore-modal').classList.remove('show');
+            document.getElementById('dumbledore-overlay').classList.remove('show');
+        }
+
+        function showFinalScreen() {
+            document.getElementById('map-screen').classList.remove('active');
+            document.getElementById('task-screen').classList.remove('active');
+            document.getElementById('final-screen').classList.add('active');
+            document.getElementById('inventory').style.display = 'none';
+            document.getElementById('back-btn').style.display = 'none';
+            document.getElementById('status-bar').style.display = 'none';
+            document.getElementById('candles').style.display = 'none';
+
+            playFinal();
+            launchFireworks(15000);
+
+            // Статистика
+            const statsContainer = document.getElementById('final-stats');
+            statsContainer.innerHTML = `
+                <div class="final-stat">
+                    <div class="final-stat-value">${gameState.score}</div>
+                    <div class="final-stat-label">⭐ Очков набрано</div>
+                </div>
+                <div class="final-stat">
+                    <div class="final-stat-value">${gameState.completedTasks.length}</div>
+                    <div class="final-stat-label">🎯 Заданий решено</div>
+                </div>
+                <div class="final-stat">
+                    <div class="final-stat-value">${gameState.hintsCorrect}</div>
+                    <div class="final-stat-label">💡 Подсказок получено</div>
+                </div>
+                <div class="final-stat">
+                    <div class="final-stat-value">${gameState.unlockedAchievements.size}</div>
+                    <div class="final-stat-label">🏆 Достижений</div>
+                </div>
+            `;
+
+            // Артефакты
+            const artifactsContainer = document.getElementById('final-artifacts');
+            artifactsContainer.innerHTML = '';
+            gameState.inventory.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'final-artifact';
+                div.setAttribute('data-name', item.name);
+                div.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+                artifactsContainer.appendChild(div);
+            });
+        }
+
+        // ====== ИНИЦИАЛИЗАЦИЯ ======
+        document.addEventListener('DOMContentLoaded', () => {
+            createSnow();
+            createCandles();
+
+            document.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const hintModal = document.getElementById('hint-modal');
+                    const dumbledoreModal = document.getElementById('dumbledore-modal');
+                    const achievementModal = document.getElementById('achievement-modal');
+
+                    if (achievementModal.classList.contains('show')) {
+                        closeAchievementModal();
+                    } else if (hintModal.classList.contains('show')) {
+                        checkHintAnswer();
+                    } else if (document.getElementById('answer-input') && document.activeElement === document.getElementById('answer-input')) {
+                        checkAnswer();
+                    }
+                }
+            });
+
+            // Инициализация AudioContext по первому клику
+            document.addEventListener('click', () => { getAudioCtx(); }, { once: true });
+        });
+    </script>
 </body>
 </html>
