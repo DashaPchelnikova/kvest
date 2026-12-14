@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧙‍♂️ Новогодний квест в Хогвартсе — Математика ОГЭ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Снежинки -->
+    <div id="snowflakes"></div>
+
+    <!-- Гирлянда -->
+    <div id="garland"></div>
+
+    <div id="app">
+        <!-- Стартовый экран -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <div class="hogwarts-crest">🏰</div>
+                <h1 class="title-main">Новогодний Квест</h1>
+                <h2 class="title-sub">в Хогвартсе</h2>
+                <div class="divider">✨ ⭐ ✨</div>
+                <p class="story-text">
+                    Тёмные силы украли новогодние артефакты Хогвартса!<br>
+                    Только настоящий волшебник, владеющий магией чисел,<br>
+                    сможет вернуть их и спасти Новый год!
+                </p>
+                <div class="start-info">
+                    <p>📚 Повторение математики ОГЭ (задания 6–19)</p>
+                    <p>🎯 10 локаций • 🔑 Ключи и артефакты • 💡 Подсказки Дамблдора</p>
+                </div>
+                <button id="btn-start" class="btn-magic" onclick="startGame()">
+                    ✨ Начать приключение ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран карты -->
+        <div id="map-screen" class="screen">
+            <div class="map-header">
+                <h2 class="map-title">🗺️ Карта Хогвартса</h2>
+                <div class="dumbledore-hints">
+                    💡 Подсказки Дамблдора: <span id="hints-count">3</span>
+                </div>
+            </div>
+            <div class="map-container">
+                <div id="map-locations"></div>
+                <svg id="map-lines" class="map-svg"></svg>
+            </div>
+            <div id="inventory-panel" class="inventory-panel">
+                <h3>🎒 Инвентарь</h3>
+                <div id="inventory-items" class="inventory-items"></div>
+            </div>
+        </div>
+
+        <!-- Экран задания -->
+        <div id="task-screen" class="screen">
+            <div class="task-container">
+                <div class="task-location-header">
+                    <span id="task-location-icon"></span>
+                    <span id="task-location-name"></span>
+                </div>
+                <div class="task-card" id="task-card">
+                    <div class="task-badge" id="task-badge"></div>
+                    <div class="task-oge-num" id="task-oge-num"></div>
+                    <div class="task-question" id="task-question"></div>
+                    <div id="task-options" class="task-options"></div>
+                    <div id="task-input-area" class="task-input-area" style="display:none;">
+                        <input type="text" id="task-input" class="task-input" placeholder="Введите ответ...">
+                        <button class="btn-check" onclick="checkInputAnswer()">Проверить</button>
+                    </div>
+                    <div id="task-feedback" class="task-feedback"></div>
+                    <div id="task-hint-area" class="task-hint-area" style="display:none;">
+                        <button class="btn-hint" id="btn-use-hint" onclick="useHint()">💡 Использовать подсказку</button>
+                        <div id="hint-text" class="hint-text" style="display:none;"></div>
+                    </div>
+                    <div id="task-dumbledore-area" class="task-dumbledore-area" style="display:none;">
+                        <button class="btn-dumbledore" onclick="useDumbledoreHint()">🧙‍♂️ Попросить подсказку у Дамблдора</button>
+                        <div id="dumbledore-hint-text" class="dumbledore-hint-text" style="display:none;"></div>
+                    </div>
+                </div>
+                <div id="task-nav" class="task-nav"></div>
+            </div>
+        </div>
+
+        <!-- Экран награды -->
+        <div id="reward-screen" class="screen">
+            <div class="reward-container">
+                <div class="reward-icon" id="reward-icon"></div>
+                <h2 class="reward-title" id="reward-title"></h2>
+                <p class="reward-text" id="reward-text"></p>
+                <button class="btn-magic" onclick="returnToMap()">🗺️ Вернуться к карте</button>
+            </div>
+        </div>
+
+        <!-- Финальный экран -->
+        <div id="final-screen" class="screen">
+            <div class="final-content">
+                <div class="final-fireworks">🎆✨🎆</div>
+                <h1 class="final-title">🎄 Поздравляем! 🎄</h1>
+                <h2 class="final-subtitle">Квест пройден!</h2>
+                <div class="final-tree">🎄</div>
+                <div class="final-message">
+                    <p>Ты доказал, что настоящий волшебник — это не только тот, кто владеет магией палочки, но и тот, кто дружит с <strong>математикой</strong>!</p>
+                    <br>
+                    <p>Все новогодние артефакты возвращены, и праздник состоится! 🌟</p>
+                    <br>
+                    <p class="final-wishes-title">Пусть Новый год принесёт тебе:</p>
+                    <ul class="final-wishes">
+                        <li>✨ Отличные оценки и лёгкую учёбу</li>
+                        <li>🧙‍♂️ Смелость покорять новые вершины</li>
+                        <li>🤝 Верных друзей, как у Гарри</li>
+                        <li>📚 Любознательность Гермионы</li>
+                        <li>💪 Мужество Рона</li>
+                        <li>🎯 И немного настоящего волшебства каждый день!</li>
+                    </ul>
+                    <br>
+                    <p class="final-big-text">🎆 С Новым годом! 🎆</p>
+                </div>
+                <button class="btn-magic" onclick="restartGame()">🔄 Пройти ещё раз</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
