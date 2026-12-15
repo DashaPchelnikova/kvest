@@ -200,9 +200,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .back-btn:hover { background: rgba(139, 0, 0, 0.95); transform: scale(1.05); }
 .reset-btn { position: fixed; bottom: 20px; right: 20px; background: rgba(10, 10, 30, 0.9); border: 2px solid #666; color: #999; padding: 10px 18px; border-radius: 5px; cursor: pointer; font-family: 'Cinzel', serif; z-index: 100; font-size: 0.9em; transition: all 0.3s; }
 .reset-btn:hover { background: rgba(139, 0, 0, 0.9); border-color: #d4af37; color: #d4af37; }
-.music-btn { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(10, 10, 30, 0.95); border: 2px solid #6ab0ff; color: #6ab0ff; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-family: 'Cinzel', serif; z-index: 100; font-size: 0.9em; transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
-.music-btn:hover { background: rgba(26, 58, 106, 0.95); transform: translateX(-50%) scale(1.05); }
-.music-btn.playing { border-color: #00cc66; color: #00cc66; }
+
 #final-screen { text-align: center; }
 #final-screen .screen-bg { background-image: url('парадный зал.jpg'); }
 .final-title { font-family: 'Cinzel Decorative', serif; font-size: 3.2em; color: #d4af37; margin-bottom: 30px; animation: glow 2s ease-in-out infinite alternate; letter-spacing: 0.05em; text-shadow: 0 0 30px rgba(212, 175, 55, 0.8); position: relative; z-index: 2; }
@@ -242,7 +240,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .final-artifact { width: 70px; height: 70px; }
 .door-container { width: 220px; height: 320px; }
 .dumbledore-letter { padding: 25px 20px; font-size: 1em; }
-.music-btn { top: auto; bottom: 70px; }
+
 .potion-area { flex-direction: column; }
 }
 </style>
@@ -781,14 +779,14 @@ setTimeout(playNote, 2000);
 }
 playNote();
 
-document.getElementById('music-btn').classList.add('playing');
+
 }
 function stopMagicMusic() {
 musicPlaying = false;
 musicOscillators.forEach(osc => { try { osc.stop(); } catch(e) {} });
 musicOscillators = [];
 
-document.getElementById('music-btn').classList.remove('playing');
+
 }
 function toggleMusic() {
 if (musicPlaying) stopMagicMusic();
