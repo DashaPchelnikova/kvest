@@ -318,7 +318,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div id="answer-area"></div>
 <div class="special-items-bar" id="special-items-bar" style="display: none;"></div>
 <div class="task-actions" id="task-actions">
-<button class="btn" id="check-btn" onclick="checkAnswer()">✨ Проверить заклинание</button>
+<button class="btn" id="check-btn">✨ Проверить заклинание</button>
 <button class="hint-button" id="hint-btn" onclick="showHintModal()">💡 Подсказка</button>
 <button class="hint-button dumbledore-hint-btn" id="dumbledore-btn" onclick="showDumbledoreHint()">
 🧙‍♂️ Дамблдор<span class="hint-count" id="dumbledore-count">3</span>
@@ -953,48 +953,53 @@ const answerArea = document.getElementById('answer-area');
 const checkBtn = document.getElementById('check-btn');
 const hintBtn = document.getElementById('hint-btn');
 const dumbledoreBtn = document.getElementById('dumbledore-btn');
-const actionsDiv = document.getElementById('task-actions');
+const potionBtn = document.getElementById('potion-btn');
 const specialBar = document.getElementById('special-items-bar');
-if (loc.id === 0) {
-actionsDiv.style.display = 'none';
+// Сброс состояния кнопок
+checkBtn.style.display = 'inline-block';
+hintBtn.style.display = 'none';
+dumbledoreBtn.style.display = 'none';
+potionBtn.style.display = 'none';
 specialBar.style.display = 'none';
+if (loc.id === 0) {
+// Стартовая локация: показываем только кнопку "Получить карту"
+hintBtn.style.display = 'none';
+dumbledoreBtn.style.display = 'none';
+potionBtn.style.display = 'none';
 } else {
-actionsDiv.style.display = 'flex';
+// Обычные локации: показываем все кнопки
 hintBtn.style.display = 'inline-block';
 dumbledoreBtn.style.display = 'inline-block';
 if (gameState.dumbledoreHintsLeft <= 0) dumbledoreBtn.disabled = true;
-// Показать спецпредметы
+if (gameState.completedTasks >= 3 && !loc.secret) {
+potionBtn.style.display = 'inline-block';
+}
+// Спецпредметы
 const cloakItem = gameState.specialItems.find(i => i.id === 'cloak');
 const timeStoneItem = gameState.specialItems.find(i => i.id === 'timeStone');
 const luckItem = gameState.specialItems.find(i => i.id === 'luck');
 let specialHTML = '';
 if (cloakItem && cloakItem.count > 0) {
-specialHTML += `<button class="special-item-btn" onclick="useCloak()">🧥 Мантия-невидимка <span class="count">${cloakItem.count}</span></button>`;
+specialHTML += `<button class="special-item-btn" onclick="useCloak()">🧥 Мантия <span class="count">${cloakItem.count}</span></button>`;
 }
 if (timeStoneItem && timeStoneItem.count > 0 && task.timer) {
-specialHTML += `<button class="special-item-btn" onclick="useTimeStone()">⏳ Камень времени <span class="count">${timeStoneItem.count}</span></button>`;
+specialHTML += `<button class="special-item-btn" onclick="useTimeStone()">⏳ Камень <span class="count">${timeStoneItem.count}</span></button>`;
 }
 if (luckItem && luckItem.count > 0) {
-specialHTML += `<button class="special-item-btn" onclick="useLuck()">🍀 Феликс Фелицис <span class="count">${luckItem.count}</span></button>`;
+specialHTML += `<button class="special-item-btn" onclick="useLuck()">🍀 Удача <span class="count">${luckItem.count}</span></button>`;
 }
 if (specialHTML) {
 specialBar.innerHTML = specialHTML;
 specialBar.style.display = 'flex';
-} else {
-specialBar.style.display = 'none';
-}
-// Кнопка зельеварения
-const potionBtn = document.getElementById('potion-btn');
-if (gameState.completedTasks >= 3 && !loc.secret) {
-potionBtn.style.display = 'inline-block';
-} else {
-potionBtn.style.display = 'none';
 }
 }
 if (task.type === 'start') {
 answerArea.innerHTML = '';
 checkBtn.textContent = '🗺️ Получить карту';
-checkBtn.onclick = () => completeCurrentTask();
+checkBtn.onclick = () => {
+console.log('Кнопка нажата! Переходим к завершению стартового задания.');
+completeCurrentTask();
+};
 stopTimer();
 } else if (task.type === 'input') {
 answerArea.innerHTML = `<input type="text" class="answer-input" id="answer-input" placeholder="Введите ответ..." autofocus>`;
@@ -1090,7 +1095,6 @@ return;
 if (userAnswer === task.answer) {
 feedback.className = 'feedback success';
 let successMsg = '✨ Правильно! Заклинание сработало!';
-// Бонус за скорость
 if (task.timer && gameState.timerActive && !gameState.timerFrozen) {
 const timeBonus = Math.floor(gameState.timerValue * 2);
 gameState.score += timeBonus;
@@ -1138,17 +1142,18 @@ if (!gameState.completedLocations.includes(gameState.currentLocationId)) {
 gameState.completedLocations.push(gameState.currentLocationId);
 }
 checkSecretLocations();
+const isFinal = gameState.completedLocations.filter(k => typeof k === 'number').length >= 10;
 reward.innerHTML = `
 <div class="reward-title">🎁 Артефакт получен!</div>
 <img class="reward-image" src="${loc.reward.image}" alt="${loc.reward.name}">
 <div class="reward-text">${loc.reward.name}</div>
 <div class="reward-points">+${points} очков ✨</div>
-<button class="btn" onclick="showMap()" style="margin-top: 18px;">${gameState.completedLocations.filter(k => typeof k === 'number').length >= 10 ? '🎄 К финалу!' : '🗺️ Вернуться к карте'}</button>
+<button class="btn" onclick="showMap()" style="margin-top: 18px;">${isFinal ? '🎄 К финалу!' : '🗺️ Вернуться к карте'}</button>
 `;
 reward.classList.add('show');
 checkAchievements();
 saveProgress();
-if (gameState.completedLocations.filter(k => typeof k === 'number').length >= 10) {
+if (isFinal) {
 setTimeout(showFinalScreen, 3000);
 }
 } else {
@@ -1281,7 +1286,6 @@ document.getElementById('cauldron-contents').innerHTML = '';
 document.getElementById('potion-progress').textContent = `0/3 ингредиентов`;
 const ingredientsContainer = document.getElementById('ingredients-container');
 ingredientsContainer.innerHTML = '';
-// Перемешать ингредиенты и добавить ложные
 const allIngredients = [
 { name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' },
 { name: 'Паутина акромантула', emoji: '🕸️' }, { name: 'Песок часов', emoji: '⌛' },
@@ -1292,7 +1296,6 @@ const allIngredients = [
 ];
 const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
 const shuffled = [...allIngredients].sort(() => Math.random() - 0.5).slice(0, 6);
-// Убедиться, что все нужные ингредиенты есть
 recipeNames.forEach(name => {
 if (!shuffled.find(i => i.name === name)) {
 shuffled[Math.floor(Math.random() * shuffled.length)] = allIngredients.find(i => i.name === name);
@@ -1310,7 +1313,6 @@ ingredientsContainer.appendChild(div);
 });
 document.getElementById('potion-modal').classList.add('show');
 document.getElementById('potion-overlay').classList.add('show');
-// Добавить пузырьки в котёл
 const bubblesContainer = document.getElementById('cauldron-bubbles');
 bubblesContainer.innerHTML = '';
 for (let i = 0; i < 3; i++) {
