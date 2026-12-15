@@ -301,10 +301,10 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="dumbledore-letter">
 <strong>Дорогой ученик!</strong><br><br>
 Накануне Нового года тёмные силы похитили <strong>9 новогодних артефактов</strong>, без которых праздник в Хогвартсе не наступит. Большой Зал замер, ёлка погасла, а Дед Мороз застрял где-то между платформой 9¾ и Диагон-аллеей.<br><br>
-Пройди через все <strong>10 локаций</strong> замка (включая 2 секретные!), решая магические задачи — и верни артефакты до боя курантов!<br><br>
-🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре слева!<br><br>
+Пройди через все <strong>локации</strong> замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
+🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками.<br><br>
 🧪 <strong>Секрет:</strong> собери ингредиенты для зелья и получи магические предметы, которые помогут в пути!<br><br>
-<span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
+<span class="signature">С верой в тебя,<br>Альбус Дамблдор</span>
 </div>
 <button class="btn" onclick="startQuest()">🗺️ Взять карту и начать</button>
 </div>
@@ -312,7 +312,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="screen-bg"></div>
 <div class="map-header">
 <h2 class="map-title">🗺️ Карта Хогвартса</h2>
-<p class="map-subtitle">Выбери локацию и пройди все задания, чтобы получить артефакт. Пройди ВСЕ локации (включая секретные) для финала!</p>
+<p class="map-subtitle">Выбери локацию и пройди все задания, чтобы получить артефакт./p>
 </div>
 <div class="map-container">
 <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
@@ -409,7 +409,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="final-stats" id="final-stats"></div>
 <div class="final-artifacts" id="final-artifacts"></div>
 <div class="final-message">
-<p>Ты собрал все <strong>9 новогодних артефактов</strong> и спас праздник в Хогвартсе! 🎄</p>
+<p>Ты собрал <strong>11 новогодних артефактов</strong> и спас праздник в Хогвартсе! 🎄</p>
 <p>Настоящая магия — это не палочка и не заклинания, а твоё умение мыслить логически и не сдаваться перед трудностями.</p>
 <p><strong>С Новым 2027 годом! ✨🎆</strong></p>
 <p>Пусть в новом году твои нейронные связи работают быстрее, чем «Молния», а любые задачи — от школьных до жизненных — щёлкаются как орешки (или открываются как «Алохомора»).</p>
@@ -830,7 +830,7 @@ if (cloakItem.count <= 0) {
 gameState.specialItems = gameState.specialItems.filter(i => i.id !== 'timeStone');
 }
 const timerDisplay = document.getElementById('timer-display');
-timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО (1 задание)';
+timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО';
 timerDisplay.style.color = '#6ab0ff';
 timerDisplay.style.borderColor = '#6ab0ff';
 updateInventory();
