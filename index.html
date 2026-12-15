@@ -163,10 +163,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .ingredient { width: 80px; height: 80px; background: rgba(0, 204, 102, 0.15); border: 2px solid #00cc66; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: grab; transition: all 0.3s; font-size: 0.8em; color: #e8d5a3; user-select: none; padding: 5px; }
 .ingredient:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(0, 204, 102, 0.6); background: rgba(0, 204, 102, 0.3); }
 .ingredient.dragging { opacity: 0.5; cursor: grabbing; }
-.ingredient.correct { border-color: #00ff00; background: rgba(0, 255, 0, 0.3); box-shadow: 0 0 15px #00ff00; }
-.ingredient.wrong { border-color: #ff3333; background: rgba(255, 0, 0, 0.3); box-shadow: 0 0 15px #ff3333; animation: shake 0.5s; }
-.ingredient.used { opacity: 0.3; pointer-events: none; }
-@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 .ingredient .emoji { font-size: 2em; margin-bottom: 3px; }
 .cauldron-wrapper { display: flex; flex-direction: column; align-items: center; }
 .cauldron { width: 160px; height: 160px; background: radial-gradient(ellipse at center, #2a1a0a 0%, #0a0500 100%); border: 4px solid #8b6914; border-radius: 50% 50% 45% 45%; position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: all 0.5s; overflow: hidden; }
@@ -272,7 +268,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
 </div>
 <div class="score-display">⭐ <span id="score-value">0</span> очков</div>
-<div class="secrets-info">🔮 <strong>Секреты:</strong><br>• 5 заданий + 500 очков<br>• Без подсказок Дамблдора</div>
+<div class="secrets-info">🔮 <strong>Секретные комнаты:</strong><br>• Выполнить 5 заданий и набрать 500 очков<br>• Выполнить 8 заданий без подсказок Дамблдора</div>
 </div>
 <div class="inventory" id="inventory" style="display: none;">
 <div class="inventory-title">🎒 Инвентарь</div>
@@ -290,7 +286,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 </div>
 </div>
 <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта Хогвартса</button>
-<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
+<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">Сброс</button>
 <div class="door-overlay" id="door-overlay">
 <div class="door-container">
 <div class="door-frame">
@@ -316,19 +312,19 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <h1 class="title">Новогоднее приключение<br>в Хогвартсе</h1>
 <div class="dumbledore-letter">
 <strong>Дорогой ученик!</strong><br><br>
-Накануне Нового года тёмные силы похитили <strong>9 новогодних артефактов</strong>, без которых праздник в Хогвартсе не наступит. Большой Зал замер, ёлка погасла, а Дед Мороз застрял где-то между платформой 9¾ и Диагон-аллеей.<br><br>
-Пройди через все <strong>локации</strong> замка (включая 2 секретные!), решая магические задачи — и верни артефакты до боя курантов!<br><br>
+Накануне Нового года тёмные силы похитили <strong>11 новогодних артефактов</strong>, без которых праздник в Хогвартсе не наступит. Большой Зал замер, ёлка погасла, а Дед Мороз застрял где-то между платформой 9¾ и Диагон-аллеей.<br><br>
+Пройди через все <strong>локации</strong> замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
 🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре слева!<br><br>
-🧪 <strong>Секрет:</strong> собери ингредиенты для зелья и получи магические предметы, которые помогут в пути!<br><br>
-<span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
+🧪 <strong>Мини-игра:</strong> собери ингредиенты для зелья и получи магические предметы, которые помогут в пути!<br><br>
+<span class="signature">С верой в тебя,<br>Альбус Дамблдор </span>
 </div>
-<button class="btn" onclick="startQuest()">🗺️ Взять карту и начать</button>
+<button class="btn" onclick="startQuest()"> Взять карту и начать</button>
 </div>
 <div class="screen" id="map-screen">
 <div class="screen-bg"></div>
 <div class="map-header">
-<h2 class="map-title">🗺️ Карта Хогвартса</h2>
-<p class="map-subtitle">Выбери локацию и пройди все задания, чтобы получить артефакт. Пройди ВСЕ локации (включая секретные) для финала!</p>
+<h2 class="map-title"> Карта Хогвартса</h2>
+
 </div>
 <div class="map-container">
 <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
@@ -432,10 +428,10 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <p>Настоящая магия — это не палочка и не заклинания, а твоё умение мыслить логически и не сдаваться перед трудностями.</p>
 <p><strong>С Новым 2027 годом! ✨🎆</strong></p>
 <p>Пусть в новом году твои нейронные связи работают быстрее, чем «Молния», а любые задачи — от школьных до жизненных — щёлкаются как орешки (или открываются как «Алохомора»).</p>
-<p>Желаю крутых оценок на ОГЭ, верных друзей рядом, времени на любимые хобби и никаких «хвостов». Помни: ты уже волшебник — просто иногда нужно чуть больше практики в математике. 🦉</p>
+<p>Желаю крутых оценок, верных друзей рядом, времени на любимые хобби и никаких «хвостов». Помни: ты уже волшебник — просто иногда нужно чуть больше практики в математике. 🦉</p>
 <p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
 </div>
-<button class="btn" onclick="location.reload()">🔄 Пройти ещё раз</button>
+<button class="btn" onclick="location.reload()">Вернуться к карте</button>
 </div>
 <script>
 const locationImages = { greatHall: 'большой зал.jpg', map: 'карта хогварца.jpg', library: 'библиотека.jpg', greenhouse: 'оранжерея.jpg', potions: 'класс зельеварения.jpg', astronomy: 'башня астрономии.jpg', predictions: 'комната предсказаний.jpg', forest: 'запретный лес.jpg', requirements: 'комната требований.jpg', basement: 'подвал.jpg', paradeHall: 'парадный зал.jpg', secretRoom: 'комната требований.jpg', quidditch: 'большой зал.jpg' };
@@ -512,7 +508,7 @@ reward: { name: 'Карта Хогвартса', image: itemImages.map } },
 scene: 'Мадам Пинс разрешает взять древний свиток, но сначала докажи мастерство в вычислениях...',
 tasks: [
 { type: 'input', text: 'Найдите значение выражения: $$8{,}1 \\cdot 7{,}2$$', answer: '58.32',
-hint: 'Умножь 81 на 72, затем раздели на 100 (так как оба числа с одной цифрой после запятой).',
+hint: 'Умножь 81 на 72, затем отдели 2 знака запятой.',
 dumbledore: '$8{,}1 \\cdot 7{,}2 = \\frac{81 \\cdot 72}{100} = \\frac{5832}{100} = 58{,}32$' },
 { type: 'input', text: 'Найдите значение выражения: $$\\dfrac{\\sqrt{75} \\cdot \\sqrt{10}}{\\sqrt{30}}$$', answer: '5',
 hint: 'Используй свойство $\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$ и $\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}$.',
@@ -678,11 +674,11 @@ const hintQuestions = [
 const potionRecipes = [
 { name: 'Зелье невидимости', item: { name: 'Мантия-невидимка', icon: '🧥', id: 'cloak', effect: 'Пропуск задания', count: 1, image: itemImages.cloak }, ingredients: [{ name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' }, { name: 'Паутина акромантула', emoji: '🕸️' }] },
 { name: 'Зелье заморозки времени', item: { name: 'Камень времени', icon: '⏳', id: 'timeStone', effect: 'Заморозка таймера (1 задание)', count: 1, image: itemImages.timeStone }, ingredients: [{ name: 'Песок часов', emoji: '⌛' }, { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' }] },
-{ name: 'Зелье удачи', item: { name: 'Феликс Фелицис', icon: '🍀', id: 'luck', effect: '+50 очков', count: 1, image: itemImages.luck }, ingredients: [{ name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' }, { name: 'Серебряная пыль', emoji: '✨' }] }
+{ name: 'Зелье удачи', item: { name: 'Феликс Фелицис', icon: '🍀', id: 'luck', effect: '+50 очков', count: 1, image: itemImages.luck }, ingredients: [{ name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' }, { name: 'Серебряная пыль', emoji: '⭐' }] }
 ];
 const achievements = [
 { id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено первое задание', check: s => s.completedTasks >= 1 },
-{ id: 'quarter', name: 'Четверть пути', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.completedTasks >= 5 },
+{ id: 'quarter', name: 'Ученик волшебника', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.completedTasks >= 5 },
 { id: 'halfway', name: 'Половина пути', icon: '⭐', desc: 'Пройдено 9 заданий', check: s => s.completedTasks >= 9 },
 { id: 'wizard', name: 'Настоящий волшебник', icon: '🧙', desc: 'Все задания пройдены!', check: s => s.completedTasks >= 23 },
 { id: 'no_hints', name: 'Самостоятельный ум', icon: '🎓', desc: 'Пройдено без подсказок Дамблдора', check: s => s.completedTasks >= 23 && s.dumbledoreHintsUsed === 0 },
@@ -1020,7 +1016,7 @@ if (stoneItem.count <= 0) {
 gameState.specialItems = gameState.specialItems.filter(i => i.id !== 'timeStone');
 }
 const timerDisplay = document.getElementById('timer-display');
-timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО (1 задание)';
+timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО';
 timerDisplay.style.color = '#6ab0ff';
 timerDisplay.style.borderColor = '#6ab0ff';
 updateInventory();
@@ -1051,13 +1047,9 @@ document.getElementById('info-modal-text').innerHTML = `
 • 🧥 <strong>Мантия-невидимка</strong> — пропускает задание<br>
 • ⏳ <strong>Камень времени</strong> — замораживает таймер на <strong>одно задание</strong><br>
 • 🍀 <strong>Феликс Фелицис</strong> — мгновенно +50 очков<br><br>
-<strong>🎮 Улучшенная мини-игра:</strong><br>
-• Показывается название зелья и его эффект<br>
-• Подсвечиваются правильные ингредиенты при добавлении<br>
-• Анимация варки с пузырьками<br>
-• Кнопка «Сбросить» для очистки котла<br>
-• Счётчик попыток<br><br>
-<span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий (смотри в статус-баре слева). Пройди ВСЕ локации, включая секретные, чтобы завершить квест!
+<strong>🎮 Мини-игра:</strong><br>
+•  Подери ингредиенты для зелья и получи магические предметы, которые помогут в пути!<br><br>
+<span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий . Пройди ВСЕ локации, включая секретные, чтобы завершить квест!
 `;
 document.getElementById('info-modal').classList.add('show');
 document.getElementById('info-overlay').classList.add('show');
@@ -1073,7 +1065,7 @@ document.getElementById('info-modal-text').innerHTML = `
 <div style="font-size: 1.3em; text-align: center; margin: 20px 0;">✨ ${locName} ✨</div>
 Ты обнаружил скрытую локацию на карте Хогвартса! Здесь тебя ждут дополнительные задания и уникальный артефакт.<br><br>
 <strong>Найди её на карте</strong> — она подсвечена фиолетовым и отмечена значком <strong>✨ СЕКРЕТНАЯ</strong>.<br><br>
-<em>Пройди все секретные локации, чтобы завершить квест!</em>
+
 `;
 document.getElementById('info-modal').classList.add('show');
 document.getElementById('info-overlay').classList.add('show');
@@ -1645,8 +1637,7 @@ item.textContent = ingredient.emoji;
 contents.appendChild(item);
 document.getElementById('potion-progress').textContent = `${cauldronIngredients.length}/3 ингредиентов`;
 playClick();
-
-// Анимация котла при добавлении
+// Анимация бурления котла (оставлена)
 const cauldron = document.getElementById('cauldron');
 cauldron.classList.add('brewing');
 setTimeout(() => cauldron.classList.remove('brewing'), 1000);
@@ -1655,9 +1646,6 @@ function resetCauldron() {
 cauldronIngredients = [];
 document.getElementById('cauldron-contents').innerHTML = '';
 document.getElementById('potion-progress').textContent = '0/3 ингредиентов';
-document.querySelectorAll('.ingredient').forEach(el => {
-//el.classList.remove('correct', 'wrong', 'used');
-});
 playClick();
 }
 function brewPotion() {
@@ -1672,46 +1660,41 @@ const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
 const cauldronNames = cauldronIngredients.map(i => i.name);
 const isCorrect = recipeNames.every(name => cauldronNames.includes(name));
 if (isCorrect) {
-    playBrewSuccess();
-    const item = { ...currentPotionRecipe.item, count: currentPotionRecipe.item.count };
-    if (!gameState.specialItems.find(i => i.id === item.id)) {
-        gameState.specialItems.push(item);
-    } else {
-        const existing = gameState.specialItems.find(i => i.id === item.id);
-        existing.count += item.count;
-    }
-    gameState.potionsBrewed = (gameState.potionsBrewed || 0) + 1;
-    const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
-    document.getElementById('potion-result').innerHTML = `
-        <p style="color: #00ff00; font-size: 1.3em; font-weight: bold;">✅ Зелье сварено!</p>
-        ${imageHTML}
-        <p style="color: #d4af37; font-size: 1.1em;">Получено: ${item.name}</p>
-        <p style="color: #e8d5a3; font-size: 0.95em;">Эффект: ${item.effect} (${item.count} шт.)</p>
-        <p style="color: #6ab0ff; font-size: 0.9em; margin-top: 10px;">Окно закроется через 3 секунды...</p>
-    `;
-    // Блокируем кнопки после успешной варки
-    document.querySelectorAll('#potion-modal .btn').forEach(btn => btn.disabled = true);
-    document.querySelectorAll('.ingredient').forEach(el => {
-        el.style.pointerEvents = 'none';
-        el.style.opacity = '0.4';
-    });
-    const rect = document.getElementById('potion-modal').getBoundingClientRect();
-    spawnMagicParticles(rect.width / 2, rect.height / 2, 50);
-    updateInventory();
-    saveProgress();
-    checkAchievements();
-    // Автоматически закрываем окно через 3 секунды
-    setTimeout(() => {
-        closePotionModal();
-    }, 3000);
+playBrewSuccess();
+const item = { ...currentPotionRecipe.item, count: currentPotionRecipe.item.count };
+if (!gameState.specialItems.find(i => i.id === item.id)) {
+gameState.specialItems.push(item);
+} else {
+const existing = gameState.specialItems.find(i => i.id === item.id);
+existing.count += item.count;
+}
+gameState.potionsBrewed = (gameState.potionsBrewed || 0) + 1;
+const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
+document.getElementById('potion-result').innerHTML = `
+<p style="color: #00ff00; font-size: 1.3em; font-weight: bold;">✅ Зелье сварено!</p>
+${imageHTML}
+<p style="color: #d4af37; font-size: 1.1em;">Получено: ${item.name}</p>
+<p style="color: #e8d5a3; font-size: 0.95em;">Эффект: ${item.effect} (${item.count} шт.)</p>
+<p style="color: #6ab0ff; font-size: 0.9em; margin-top: 10px;">Окно закроется через 3 секунды...</p>
+`;
+// Блокируем кнопки после успешной варки
+document.querySelectorAll('#potion-modal .btn').forEach(btn => btn.disabled = true);
+document.querySelectorAll('.ingredient').forEach(el => {
+el.style.pointerEvents = 'none';
+el.style.opacity = '0.4';
+});
+const rect = document.getElementById('potion-modal').getBoundingClientRect();
+spawnMagicParticles(rect.width / 2, rect.height / 2, 50);
+updateInventory();
+saveProgress();
+checkAchievements();
+// Автоматически закрываем окно через 3 секунды
+setTimeout(() => {
+closePotionModal();
+}, 3000);
 } else {
 playBrewFail();
 document.getElementById('potion-result').innerHTML = `<p style="color: #ff6b6b; font-size: 1.1em;">❌ Зелье взорвалось! Попытка ${potionAttempts}. Попробуй другие ингредиенты.</p>`;
-const cauldron = document.getElementById('cauldron');
-cauldron.style.background = 'radial-gradient(ellipse at center, #ff3333 0%, #8b0000 100%)';
-setTimeout(() => {
-cauldron.style.background = 'radial-gradient(ellipse at center, #2a1a0a 0%, #0a0500 100%)';
-}, 1000);
 resetCauldron();
 }
 }
