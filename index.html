@@ -1645,17 +1645,7 @@ item.textContent = ingredient.emoji;
 contents.appendChild(item);
 document.getElementById('potion-progress').textContent = `${cauldronIngredients.length}/3 ингредиентов`;
 playClick();
-// Подсветка правильного/неправильного ингредиента
-const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
-if (element) {
-if (recipeNames.includes(ingredient.name)) {
-element.classList.add('correct');
-} else {
-element.classList.add('wrong');
-setTimeout(() => element.classList.remove('wrong'), 500);
-}
-element.classList.add('used');
-}
+
 // Анимация котла при добавлении
 const cauldron = document.getElementById('cauldron');
 cauldron.classList.add('brewing');
@@ -1666,7 +1656,7 @@ cauldronIngredients = [];
 document.getElementById('cauldron-contents').innerHTML = '';
 document.getElementById('potion-progress').textContent = '0/3 ингредиентов';
 document.querySelectorAll('.ingredient').forEach(el => {
-el.classList.remove('correct', 'wrong', 'used');
+//el.classList.remove('correct', 'wrong', 'used');
 });
 playClick();
 }
@@ -1682,32 +1672,38 @@ const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
 const cauldronNames = cauldronIngredients.map(i => i.name);
 const isCorrect = recipeNames.every(name => cauldronNames.includes(name));
 if (isCorrect) {
-playBrewSuccess();
-const item = { ...currentPotionRecipe.item, count: currentPotionRecipe.item.count };
-if (!gameState.specialItems.find(i => i.id === item.id)) {
-gameState.specialItems.push(item);
-} else {
-const existing = gameState.specialItems.find(i => i.id === item.id);
-existing.count += item.count;
-}
-gameState.potionsBrewed = (gameState.potionsBrewed || 0) + 1;
-const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
-document.getElementById('potion-result').innerHTML = `
-<p style="color: #00ff00; font-size: 1.3em; font-weight: bold;">✅ Зелье сварено с ${potionAttempts} попытки!</p>
-${imageHTML}
-<p style="color: #d4af37; font-size: 1.1em;">Получено: ${item.name}</p>
-<p style="color: #e8d5a3; font-size: 0.95em;">Эффект: ${item.effect} (${item.count} шт.)</p>
-`;
-const cauldron = document.getElementById('cauldron');
-cauldron.style.background = 'radial-gradient(ellipse at center, #00ff00 0%, #006400 100%)';
-setTimeout(() => {
-cauldron.style.background = 'radial-gradient(ellipse at center, #2a1a0a 0%, #0a0500 100%)';
-}, 2000);
-const rect = document.getElementById('potion-modal').getBoundingClientRect();
-spawnMagicParticles(rect.width / 2, rect.height / 2, 50);
-updateInventory();
-saveProgress();
-checkAchievements();
+    playBrewSuccess();
+    const item = { ...currentPotionRecipe.item, count: currentPotionRecipe.item.count };
+    if (!gameState.specialItems.find(i => i.id === item.id)) {
+        gameState.specialItems.push(item);
+    } else {
+        const existing = gameState.specialItems.find(i => i.id === item.id);
+        existing.count += item.count;
+    }
+    gameState.potionsBrewed = (gameState.potionsBrewed || 0) + 1;
+    const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
+    document.getElementById('potion-result').innerHTML = `
+        <p style="color: #00ff00; font-size: 1.3em; font-weight: bold;">✅ Зелье сварено!</p>
+        ${imageHTML}
+        <p style="color: #d4af37; font-size: 1.1em;">Получено: ${item.name}</p>
+        <p style="color: #e8d5a3; font-size: 0.95em;">Эффект: ${item.effect} (${item.count} шт.)</p>
+        <p style="color: #6ab0ff; font-size: 0.9em; margin-top: 10px;">Окно закроется через 3 секунды...</p>
+    `;
+    // Блокируем кнопки после успешной варки
+    document.querySelectorAll('#potion-modal .btn').forEach(btn => btn.disabled = true);
+    document.querySelectorAll('.ingredient').forEach(el => {
+        el.style.pointerEvents = 'none';
+        el.style.opacity = '0.4';
+    });
+    const rect = document.getElementById('potion-modal').getBoundingClientRect();
+    spawnMagicParticles(rect.width / 2, rect.height / 2, 50);
+    updateInventory();
+    saveProgress();
+    checkAchievements();
+    // Автоматически закрываем окно через 3 секунды
+    setTimeout(() => {
+        closePotionModal();
+    }, 3000);
 } else {
 playBrewFail();
 document.getElementById('potion-result').innerHTML = `<p style="color: #ff6b6b; font-size: 1.1em;">❌ Зелье взорвалось! Попытка ${potionAttempts}. Попробуй другие ингредиенты.</p>`;
