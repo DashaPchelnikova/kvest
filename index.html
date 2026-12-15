@@ -431,7 +431,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <p>Желаю крутых оценок, верных друзей рядом, времени на любимые хобби и никаких «хвостов». Помни: ты уже волшебник — просто иногда нужно чуть больше практики в математике. 🦉</p>
 <p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
 </div>
-<button class="btn" onclick="location.reload()">Вернуться к карте</button>
+<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v8'); location.reload();">Ещё раз?</button>
 </div>
 <script>
 const locationImages = { greatHall: 'большой зал.jpg', map: 'карта хогварца.jpg', library: 'библиотека.jpg', greenhouse: 'оранжерея.jpg', potions: 'класс зельеварения.jpg', astronomy: 'башня астрономии.jpg', predictions: 'комната предсказаний.jpg', forest: 'запретный лес.jpg', requirements: 'комната требований.jpg', basement: 'подвал.jpg', paradeHall: 'парадный зал.jpg', secretRoom: 'комната требований.jpg', quidditch: 'большой зал.jpg' };
@@ -459,7 +459,7 @@ const exteriorAngleSVG = `<svg class="task-figure" viewBox="0 0 400 200" xmlns="
 <text x="90" y="185" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">A</text>
 <text x="285" y="40" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">B</text>
 <text x="305" y="185" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">C</text>
-<text x="200" y="195" fill="#e8d5a3" font-size="14" text-anchor="middle" font-family="Georgia">∠C = 133°</text>
+
 <text x="330" y="155" fill="#ff6b6b" font-size="14" text-anchor="middle" font-family="Georgia">?</text>
 </svg>`;
 
@@ -482,7 +482,7 @@ const parallelogramSVG = `<svg class="task-figure" viewBox="0 0 400 300" xmlns="
 <text x="360" y="75" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">C</text>
 <text x="140" y="75" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">B</text>
 <text x="240" y="155" fill="#ff6b6b" font-size="16" text-anchor="middle" font-family="Georgia">O</text>
-<text x="225" y="200" fill="#e8d5a3" font-size="13" text-anchor="middle" font-family="Georgia">AC=16, BD=20</text>
+
 </svg>`;
 
 // SVG-чертёж: треугольник на клетчатой бумаге (задание 23)
@@ -494,8 +494,7 @@ const triangleGridSVG = `<svg class="task-figure" viewBox="0 0 320 360" xmlns="h
 </defs>
 <rect width="320" height="360" fill="url(#grid2)"/>
 <polygon points="96,320 224,320 192,32" fill="rgba(212,175,55,0.15)" stroke="#ffd700" stroke-width="2"/>
-<text x="160" y="340" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">осн. = 4</text>
-<text x="240" y="180" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">h = 9</text>
+
 </svg>`;
 
 const questData = [
@@ -627,12 +626,10 @@ dumbledore: '$D = 100 - 96 = 4$. $x_1 = \\frac{10-2}{2} = 4$, $x_2 = \\frac{10+2
 </defs>
 <rect width="320" height="360" fill="url(#grid)"/>
 <polygon points="80,320 280,320 240,80 160,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/>
-<text x="160" y="70" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">2</text>
-<text x="180" y="340" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">5</text>
-<text x="300" y="200" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">7</text>
-</svg>`, answer: '24.5',
+
+</svg>`, answer: '21',
 hint: 'Формула площади трапеции: $S = \\frac{a+b}{2} \\cdot h$. Посчитай по клеткам: верхнее основание, нижнее основание и высоту.',
-dumbledore: 'По клеткам: верхнее основание $a = 2$, нижнее $b = 5$, высота $h = 7$. $S = \\frac{2+5}{2} \\cdot 7 = \\frac{7}{2} \\cdot 7 = 24{,}5$', timer: 40 }
+dumbledore: 'По клеткам: верхнее основание $a = 2$, нижнее $b = 5$, высота $h = 6$. $S = \\frac{2+5}{2} \\cdot 6 = \\frac{7}{2} \\cdot 6 = 21$', timer: 40 }
 ],
 reward: { name: 'Новогодняя звезда', image: itemImages.star } },
 
@@ -783,14 +780,14 @@ noteIndex++;
 setTimeout(playNote, 2000);
 }
 playNote();
-document.getElementById('music-btn').innerHTML = '🔊 Музыка включена';
+
 document.getElementById('music-btn').classList.add('playing');
 }
 function stopMagicMusic() {
 musicPlaying = false;
 musicOscillators.forEach(osc => { try { osc.stop(); } catch(e) {} });
 musicOscillators = [];
-document.getElementById('music-btn').innerHTML = '🔇 Музыка выключена';
+
 document.getElementById('music-btn').classList.remove('playing');
 }
 function toggleMusic() {
