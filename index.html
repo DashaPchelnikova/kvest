@@ -133,7 +133,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 @keyframes modalSlide { from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 .dumbledore-modal { background: linear-gradient(135deg, #1a3a6a, #0a1a3a); border-color: #6ab0ff; box-shadow: 0 0 60px rgba(106, 176, 255, 0.6); }
 .achievement-modal { background: linear-gradient(135deg, #3a1a0a, #1a0a00); border-color: #ffd700; box-shadow: 0 0 60px rgba(255, 215, 0, 0.6); text-align: center; }
-.potion-modal { background: linear-gradient(135deg, #0a2a1a, #051a0f); border-color: #00cc66; box-shadow: 0 0 60px rgba(0, 204, 102, 0.6); max-width: 700px; }
+.potion-modal { background: linear-gradient(135deg, #0a2a1a, #051a0f); border-color: #00cc66; box-shadow: 0 0 60px rgba(0, 204, 102, 0.6); max-width: 750px; }
 .info-modal { background: linear-gradient(135deg, #2a0a3e, #1a0528); border-color: #9b59b6; box-shadow: 0 0 60px rgba(155, 89, 182, 0.6); text-align: center; }
 .hint-modal-title, .achievement-title, .potion-title, .info-modal-title { font-family: 'Cinzel Decorative', serif; font-size: 1.7em; color: #d4af37; margin-bottom: 18px; text-align: center; letter-spacing: 0.04em; }
 .hint-question { font-size: 1.25em; line-height: 1.7; color: #f0e6d2; margin-bottom: 18px; word-spacing: 0.12em; text-align: center; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid #8b6914; }
@@ -155,19 +155,32 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .info-modal-text strong { color: #ffd700; }
 .info-modal-text .secret-highlight { color: #d4af37; font-weight: bold; }
 .potion-area { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
+.potion-recipe-info { text-align: center; margin-bottom: 15px; padding: 12px; background: rgba(212, 175, 55, 0.15); border: 2px solid #d4af37; border-radius: 10px; }
+.potion-recipe-name { font-family: 'Cinzel Decorative', serif; font-size: 1.4em; color: #ffd700; margin-bottom: 8px; }
+.potion-recipe-effect { font-size: 1em; color: #e8d5a3; }
+.potion-recipe-hint { font-size: 0.9em; color: #a0a0a0; margin-top: 5px; font-style: italic; }
 .ingredients-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; min-height: 100px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 2px dashed #00cc66; }
-.ingredient { width: 70px; height: 70px; background: rgba(0, 204, 102, 0.2); border: 2px solid #00cc66; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: grab; transition: all 0.3s; font-size: 0.85em; color: #e8d5a3; user-select: none; }
-.ingredient:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(0, 204, 102, 0.6); }
+.ingredient { width: 80px; height: 80px; background: rgba(0, 204, 102, 0.15); border: 2px solid #00cc66; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: grab; transition: all 0.3s; font-size: 0.8em; color: #e8d5a3; user-select: none; padding: 5px; }
+.ingredient:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(0, 204, 102, 0.6); background: rgba(0, 204, 102, 0.3); }
 .ingredient.dragging { opacity: 0.5; cursor: grabbing; }
-.ingredient .emoji { font-size: 2em; }
-.cauldron { width: 150px; height: 150px; background: radial-gradient(ellipse at center, #2a1a0a 0%, #0a0500 100%); border: 4px solid #8b6914; border-radius: 50% 50% 45% 45%; position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: all 0.3s; }
+.ingredient.correct { border-color: #00ff00; background: rgba(0, 255, 0, 0.3); box-shadow: 0 0 15px #00ff00; }
+.ingredient.wrong { border-color: #ff3333; background: rgba(255, 0, 0, 0.3); box-shadow: 0 0 15px #ff3333; animation: shake 0.5s; }
+.ingredient.used { opacity: 0.3; pointer-events: none; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.ingredient .emoji { font-size: 2em; margin-bottom: 3px; }
+.cauldron-wrapper { display: flex; flex-direction: column; align-items: center; }
+.cauldron { width: 160px; height: 160px; background: radial-gradient(ellipse at center, #2a1a0a 0%, #0a0500 100%); border: 4px solid #8b6914; border-radius: 50% 50% 45% 45%; position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: all 0.5s; overflow: hidden; }
+.cauldron.brewing { animation: cauldronBubble 0.5s infinite alternate; }
+@keyframes cauldronBubble { 0% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.3); } 100% { box-shadow: 0 0 40px rgba(0, 255, 0, 0.8); } }
 .cauldron.drag-over { border-color: #00ff00; box-shadow: 0 0 30px rgba(0, 255, 0, 0.6); transform: scale(1.05); }
 .cauldron .bubbles { position: absolute; top: -20px; width: 100%; height: 20px; }
 .bubble { position: absolute; bottom: 0; width: 8px; height: 8px; background: #00ff00; border-radius: 50%; animation: bubbleRise 1.5s infinite; opacity: 0.7; }
 @keyframes bubbleRise { 0% { transform: translateY(0) scale(1); opacity: 0.7; } 100% { transform: translateY(-20px) scale(0.3); opacity: 0; } }
-.cauldron-contents { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 120px; }
-.cauldron-item { font-size: 1.5em; }
-.potion-progress { margin-top: 15px; font-family: 'Cinzel', serif; color: #00cc66; font-size: 1.1em; }
+.cauldron-contents { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 130px; z-index: 2; }
+.cauldron-item { font-size: 1.8em; animation: dropIn 0.3s; }
+@keyframes dropIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.potion-progress { margin-top: 12px; font-family: 'Cinzel', serif; color: #00cc66; font-size: 1.1em; }
+.potion-attempts { margin-top: 8px; font-size: 0.9em; color: #a0a0a0; }
 .inventory { position: fixed; top: 20px; right: 20px; background: rgba(10, 10, 30, 0.95); border: 2px solid #d4af37; border-radius: 12px; padding: 15px; z-index: 100; max-width: 280px; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
 .inventory-title { font-family: 'Cinzel', serif; font-size: 1.15em; margin-bottom: 10px; text-align: center; border-bottom: 1px solid #d4af37; padding-bottom: 8px; letter-spacing: 0.05em; color: #d4af37; }
 .inventory-section { margin-bottom: 10px; }
@@ -234,6 +247,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .door-container { width: 220px; height: 320px; }
 .dumbledore-letter { padding: 25px 20px; font-size: 1em; }
 .music-btn { top: auto; bottom: 70px; }
+.potion-area { flex-direction: column; }
 }
 </style>
 </head>
@@ -377,20 +391,24 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="potion-modal" id="potion-modal">
 <button class="close-modal" onclick="closePotionModal()">✕</button>
 <h3 class="potion-title">🧪 Мастерская зелий</h3>
-<p style="color: #e8d5a3; text-align: center; margin-bottom: 15px; word-spacing: 0.1em;">Перетащи нужные ингредиенты в котёл, чтобы сварить зелье и получить спецпредмет!</p>
+<div class="potion-recipe-info" id="potion-recipe-info"></div>
 <div class="potion-area">
 <div>
 <div style="color: #00cc66; text-align: center; margin-bottom: 10px; font-family: 'Cinzel', serif;">Ингредиенты:</div>
 <div class="ingredients-container" id="ingredients-container"></div>
 </div>
-<div style="display: flex; flex-direction: column; align-items: center;">
+<div class="cauldron-wrapper">
 <div class="cauldron" id="cauldron" ondrop="dropIngredient(event)" ondragover="allowDrop(event)" ondragleave="leaveCauldron(event)">
 <div class="bubbles" id="cauldron-bubbles"></div>
 <div class="cauldron-contents" id="cauldron-contents"></div>
-<div style="color: #00cc66; font-size: 0.8em; margin-top: 5px;">Котёл</div>
+<div style="color: #00cc66; font-size: 0.8em; margin-top: 5px; z-index: 2;">Котёл</div>
 </div>
 <div class="potion-progress" id="potion-progress">0/3 ингредиентов</div>
-<button class="btn btn-small btn-green" onclick="brewPotion()" style="margin-top: 15px;">⚗️ Сварить!</button>
+<div class="potion-attempts" id="potion-attempts">Попыток: 0</div>
+<div style="display: flex; gap: 10px; margin-top: 10px;">
+<button class="btn btn-small btn-green" onclick="brewPotion()">⚗️ Сварить!</button>
+<button class="btn btn-small" onclick="resetCauldron()" style="background: linear-gradient(135deg, #5c0000, #3a0000);">🔄 Сбросить</button>
+</div>
 </div>
 </div>
 <div id="potion-result" style="margin-top: 15px; text-align: center;"></div>
@@ -437,32 +455,51 @@ secretRoom: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#
 quidditch: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a1a3e" stroke="#ffd700" stroke-width="3"/><circle cx="100" cy="100" r="15" fill="#ffd700"><animate attributeName="r" values="15;18;15" dur="1s" repeatCount="indefinite"/></circle><path d="M85,100 Q70,80 60,90" stroke="#ffd700" stroke-width="2" fill="none"><animate attributeName="d" values="M85,100 Q70,80 60,90;M85,100 Q70,120 60,110;M85,100 Q70,80 60,90" dur="2s" repeatCount="indefinite"/></path><path d="M115,100 Q130,80 140,90" stroke="#ffd700" stroke-width="2" fill="none"><animate attributeName="d" values="M115,100 Q130,80 140,90;M115,100 Q130,120 140,110;M115,100 Q130,80 140,90" dur="2s" repeatCount="indefinite"/></path></svg>`
 };
 
-// SVG-чертёж числовой прямой для задания 4
-const numberLineSVG = `<svg class="task-figure" viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;">
-<line x1="30" y1="60" x2="470" y2="60" stroke="#e8d5a3" stroke-width="2"/>
-<polygon points="470,55 480,60 470,65" fill="#e8d5a3"/>
-<line x1="80" y1="55" x2="80" y2="65" stroke="#e8d5a3" stroke-width="2"/>
-<line x1="230" y1="55" x2="230" y2="65" stroke="#e8d5a3" stroke-width="2"/>
-<line x1="380" y1="55" x2="380" y2="65" stroke="#e8d5a3" stroke-width="2"/>
-<text x="80" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle" font-family="Georgia">5</text>
-<text x="230" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle" font-family="Georgia">6</text>
-<text x="380" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle" font-family="Georgia">7</text>
-<circle cx="200" cy="60" r="6" fill="#ffd700"/>
-<text x="200" y="40" fill="#ffd700" font-size="20" text-anchor="middle" font-family="Georgia" font-weight="bold">A</text>
+// SVG-чертёж: внешний угол треугольника (задание 12)
+const exteriorAngleSVG = `<svg class="task-figure" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;">
+<line x1="50" y1="170" x2="350" y2="170" stroke="#e8d5a3" stroke-width="2"/>
+<polygon points="350,165 360,170 350,175" fill="#e8d5a3"/>
+<polygon points="100,170 300,170 280,50" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/>
+<text x="90" y="185" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">A</text>
+<text x="285" y="40" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">B</text>
+<text x="305" y="185" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">C</text>
+<text x="200" y="195" fill="#e8d5a3" font-size="14" text-anchor="middle" font-family="Georgia">∠C = 133°</text>
+<text x="330" y="155" fill="#ff6b6b" font-size="14" text-anchor="middle" font-family="Georgia">?</text>
 </svg>`;
 
-// SVG-чертёж трапеции на клетчатой бумаге для задания 15
-const trapezoidSVG = `<svg class="task-figure" viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+// SVG-чертёж: треугольник с двумя углами (задание 14)
+const triangleTwoAnglesSVG = `<svg class="task-figure" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;">
+<polygon points="200,40 60,220 340,220" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/>
+<text x="200" y="30" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">72°</text>
+<text x="50" y="235" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">42°</text>
+<text x="350" y="235" fill="#ff6b6b" font-size="18" text-anchor="middle" font-family="Georgia" font-weight="bold">?</text>
+</svg>`;
+
+// SVG-чертёж: параллелограмм с диагоналями (задание 15)
+const parallelogramSVG = `<svg class="task-figure" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;">
+<polygon points="100,250 300,250 350,80 150,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/>
+<line x1="100" y1="250" x2="350" y2="80" stroke="#6ab0ff" stroke-width="2"/>
+<line x1="300" y1="250" x2="150" y2="80" stroke="#6ab0ff" stroke-width="2"/>
+<circle cx="225" cy="165" r="4" fill="#ff6b6b"/>
+<text x="90" y="265" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">A</text>
+<text x="310" y="265" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">D</text>
+<text x="360" y="75" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">C</text>
+<text x="140" y="75" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">B</text>
+<text x="240" y="155" fill="#ff6b6b" font-size="16" text-anchor="middle" font-family="Georgia">O</text>
+<text x="225" y="200" fill="#e8d5a3" font-size="13" text-anchor="middle" font-family="Georgia">AC=16, BD=20</text>
+</svg>`;
+
+// SVG-чертёж: треугольник на клетчатой бумаге (задание 23)
+const triangleGridSVG = `<svg class="task-figure" viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;">
 <defs>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/>
+<pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse">
+<path d="M 32 0 L 0 0 0 32" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/>
 </pattern>
 </defs>
-<rect width="320" height="360" fill="url(#grid)"/>
-<polygon points="80,320 280,320 240,80 160,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/>
-<text x="160" y="70" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">2</text>
-<text x="180" y="340" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">5</text>
-<text x="300" y="200" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">7</text>
+<rect width="320" height="360" fill="url(#grid2)"/>
+<polygon points="96,320 224,320 192,32" fill="rgba(212,175,55,0.15)" stroke="#ffd700" stroke-width="2"/>
+<text x="160" y="340" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">осн. = 4</text>
+<text x="240" y="180" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">h = 9</text>
 </svg>`;
 
 const questData = [
@@ -486,7 +523,18 @@ reward: { name: 'Ключ от оранжереи', image: itemImages.key } },
 { id: 2, name: 'Оранжерея', icon: locationIcons.greenhouse, bgImage: locationImages.greenhouse,
 scene: 'Профессор Спраут просит помочь разобраться с числами на числовой прямой...',
 tasks: [
-{ type: 'choice', text: 'Одно из чисел $\\sqrt{28}, \\sqrt{33}, \\sqrt{38}, \\sqrt{47}$ отмечено на прямой точкой $A$.<br><br>' + numberLineSVG + '<br>Какое это число?', answer: '√33',
+{ type: 'choice', text: 'Одно из чисел $\\sqrt{28}, \\sqrt{33}, \\sqrt{38}, \\sqrt{47}$ отмечено на прямой точкой $A$.<br><br>' + `<svg class="task-figure" viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" style="max-width:500px;">
+<line x1="30" y1="60" x2="470" y2="60" stroke="#e8d5a3" stroke-width="2"/>
+<polygon points="470,55 480,60 470,65" fill="#e8d5a3"/>
+<line x1="80" y1="55" x2="80" y2="65" stroke="#e8d5a3" stroke-width="2"/>
+<line x1="230" y1="55" x2="230" y2="65" stroke="#e8d5a3" stroke-width="2"/>
+<line x1="380" y1="55" x2="380" y2="65" stroke="#e8d5a3" stroke-width="2"/>
+<text x="80" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle" font-family="Georgia">5</text>
+<text x="230" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle" font-family="Georgia">6</text>
+<text x="380" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle" font-family="Georgia">7</text>
+<circle cx="200" cy="60" r="6" fill="#ffd700"/>
+<text x="200" y="40" fill="#ffd700" font-size="20" text-anchor="middle" font-family="Georgia" font-weight="bold">A</text>
+</svg>` + '<br>Какое это число?', answer: '√33',
 choices: ['√28', '√33', '√38', '√47'],
 hint: 'Найди приближённые значения: $\\sqrt{28} \\approx 5{,}29$, $\\sqrt{33} \\approx 5{,}74$, $\\sqrt{38} \\approx 6{,}16$, $\\sqrt{47} \\approx 6{,}86$. Точка A между 5 и 6, ближе к 6.',
 dumbledore: '$\\sqrt{28} \\approx 5{,}29$, $\\sqrt{33} \\approx 5{,}74$, $\\sqrt{38} \\approx 6{,}16$, $\\sqrt{47} \\approx 6{,}86$. Точка A между 5 и 6, ближе к 6 → это $\\sqrt{33}$.' },
@@ -497,11 +545,11 @@ dumbledore: '$3x + 2x = 2 \\Rightarrow 5x = 2 \\Rightarrow x = \\frac{2}{5} = 0{
 reward: { name: 'Волшебная ветка', image: itemImages.branch } },
 
 { id: 3, name: 'Класс зельеварения', icon: locationIcons.potions, bgImage: locationImages.potions,
-scene: 'Снейп требует сварить зелья. Реши задачи на вероятность!',
+scene: 'Снейп требует решить задачу на движение. Докажи, что ты умеешь считать скорость!',
 tasks: [
-{ type: 'input', text: 'У бабушки 20 чашек: 10 с красными цветами, остальные с синими. Бабушка наливает чай в случайно выбранную чашку. Найдите вероятность того, что это будет чашка с синими цветами.', answer: '0.5',
-hint: 'Синих чашек: $20 - 10 = 10$. Вероятность $P = \\frac{10}{20}$.',
-dumbledore: 'Синих чашек: $20 - 10 = 10$. $P = \\frac{10}{20} = 0{,}5$.' },
+{ type: 'input', text: 'Велосипедист ехал 2 часа со скоростью 15 км/ч. Какое расстояние он проехал?', answer: '30',
+hint: 'Расстояние = скорость × время: $S = v \\cdot t$.',
+dumbledore: '$S = v \\cdot t = 15 \\cdot 2 = 30$ км.' },
 { type: 'input', text: 'На экзамене 20 билетов, Саша не выучил 2 из них. Найдите вероятность того, что ему попадётся выученный билет.', answer: '0.9',
 hint: 'Выученных билетов: $20 - 2 = 18$. Вероятность $P = \\frac{18}{20}$.',
 dumbledore: 'Выученных: $20 - 2 = 18$. $P = \\frac{18}{20} = 0{,}9$', timer: 35 }
@@ -535,9 +583,9 @@ reward: { name: 'Хрустальный шар', image: itemImages.crystalBall }
 { id: 6, name: 'Запретный лес', icon: locationIcons.forest, bgImage: locationImages.forest,
 scene: 'Единорог преградил путь. Реши задачи по геометрии...',
 tasks: [
-{ type: 'input', text: 'В треугольнике ABC угол C равен 90°, $\\cos B = \\dfrac{7}{9}$, $AB = 54$. Найдите BC.', answer: '42',
-hint: 'В прямоугольном треугольнике $\\cos B = \\frac{BC}{AB}$. Отсюда $BC = AB \\cdot \\cos B$.',
-dumbledore: '$BC = AB \\cdot \\cos B = 54 \\cdot \\frac{7}{9} = 42$' },
+{ type: 'input', text: 'В треугольнике ABC угол C равен 133°. Найдите внешний угол при вершине C. Ответ дайте в градусах.<br><br>' + exteriorAngleSVG, answer: '47',
+hint: 'Внешний угол смежный с внутренним. Сумма смежных углов = 180°. Внешний угол = 180° − 133°.',
+dumbledore: 'Внешний угол = $180° - 133° = 47°$.' },
 { type: 'input', text: 'В треугольнике ABC известно, что $AB = BC$, $\\angle ABC = 102°$. Найдите угол BCA (в градусах).', answer: '39',
 hint: 'Треугольник равнобедренный, углы при основании равны. Сумма углов = 180°.',
 dumbledore: '$\\angle BCA = \\frac{180° - 102°}{2} = \\frac{78°}{2} = 39°$', timer: 40 }
@@ -545,14 +593,14 @@ dumbledore: '$\\angle BCA = \\frac{180° - 102°}{2} = \\frac{78°}{2} = 39°$',
 reward: { name: 'Светящийся посох', image: itemImages.staff } },
 
 { id: 7, name: 'Комната требований', icon: locationIcons.requirements, bgImage: locationImages.requirements,
-scene: 'Дверь открывается тем, кто знает формулы площадей...',
+scene: 'Дверь открывается тем, кто знает свойства треугольников и параллелограммов...',
 tasks: [
-{ type: 'input', text: 'Сторона квадрата равна $10\\sqrt{2}$. Найдите диагональ этого квадрата.', answer: '20',
-hint: 'Диагональ квадрата: $d = a\\sqrt{2}$.',
-dumbledore: '$d = 10\\sqrt{2} \\cdot \\sqrt{2} = 10 \\cdot 2 = 20$' },
-{ type: 'input', text: 'Найдите площадь параллелограмма, если его стороны равны 5 и 4, а угол между ними равен 30°. Используй формулу $S = ab \\sin \\alpha$', answer: '10',
-hint: '$S = ab \\sin \\alpha = 5 \\cdot 4 \\cdot \\sin 30°$. Вспомни, что $\\sin 30° = 0.5$.',
-dumbledore: '$S = 5 \\cdot 4 \\cdot \\sin 30° = 20 \\cdot 0{,}5 = 10$', timer: 35 }
+{ type: 'input', text: 'В треугольнике два угла равны 72° и 42°. Найдите его третий угол. Ответ дайте в градусах.<br><br>' + triangleTwoAnglesSVG, answer: '66',
+hint: 'Сумма углов треугольника = 180°. Третий угол = 180° − 72° − 42°.',
+dumbledore: 'Третий угол = $180° - 72° - 42° = 66°$.' },
+{ type: 'input', text: 'Диагонали AC и BD параллелограмма ABCD пересекаются в точке O, AC = 16, BD = 20, AB = 5. Найдите DO.<br><br>' + parallelogramSVG, answer: '10',
+hint: 'Диагонали параллелограмма точкой пересечения делятся пополам. $DO = \\frac{BD}{2}$.',
+dumbledore: '$DO = \\frac{BD}{2} = \\frac{20}{2} = 10$.' }
 ],
 reward: { name: 'Ключ от подвала', image: itemImages.basementKey } },
 
@@ -575,7 +623,18 @@ tasks: [
 { type: 'input', text: 'Решите уравнение: $$x^2 - 10x + 24 = 0$$ Если уравнение имеет более одного корня, в ответ запишите меньший из корней.', answer: '4',
 hint: 'Найди дискриминант: $D = 100 - 96 = 4$. Корни: $x = \\frac{10 \\pm 2}{2}$.',
 dumbledore: '$D = 100 - 96 = 4$. $x_1 = \\frac{10-2}{2} = 4$, $x_2 = \\frac{10+2}{2} = 6$. Меньший корень: 4.' },
-{ type: 'input', text: 'На клетчатой бумаге с размером клетки 1×1 изображена трапеция. Найдите её площадь.<br><br>' + trapezoidSVG, answer: '24.5',
+{ type: 'input', text: 'На клетчатой бумаге с размером клетки 1×1 изображена трапеция. Найдите её площадь.<br><br>' + `<svg class="task-figure" viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/>
+</pattern>
+</defs>
+<rect width="320" height="360" fill="url(#grid)"/>
+<polygon points="80,320 280,320 240,80 160,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/>
+<text x="160" y="70" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">2</text>
+<text x="180" y="340" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">5</text>
+<text x="300" y="200" fill="#ffd700" font-size="14" text-anchor="middle" font-family="Georgia">7</text>
+</svg>`, answer: '24.5',
 hint: 'Формула площади трапеции: $S = \\frac{a+b}{2} \\cdot h$. Посчитай по клеткам: верхнее основание, нижнее основание и высоту.',
 dumbledore: 'По клеткам: верхнее основание $a = 2$, нижнее $b = 5$, высота $h = 7$. $S = \\frac{2+5}{2} \\cdot 7 = \\frac{7}{2} \\cdot 7 = 24{,}5$', timer: 40 }
 ],
@@ -600,9 +659,9 @@ tasks: [
 { type: 'input', text: 'Поезд начал движение от станции. За первую секунду состав сдвинулся на 0,2 м, а за каждую следующую секунду он проходил на 0,6 м больше, чем за предыдущую. Сколько метров состав прошёл за первые 8 секунд движения?', answer: '18.4',
 hint: 'Арифметическая прогрессия: $a_1 = 0.2$, $d = 0.6$, $n = 8$. $S_8 = \\frac{2a_1 + d(n-1)}{2} \\cdot n$.',
 dumbledore: '$S_8 = \\frac{2 \\cdot 0.2 + 0.6 \\cdot 7}{2} \\cdot 8 = \\frac{0.4 + 4.2}{2} \\cdot 8 = 2.3 \\cdot 8 = 18.4$ м', timer: 50 },
-{ type: 'input', text: 'Найдите значение выражения: $$\\sqrt{11} \\cdot 3^2 \\cdot \\sqrt{22}$$', answer: '99√2',
-hint: '$\\sqrt{11} \\cdot \\sqrt{22} = \\sqrt{242} = 11\\sqrt{2}$. Умножь на $3^2 = 9$.',
-dumbledore: '$\\sqrt{11} \\cdot \\sqrt{22} = \\sqrt{242} = 11\\sqrt{2}$. $9 \\cdot 11\\sqrt{2} = 99\\sqrt{2}$' }
+{ type: 'input', text: 'На клетчатой бумаге с размером клетки 1×1 изображён треугольник. Найдите его площадь.<br><br>' + triangleGridSVG, answer: '18',
+hint: 'Посчитай по клеткам основание и высоту треугольника. $S = \\frac{a \\cdot h}{2}$.',
+dumbledore: 'По клеткам: основание $a = 4$, высота $h = 9$. $S = \\frac{4 \\cdot 9}{2} = 18$.' }
 ],
 reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch },
 secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.completedTasks >= 8 }
@@ -619,7 +678,7 @@ const hintQuestions = [
 const potionRecipes = [
 { name: 'Зелье невидимости', item: { name: 'Мантия-невидимка', icon: '🧥', id: 'cloak', effect: 'Пропуск задания', count: 1, image: itemImages.cloak }, ingredients: [{ name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' }, { name: 'Паутина акромантула', emoji: '🕸️' }] },
 { name: 'Зелье заморозки времени', item: { name: 'Камень времени', icon: '⏳', id: 'timeStone', effect: 'Заморозка таймера (1 задание)', count: 1, image: itemImages.timeStone }, ingredients: [{ name: 'Песок часов', emoji: '⌛' }, { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' }] },
-{ name: 'Зелье удачи', item: { name: 'Феликс Фелицис', icon: '🍀', id: 'luck', effect: '+50 очков', count: 1, image: itemImages.luck }, ingredients: [{ name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' }, { name: 'Перо совы', emoji: '🪶' }] }
+{ name: 'Зелье удачи', item: { name: 'Феликс Фелицис', icon: '🍀', id: 'luck', effect: '+50 очков', count: 1, image: itemImages.luck }, ingredients: [{ name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' }, { name: 'Серебряная пыль', emoji: '✨' }] }
 ];
 const achievements = [
 { id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено первое задание', check: s => s.completedTasks >= 1 },
@@ -632,7 +691,8 @@ const achievements = [
 { id: 'collector', name: 'Коллекционер', icon: '🎒', desc: 'Собрано 5 артефактов', check: s => s.inventory.length >= 5 },
 { id: 'master', name: 'Мастер Хогвартса', icon: '👑', desc: 'Все артефакты собраны', check: s => s.inventory.length >= 11 },
 { id: 'speed_demon', name: 'Демон скорости', icon: '💨', desc: 'Решено задание на скорость с бонусом', check: s => s.speedBonuses >= 1 },
-{ id: 'secret_finder', name: 'Искатель секретов', icon: '🔮', desc: 'Найдена секретная локация', check: s => s.secretLocationsFound >= 1 }
+{ id: 'secret_finder', name: 'Искатель секретов', icon: '🔮', desc: 'Найдена секретная локация', check: s => s.secretLocationsFound >= 1 },
+{ id: 'alchemist', name: 'Алхимик', icon: '⚗️', desc: 'Сварено 3 зелья', check: s => s.potionsBrewed >= 3 }
 ];
 let gameState = {
 currentLocationId: null, currentTaskIndex: 0, selectedChoice: null,
@@ -640,13 +700,13 @@ completedLocations: [], completedTasks: 0, inventory: [], specialItems: [],
 dumbledoreHintsLeft: 3, dumbledoreHintsUsed: 0,
 unlockedLocations: [0], score: 0, hintsCorrect: 0, hintsWrong: 0,
 consecutiveHintCorrect: 0, unlockedAchievements: new Set(),
-speedBonuses: 0, secretLocationsFound: 0,
+speedBonuses: 0, secretLocationsFound: 0, potionsBrewed: 0,
 timerActive: false, timerValue: 0, timerInterval: null, timerFrozen: false,
 helpShown: false
 };
 function loadProgress() {
 try {
-const saved = localStorage.getItem('hogwarts_quest_v7');
+const saved = localStorage.getItem('hogwarts_quest_v8');
 if (saved) {
 const parsed = JSON.parse(saved);
 gameState = { ...gameState, ...parsed };
@@ -660,7 +720,7 @@ gameState.specialItems = parsed.specialItems || [];
 }
 function saveProgress() {
 try {
-localStorage.setItem('hogwarts_quest_v7', JSON.stringify({
+localStorage.setItem('hogwarts_quest_v8', JSON.stringify({
 ...gameState,
 unlockedAchievements: Array.from(gameState.unlockedAchievements)
 }));
@@ -668,7 +728,7 @@ unlockedAchievements: Array.from(gameState.unlockedAchievements)
 }
 function resetProgress() {
 if (confirm('Сбросить весь прогресс?')) {
-localStorage.removeItem('hogwarts_quest_v7');
+localStorage.removeItem('hogwarts_quest_v8');
 location.reload();
 }
 }
@@ -702,6 +762,8 @@ function playDoorOpen() { playTone(150, 0.5, 'sawtooth', 0.08, 0); playTone(300,
 function playFinal() { const m = [523, 659, 784, 1047, 784, 1047, 1319]; m.forEach((f, i) => playTone(f, 0.25, 'sine', 0.12, i * 0.15)); }
 function playTimerWarning() { playTone(880, 0.1, 'square', 0.1); }
 function playSecretUnlock() { [392, 440, 523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.25, 'sine', 0.15, i * 0.12)); }
+function playBrewSuccess() { [523, 659, 784, 1047, 1319].forEach((f, i) => playTone(f, 0.3, 'sine', 0.15, i * 0.15)); }
+function playBrewFail() { playTone(200, 0.3, 'sawtooth', 0.15, 0); playTone(150, 0.4, 'sawtooth', 0.15, 0.2); }
 function startMagicMusic() {
 const ctx = getAudioCtx();
 if (!ctx || musicPlaying) return;
@@ -989,6 +1051,12 @@ document.getElementById('info-modal-text').innerHTML = `
 • 🧥 <strong>Мантия-невидимка</strong> — пропускает задание<br>
 • ⏳ <strong>Камень времени</strong> — замораживает таймер на <strong>одно задание</strong><br>
 • 🍀 <strong>Феликс Фелицис</strong> — мгновенно +50 очков<br><br>
+<strong>🎮 Улучшенная мини-игра:</strong><br>
+• Показывается название зелья и его эффект<br>
+• Подсвечиваются правильные ингредиенты при добавлении<br>
+• Анимация варки с пузырьками<br>
+• Кнопка «Сбросить» для очистки котла<br>
+• Счётчик попыток<br><br>
 <span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий (смотри в статус-баре слева). Пройди ВСЕ локации, включая секретные, чтобы завершить квест!
 `;
 document.getElementById('info-modal').classList.add('show');
@@ -1487,13 +1555,23 @@ document.getElementById('dumbledore-overlay').classList.remove('show');
 }
 let currentPotionRecipe = null;
 let cauldronIngredients = [];
+let potionAttempts = 0;
 function openPotionGame() {
 playClick();
 currentPotionRecipe = potionRecipes[Math.floor(Math.random() * potionRecipes.length)];
 cauldronIngredients = [];
+potionAttempts = 0;
 document.getElementById('potion-result').innerHTML = '';
 document.getElementById('cauldron-contents').innerHTML = '';
 document.getElementById('potion-progress').textContent = `0/3 ингредиентов`;
+document.getElementById('potion-attempts').textContent = `Попыток: 0`;
+document.getElementById('cauldron').classList.remove('brewing');
+// Показываем информацию о рецепте
+document.getElementById('potion-recipe-info').innerHTML = `
+<div class="potion-recipe-name">🧪 ${currentPotionRecipe.name}</div>
+<div class="potion-recipe-effect">Эффект: ${currentPotionRecipe.item.effect}</div>
+<div class="potion-recipe-hint">Найди 3 нужных ингредиента и перетащи их в котёл!</div>
+`;
 const ingredientsContainer = document.getElementById('ingredients-container');
 ingredientsContainer.innerHTML = '';
 const allIngredients = [
@@ -1501,7 +1579,7 @@ const allIngredients = [
 { name: 'Паутина акромантула', emoji: '🕸️' }, { name: 'Песок часов', emoji: '⌛' },
 { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' },
 { name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' },
-{ name: 'Перо совы', emoji: '🪶' }, { name: 'Жабья кожа', emoji: '🐸' },
+{ name: 'Серебряная пыль', emoji: '⭐' }, { name: 'Жабья кожа', emoji: '🐸' },
 { name: 'Глаз тритона', emoji: '👁️' }, { name: 'Клык вампира', emoji: '🧛' }
 ];
 const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
@@ -1554,11 +1632,9 @@ addIngredientToCauldron(ingredient);
 }
 }
 function clickIngredient(ingredient, element) {
-addIngredientToCauldron(ingredient);
-element.style.opacity = '0.3';
-element.style.pointerEvents = 'none';
+addIngredientToCauldron(ingredient, element);
 }
-function addIngredientToCauldron(ingredient) {
+function addIngredientToCauldron(ingredient, element) {
 if (cauldronIngredients.length >= 3) return;
 if (cauldronIngredients.find(i => i.name === ingredient.name)) return;
 cauldronIngredients.push(ingredient);
@@ -1569,6 +1645,30 @@ item.textContent = ingredient.emoji;
 contents.appendChild(item);
 document.getElementById('potion-progress').textContent = `${cauldronIngredients.length}/3 ингредиентов`;
 playClick();
+// Подсветка правильного/неправильного ингредиента
+const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
+if (element) {
+if (recipeNames.includes(ingredient.name)) {
+element.classList.add('correct');
+} else {
+element.classList.add('wrong');
+setTimeout(() => element.classList.remove('wrong'), 500);
+}
+element.classList.add('used');
+}
+// Анимация котла при добавлении
+const cauldron = document.getElementById('cauldron');
+cauldron.classList.add('brewing');
+setTimeout(() => cauldron.classList.remove('brewing'), 1000);
+}
+function resetCauldron() {
+cauldronIngredients = [];
+document.getElementById('cauldron-contents').innerHTML = '';
+document.getElementById('potion-progress').textContent = '0/3 ингредиентов';
+document.querySelectorAll('.ingredient').forEach(el => {
+el.classList.remove('correct', 'wrong', 'used');
+});
+playClick();
 }
 function brewPotion() {
 if (cauldronIngredients.length !== 3) {
@@ -1576,11 +1676,13 @@ document.getElementById('potion-result').innerHTML = '<p style="color: #ff6b6b;"
 playError();
 return;
 }
+potionAttempts++;
+document.getElementById('potion-attempts').textContent = `Попыток: ${potionAttempts}`;
 const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
 const cauldronNames = cauldronIngredients.map(i => i.name);
 const isCorrect = recipeNames.every(name => cauldronNames.includes(name));
 if (isCorrect) {
-playSuccess();
+playBrewSuccess();
 const item = { ...currentPotionRecipe.item, count: currentPotionRecipe.item.count };
 if (!gameState.specialItems.find(i => i.id === item.id)) {
 gameState.specialItems.push(item);
@@ -1588,27 +1690,33 @@ gameState.specialItems.push(item);
 const existing = gameState.specialItems.find(i => i.id === item.id);
 existing.count += item.count;
 }
+gameState.potionsBrewed = (gameState.potionsBrewed || 0) + 1;
 const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
 document.getElementById('potion-result').innerHTML = `
-<p style="color: #00ff00; font-size: 1.2em;">✅ Зелье сварено!</p>
+<p style="color: #00ff00; font-size: 1.3em; font-weight: bold;">✅ Зелье сварено с ${potionAttempts} попытки!</p>
 ${imageHTML}
 <p style="color: #d4af37; font-size: 1.1em;">Получено: ${item.name}</p>
 <p style="color: #e8d5a3; font-size: 0.95em;">Эффект: ${item.effect} (${item.count} шт.)</p>
 `;
+const cauldron = document.getElementById('cauldron');
+cauldron.style.background = 'radial-gradient(ellipse at center, #00ff00 0%, #006400 100%)';
+setTimeout(() => {
+cauldron.style.background = 'radial-gradient(ellipse at center, #2a1a0a 0%, #0a0500 100%)';
+}, 2000);
 const rect = document.getElementById('potion-modal').getBoundingClientRect();
 spawnMagicParticles(rect.width / 2, rect.height / 2, 50);
 updateInventory();
 saveProgress();
+checkAchievements();
 } else {
-playError();
-document.getElementById('potion-result').innerHTML = '<p style="color: #ff6b6b;">❌ Зелье взорвалось! Попробуй другие ингредиенты.</p>';
-cauldronIngredients = [];
-document.getElementById('cauldron-contents').innerHTML = '';
-document.getElementById('potion-progress').textContent = '0/3 ингредиентов';
-document.querySelectorAll('.ingredient').forEach(el => {
-el.style.opacity = '1';
-el.style.pointerEvents = 'auto';
-});
+playBrewFail();
+document.getElementById('potion-result').innerHTML = `<p style="color: #ff6b6b; font-size: 1.1em;">❌ Зелье взорвалось! Попытка ${potionAttempts}. Попробуй другие ингредиенты.</p>`;
+const cauldron = document.getElementById('cauldron');
+cauldron.style.background = 'radial-gradient(ellipse at center, #ff3333 0%, #8b0000 100%)';
+setTimeout(() => {
+cauldron.style.background = 'radial-gradient(ellipse at center, #2a1a0a 0%, #0a0500 100%)';
+}, 1000);
+resetCauldron();
 }
 }
 function closePotionModal() {
@@ -1644,6 +1752,10 @@ statsContainer.innerHTML = `
 <div class="final-stat">
 <div class="final-stat-value">${gameState.secretLocationsFound}</div>
 <div class="final-stat-label">🔮 Секретов найдено</div>
+</div>
+<div class="final-stat">
+<div class="final-stat-value">${gameState.potionsBrewed || 0}</div>
+<div class="final-stat-label">🧪 Зелий сварено</div>
 </div>
 <div class="final-stat">
 <div class="final-stat-value">${gameState.unlockedAchievements.size}</div>
