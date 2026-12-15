@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Новогоднее приключение в Хогвартсе</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Georgia&display=swap" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -21,7 +23,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .screen { display: none; min-height: 100vh; padding: 20px; position: relative; z-index: 10; }
 .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .screen-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; background-repeat: no-repeat; z-index: -1; }
-.screen-bg::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 26, 0.75); }
+.screen-bg::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 26, 0.55); }
 #start-screen { text-align: center; }
 #start-screen .screen-bg { background-image: url('большой зал.jpg'); }
 .hogwarts-crest { width: 180px; height: 180px; margin: 0 auto 30px; animation: float 3s ease-in-out infinite; }
@@ -79,8 +81,8 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .door-text { font-family: 'Cinzel Decorative', serif; font-size: 2em; color: #d4af37; margin-top: 30px; text-align: center; letter-spacing: 0.05em; text-shadow: 0 0 20px rgba(212, 175, 55, 0.8); }
 #task-screen { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
 #task-screen .screen-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
-#task-screen .screen-bg::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 26, 0.82); }
-.task-container { background: rgba(15, 15, 35, 0.92); border: 3px solid #d4af37; border-radius: 15px; padding: 35px; width: 100%; box-shadow: 0 0 40px rgba(212, 175, 55, 0.2); position: relative; z-index: 2; }
+#task-screen .screen-bg::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 26, 0.55); }
+.task-container { background: rgba(15, 15, 35, 0.85); border: 3px solid #d4af37; border-radius: 15px; padding: 35px; width: 100%; box-shadow: 0 0 40px rgba(212, 175, 55, 0.2); position: relative; z-index: 2; }
 .task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 2px solid #d4af37; flex-wrap: wrap; gap: 10px; }
 .task-location { font-family: 'Cinzel', serif; font-size: 1.7em; color: #d4af37; letter-spacing: 0.04em; }
 .task-number { background: linear-gradient(135deg, #8b0000, #5c0000); padding: 8px 18px; border-radius: 5px; font-size: 1em; font-family: 'Cinzel', serif; letter-spacing: 0.05em; border: 1px solid #d4af37; }
@@ -91,12 +93,15 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .task-scene { background: rgba(0, 0, 0, 0.4); border: 2px solid #8b6914; border-radius: 10px; padding: 20px; margin-bottom: 25px; font-size: 1.1em; line-height: 1.7; color: #c0b080; font-style: italic; word-spacing: 0.1em; min-height: 60px; }
 .task-scene::before { content: '🕯️ '; }
 .task-text { font-size: 1.35em; line-height: 1.9; margin-bottom: 25px; color: #f0e6d2; word-spacing: 0.12em; letter-spacing: 0.02em; }
+.task-text .katex { color: #ffd700; font-size: 1.15em; }
+.task-text .katex-display { margin: 15px 0; text-align: center; }
 .answer-input { width: 100%; padding: 16px; font-size: 1.3em; font-family: Georgia, serif; background: rgba(255, 255, 255, 0.08); border: 2px solid #d4af37; border-radius: 5px; color: #d4af37; margin-bottom: 18px; letter-spacing: 0.05em; }
 .answer-input:focus { outline: none; border-color: #ffd700; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); background: rgba(255, 255, 255, 0.12); }
 .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
 .choice-btn { background: rgba(139, 0, 0, 0.3); color: #e8d5a3; border: 2px solid #d4af37; padding: 14px 20px; font-size: 1.15em; font-family: Georgia, serif; cursor: pointer; border-radius: 5px; transition: all 0.3s; word-spacing: 0.08em; }
 .choice-btn:hover { background: rgba(139, 0, 0, 0.6); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3); }
 .choice-btn.selected { background: rgba(212, 175, 55, 0.4); border-color: #ffd700; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
+.choice-btn .katex { color: #ffd700; }
 .task-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 15px; }
 .hint-button { background: linear-gradient(135deg, #4a0080, #2d004d); color: #d4af37; border: 2px solid #d4af37; padding: 12px 25px; font-size: 1.05em; font-family: 'Cinzel', serif; cursor: pointer; border-radius: 5px; transition: all 0.3s; letter-spacing: 0.04em; }
 .hint-button:hover:not(:disabled) { background: linear-gradient(135deg, #6000a0, #400070); transform: scale(1.03); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
@@ -121,27 +126,33 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .reward-points { font-family: 'Cinzel', serif; color: #ffd700; font-size: 1.2em; margin-top: 10px; letter-spacing: 0.05em; }
 .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); z-index: 150; }
 .overlay.show { display: block; }
-.hint-modal, .dumbledore-modal, .achievement-modal, .potion-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 3px solid #d4af37; border-radius: 15px; padding: 35px; max-width: 600px; width: 90%; z-index: 200; }
+.hint-modal, .dumbledore-modal, .achievement-modal, .potion-modal, .info-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 3px solid #d4af37; border-radius: 15px; padding: 35px; max-width: 600px; width: 90%; z-index: 200; }
 .hint-modal { background: linear-gradient(135deg, #1a1a3e, #0a0a2e); box-shadow: 0 0 60px rgba(212, 175, 55, 0.6); }
-.hint-modal.show, .dumbledore-modal.show, .achievement-modal.show, .potion-modal.show { display: block; animation: modalSlide 0.4s; }
+.hint-modal.show, .dumbledore-modal.show, .achievement-modal.show, .potion-modal.show, .info-modal.show { display: block; animation: modalSlide 0.4s; }
 @keyframes modalSlide { from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 .dumbledore-modal { background: linear-gradient(135deg, #1a3a6a, #0a1a3a); border-color: #6ab0ff; box-shadow: 0 0 60px rgba(106, 176, 255, 0.6); }
 .achievement-modal { background: linear-gradient(135deg, #3a1a0a, #1a0a00); border-color: #ffd700; box-shadow: 0 0 60px rgba(255, 215, 0, 0.6); text-align: center; }
 .potion-modal { background: linear-gradient(135deg, #0a2a1a, #051a0f); border-color: #00cc66; box-shadow: 0 0 60px rgba(0, 204, 102, 0.6); max-width: 700px; }
-.hint-modal-title, .achievement-title, .potion-title { font-family: 'Cinzel Decorative', serif; font-size: 1.7em; color: #d4af37; margin-bottom: 18px; text-align: center; letter-spacing: 0.04em; }
+.info-modal { background: linear-gradient(135deg, #2a0a3e, #1a0528); border-color: #9b59b6; box-shadow: 0 0 60px rgba(155, 89, 182, 0.6); text-align: center; }
+.hint-modal-title, .achievement-title, .potion-title, .info-modal-title { font-family: 'Cinzel Decorative', serif; font-size: 1.7em; color: #d4af37; margin-bottom: 18px; text-align: center; letter-spacing: 0.04em; }
 .hint-question { font-size: 1.25em; line-height: 1.7; color: #f0e6d2; margin-bottom: 18px; word-spacing: 0.12em; text-align: center; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid #8b6914; }
 .hint-input { width: 100%; padding: 14px; font-size: 1.2em; font-family: Georgia, serif; background: rgba(255, 255, 255, 0.08); border: 2px solid #d4af37; border-radius: 5px; color: #d4af37; margin-bottom: 15px; letter-spacing: 0.05em; }
 .hint-input:focus { outline: none; border-color: #ffd700; }
 .hint-reveal { display: none; padding: 18px; background: rgba(212, 175, 55, 0.2); border: 2px solid #d4af37; border-radius: 10px; margin-top: 18px; font-size: 1.2em; line-height: 1.8; color: #f0e6d2; word-spacing: 0.12em; }
 .hint-reveal.show { display: block; animation: slideIn 0.5s; }
+.hint-reveal .katex { color: #ffd700; font-size: 1.1em; }
 .close-modal { position: absolute; top: 12px; right: 12px; background: #8b0000; border: 2px solid #d4af37; color: #d4af37; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 1.2em; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
 .close-modal:hover { background: #a00000; transform: scale(1.1); }
 .dumbledore-avatar { font-size: 4em; text-align: center; margin-bottom: 15px; }
 .dumbledore-text { font-size: 1.2em; line-height: 1.8; color: #f0e6d2; word-spacing: 0.12em; font-style: italic; text-align: center; }
+.dumbledore-text .katex { color: #ffd700; font-size: 1.15em; }
 .achievement-icon { font-size: 5em; margin: 15px 0; animation: achievementPop 0.8s; }
 @keyframes achievementPop { 0% { transform: scale(0) rotate(-180deg); } 60% { transform: scale(1.3) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
 .achievement-name { font-family: 'Cinzel Decorative', serif; font-size: 1.8em; color: #ffd700; margin-bottom: 10px; letter-spacing: 0.05em; }
 .achievement-desc { font-size: 1.15em; color: #f0e6d2; word-spacing: 0.1em; line-height: 1.6; }
+.info-modal-text { font-size: 1.15em; line-height: 1.8; color: #f0e6d2; word-spacing: 0.1em; text-align: left; margin: 15px 0; }
+.info-modal-text strong { color: #ffd700; }
+.info-modal-text .secret-highlight { color: #d4af37; font-weight: bold; }
 .potion-area { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 20px 0; }
 .ingredients-container { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; min-height: 100px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 2px dashed #00cc66; }
 .ingredient { width: 70px; height: 70px; background: rgba(0, 204, 102, 0.2); border: 2px solid #00cc66; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: grab; transition: all 0.3s; font-size: 0.85em; color: #e8d5a3; user-select: none; }
@@ -172,6 +183,8 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .progress-bar-container { width: 100%; height: 12px; background: rgba(0,0,0,0.5); border-radius: 6px; margin-top: 8px; overflow: hidden; border: 1px solid #d4af37; }
 .progress-bar-fill { height: 100%; background: linear-gradient(90deg, #d4af37, #ffd700, #ffed4e); border-radius: 6px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 10px rgba(212, 175, 55, 0.6); }
 .score-display { font-family: 'Cinzel Decorative', serif; font-size: 1.3em; color: #ffd700; text-align: center; margin-top: 6px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+.secrets-info { font-size: 0.85em; color: #9b59b6; margin-top: 8px; padding-top: 8px; border-top: 1px solid #9b59b6; line-height: 1.5; }
+.secrets-info strong { color: #d4af37; }
 .back-btn { position: fixed; bottom: 20px; left: 20px; background: rgba(10, 10, 30, 0.95); border: 2px solid #d4af37; color: #d4af37; padding: 12px 22px; border-radius: 5px; cursor: pointer; font-family: 'Cinzel', serif; z-index: 100; font-size: 1em; letter-spacing: 0.04em; transition: all 0.3s; }
 .back-btn:hover { background: rgba(139, 0, 0, 0.95); transform: scale(1.05); }
 .reset-btn { position: fixed; bottom: 20px; right: 20px; background: rgba(10, 10, 30, 0.9); border: 2px solid #666; color: #999; padding: 10px 18px; border-radius: 5px; cursor: pointer; font-family: 'Cinzel', serif; z-index: 100; font-size: 0.9em; transition: all 0.3s; }
@@ -243,6 +256,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
 </div>
 <div class="score-display">⭐ <span id="score-value">0</span> очков</div>
+<div class="secrets-info" id="secrets-info">🔮 <strong>Секреты:</strong><br>• 5 заданий + 500 очков<br>• Без подсказок Дамблдора</div>
 </div>
 <div class="inventory" id="inventory" style="display: none;">
 <div class="inventory-title">🎒 Инвентарь</div>
@@ -287,7 +301,8 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="dumbledore-letter">
 <strong>Дорогой ученик!</strong><br><br>
 Накануне Нового года тёмные силы похитили <strong>9 новогодних артефактов</strong>, без которых праздник в Хогвартсе не наступит. Большой Зал замер, ёлка погасла, а Дед Мороз застрял где-то между платформой 9¾ и Диагон-аллеей.<br><br>
-Пройди через все локации замка, решая магические задачи — и верни артефакты до боя курантов! На некоторых локациях тебя ждёт не одно, а сразу несколько испытаний. Есть задания на скорость — решай быстрее, чтобы получить бонусные очки!<br><br>
+Пройди через все <strong>10 локаций</strong> замка (включая 2 секретные!), решая магические задачи — и верни артефакты до боя курантов!<br><br>
+🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре слева!<br><br>
 🧪 <strong>Секрет:</strong> собери ингредиенты для зелья и получи магические предметы, которые помогут в пути!<br><br>
 <span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
 </div>
@@ -297,7 +312,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="screen-bg"></div>
 <div class="map-header">
 <h2 class="map-title">🗺️ Карта Хогвартса</h2>
-<p class="map-subtitle">Выбери локацию и пройди все задания, чтобы получить артефакт</p>
+<p class="map-subtitle">Выбери локацию и пройди все задания, чтобы получить артефакт. Пройди ВСЕ локации (включая секретные) для финала!</p>
 </div>
 <div class="map-container">
 <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
@@ -379,6 +394,15 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 </div>
 <div id="potion-result" style="margin-top: 15px; text-align: center;"></div>
 </div>
+<div class="overlay" id="info-overlay"></div>
+<div class="info-modal" id="info-modal">
+<button class="close-modal" onclick="closeInfoModal()">✕</button>
+<h3 class="info-modal-title" id="info-modal-title">📖 Подсказка</h3>
+<div class="info-modal-text" id="info-modal-text"></div>
+<div style="text-align: center; margin-top: 20px;">
+<button class="btn btn-small" onclick="closeInfoModal()">Понятно!</button>
+</div>
+</div>
 <div class="screen" id="final-screen">
 <div class="screen-bg"></div>
 <h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
@@ -413,49 +437,49 @@ quidditch: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0
 };
 const questData = [
 { id: 0, name: 'Большой Зал', icon: locationIcons.greatHall, bgImage: locationImages.greatHall, taskNum: 'Старт', scene: 'Ты входишь в Большой Зал. Свечи мерцают, но новогодняя ёлка погасла. Дамблдор вручает тебе карту Хогвартса...', tasks: [{ type: 'start', text: 'Добро пожаловать в Хогвартс! Нажми кнопку, чтобы получить карту и начать путешествие.', answer: null }], reward: { name: 'Карта Хогвартса', image: itemImages.map } },
-{ id: 1, name: 'Библиотека', icon: locationIcons.library, bgImage: locationImages.library, taskNum: 'ОГЭ №6', scene: 'Мадам Пинс разрешает взять древний свиток, но сначала докажи мастерство в вычислениях...', tasks: [
-{ type: 'input', text: 'Найдите значение выражения: (2⁵ · 2³) / 2⁶', answer: '4', hint: 'Используй свойства степеней: aᵐ · aⁿ = aᵐ⁺ⁿ и aᵐ / aⁿ = aᵐ⁻ⁿ.', dumbledore: '2⁵ · 2³ = 2⁸. Затем 2⁸ / 2⁶ = 2² = 4.' },
-{ type: 'input', text: 'Найдите значение выражения: (3⁴ · 3²) / 3⁵', answer: '3', hint: 'Сложи показатели в числителе, потом вычти показатель знаменателя.', dumbledore: '3⁴ · 3² = 3⁶. Затем 3⁶ / 3⁵ = 3¹ = 3.', timer: 30 }
+{ id: 1, name: 'Библиотека', icon: locationIcons.library, bgImage: locationImages.library, taskNum: 'ОГЭ №1, 7', scene: 'Мадам Пинс разрешает взять древний свиток, но сначала докажи мастерство в вычислениях со степенями и корнями...', tasks: [
+{ type: 'input', text: 'Найдите значение выражения: $$9^{-5} \\cdot 3^8$$', answer: '1/9', hint: 'Представь 9 как 3²: $9^{-5} = (3^2)^{-5} = 3^{-10}$. Затем $3^{-10} \\cdot 3^8 = 3^{-2} = \\frac{1}{9}$.', dumbledore: '$9^{-5} \\cdot 3^8 = (3^2)^{-5} \\cdot 3^8 = 3^{-10} \\cdot 3^8 = 3^{-2} = \\frac{1}{9}$' },
+{ type: 'input', text: 'Найдите значение выражения: $$\\frac{\\sqrt{75} \\cdot \\sqrt{10}}{\\sqrt{30}}$$', answer: '5', hint: 'Используй свойство $\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$ и $\\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}$.', dumbledore: '$\\frac{\\sqrt{75} \\cdot \\sqrt{10}}{\\sqrt{30}} = \\sqrt{\\frac{75 \\cdot 10}{30}} = \\sqrt{25} = 5$', timer: 40 }
 ], reward: { name: 'Ключ от оранжереи', image: itemImages.key } },
-{ id: 2, name: 'Оранжерея', icon: locationIcons.greenhouse, bgImage: locationImages.greenhouse, taskNum: 'ОГЭ №7', scene: 'Профессор Спраут просит помочь с магическими уравнениями...', tasks: [
-{ type: 'input', text: 'Решите уравнение: 1/(x−3) = 2/(x+1). В ответе запишите корень.', answer: '7', hint: 'Умножь обе части на (x−3)(x+1).', dumbledore: 'Крест-накрест: x+1 = 2(x−3) → x+1 = 2x−6 → x = 7.' },
-{ type: 'input', text: 'Решите уравнение: 2/(x−1) = 3/(x+2). В ответе запишите корень.', answer: '7', hint: 'Умножь крест-накрест: 2(x+2) = 3(x−1).', dumbledore: '2x+4 = 3x−3 → x = 7.', timer: 45 }
+{ id: 2, name: 'Оранжерея', icon: locationIcons.greenhouse, bgImage: locationImages.greenhouse, taskNum: 'ОГЭ №11, 12', scene: 'Профессор Спраут просит помочь разобраться с графиками функций...', tasks: [
+{ type: 'choice', text: 'Установите соответствие между графиками функций $y = kx + b$ и знаками коэффициентов $k$ и $b$. График проходит через II и IV четверти, пересекает ось y выше нуля.', answer: 'k < 0, b > 0', choices: ['k > 0, b > 0', 'k < 0, b > 0', 'k < 0, b < 0', 'k > 0, b < 0'], hint: 'Если прямая идёт сверху вниз — $k < 0$. Если пересекает ось y выше нуля — $b > 0$.', dumbledore: 'Прямая убывает → $k < 0$. Пересекает ось y выше нуля → $b > 0$. Ответ: $k < 0, b > 0$.' },
+{ type: 'input', text: 'Найдите корень уравнения: $$3x - 2 = -2x$$', answer: '0.4', hint: 'Перенеси все x влево, числа вправо: $3x + 2x = 2$, затем $5x = 2$.', dumbledore: '$3x + 2x = 2 \\Rightarrow 5x = 2 \\Rightarrow x = \\frac{2}{5} = 0.4$', timer: 30 }
 ], reward: { name: 'Волшебная ветка', image: itemImages.branch } },
-{ id: 3, name: 'Класс зельеварения', icon: locationIcons.potions, bgImage: locationImages.potions, taskNum: 'ОГЭ №8', scene: 'Снейп требует сварить зелья. Реши задачи на проценты!', tasks: [
-{ type: 'input', text: 'Товар стоил некоторое количество рублей. После снижения цены на 20% он стал стоить 480 рублей. Найдите первоначальную цену.', answer: '600', hint: 'Новая цена = 80% от старой. 0.8 · x = 480.', dumbledore: '480 / 0.8 = 600 рублей.' },
-{ type: 'input', text: 'Цена товара повысилась на 25% и стала равна 500 рублей. Найдите первоначальную цену.', answer: '400', hint: 'Новая цена = 125% от старой. 1.25 · x = 500.', dumbledore: '500 / 1.25 = 400 рублей.', timer: 40 }
+{ id: 3, name: 'Класс зельеварения', icon: locationIcons.potions, bgImage: locationImages.potions, taskNum: 'ОГЭ №14, 15', scene: 'Снейп требует сварить зелья. Реши задачи на вероятность!', tasks: [
+{ type: 'input', text: 'У бабушки 20 чашек: 10 с красными цветами, остальные с синими. Бабушка наливает чай в случайно выбранную чашку. Найдите вероятность того, что это будет чашка с синими цветами.', answer: '0.5', hint: 'Синих чашек: $20 - 10 = 10$. Вероятность $P = \\frac{10}{20}$.', dumbledore: 'Синих чашек: $20 - 10 = 10$. $P = \\frac{10}{20} = 0.5$.' },
+{ type: 'input', text: 'На экзамене 20 билетов, Саша не выучил 2 из них. Найдите вероятность того, что ему попадётся выученный билет.', answer: '0.9', hint: 'Выученных билетов: $20 - 2 = 18$. Вероятность $P = \\frac{18}{20}$.', dumbledore: 'Выученных: $20 - 2 = 18$. $P = \\frac{18}{20} = 0.9$', timer: 35 }
 ], reward: { name: 'Зелье невидимости', image: itemImages.invisibility } },
-{ id: 4, name: 'Башня астрономии', icon: locationIcons.astronomy, bgImage: locationImages.astronomy, taskNum: 'ОГЭ №9', scene: 'Профессор Синистра показывает звёздные задачи...', tasks: [
-{ type: 'input', text: 'Моторная лодка прошла против течения 112 км и вернулась, затратив на обратный путь на 6 часов меньше. Скорость течения 3 км/ч. Найдите скорость лодки в стоячей воде.', answer: '11', hint: '112/(x−3) − 112/(x+3) = 6', dumbledore: 'После упрощения: x² = 121, x = 11 км/ч.' },
-{ type: 'input', text: 'Первый рабочий изготавливает на 2 детали в час больше, чем второй, и выполняет заказ из 120 деталей на 2 часа быстрее. Сколько деталей в час делает второй рабочий?', answer: '10', hint: '120/x − 120/(x+2) = 2', dumbledore: 'После упрощения: x² + 2x − 120 = 0, x = 10.', timer: 60 }
+{ id: 4, name: 'Башня астрономии', icon: locationIcons.astronomy, bgImage: locationImages.astronomy, taskNum: 'ОГЭ №20, 21', scene: 'Профессор Синистра показывает звёздные задачи с формулами...', tasks: [
+{ type: 'input', text: 'Чтобы перевести температуру по шкале Фаренгейта в шкалу Цельсия, используют формулу $$t_C = \\frac{5}{9}(t_F - 32)$$ Сколько градусов по Цельсию соответствует 5° по Фаренгейту?', answer: '-15', hint: 'Подставь $t_F = 5$ в формулу: $t_C = \\frac{5}{9}(5 - 32)$.', dumbledore: '$t_C = \\frac{5}{9}(5 - 32) = \\frac{5}{9} \\cdot (-27) = -15$' },
+{ type: 'input', text: 'Кинетическая энергия тела вычисляется по формуле $$E = \\frac{mv^2}{2}$$ Автомобиль массой 1500 кг обладает кинетической энергией 48 000 Дж. Найдите скорость автомобиля в м/с.', answer: '8', hint: 'Вырази $v^2$: $v^2 = \\frac{2E}{m} = \\frac{2 \\cdot 48000}{1500}$.', dumbledore: '$v^2 = \\frac{2 \\cdot 48000}{1500} = 64 \\Rightarrow v = 8$ м/с', timer: 50 }
 ], reward: { name: 'Звёздный компас', image: itemImages.compass } },
-{ id: 5, name: 'Комната предсказаний', icon: locationIcons.predictions, bgImage: locationImages.predictions, taskNum: 'ОГЭ №10', scene: 'Хрустальный шар показывает будущее через вероятность...', tasks: [
-{ type: 'input', text: 'Из 1000 насосов 5 подтекают. Найдите вероятность того, что случайно выбранный насос не подтекает.', answer: '0.995', hint: 'P(не подтекает) = 1 − P(подтекает) = 1 − 5/1000.', dumbledore: '1 − 0.005 = 0.995.' }
+{ id: 5, name: 'Комната предсказаний', icon: locationIcons.predictions, bgImage: locationImages.predictions, taskNum: 'ОГЭ №25, 26', scene: 'Хрустальный шар показывает будущее через арифметические прогрессии...', tasks: [
+{ type: 'input', text: 'Водитель автомобиля начал торможение. За первую секунду после начала торможения автомобиль проехал 15 м, а за каждую следующую секунду он проезжал на 2 м меньше, чем за предыдущую. Сколько метров автомобиль прошёл за первые 5 секунд торможения?', answer: '55', hint: 'Это арифметическая прогрессия: $a_1 = 15$, $d = -2$. Найди $S_5 = \\frac{2a_1 + d(n-1)}{2} \\cdot n$.', dumbledore: '$S_5 = \\frac{2 \\cdot 15 + (-2) \\cdot 4}{2} \\cdot 5 = \\frac{30 - 8}{2} \\cdot 5 = 11 \\cdot 5 = 55$ м' },
+{ type: 'input', text: 'В амфитеатре 14 рядов. В первом ряду 16 мест, а в каждом следующем на 2 места больше, чем в предыдущем. Сколько всего мест в амфитеатре?', answer: '406', hint: 'Арифметическая прогрессия: $a_1 = 16$, $d = 2$, $n = 14$. $S_n = \\frac{2a_1 + d(n-1)}{2} \\cdot n$.', dumbledore: '$S_{14} = \\frac{2 \\cdot 16 + 2 \\cdot 13}{2} \\cdot 14 = \\frac{32 + 26}{2} \\cdot 14 = 29 \\cdot 14 = 406$', timer: 55 }
 ], reward: { name: 'Хрустальный шар', image: itemImages.crystalBall } },
-{ id: 6, name: 'Запретный лес', icon: locationIcons.forest, bgImage: locationImages.forest, taskNum: 'ОГЭ №11', scene: 'Единорог преградил путь. Узнай, какие точки лежат на графиках...', tasks: [
-{ type: 'choice', text: 'График какой функции проходит через точку (1; 1)?', answer: 'y = −2x + 3', choices: ['y = 2x − 3', 'y = −2x + 3', 'y = 2x + 3', 'y = −2x − 3'], hint: 'Подставь x=1 в каждое уравнение и проверь, получится ли y=1.', dumbledore: 'y = −2·1 + 3 = 1. Точка (1;1) лежит на графике!' },
-{ type: 'choice', text: 'График какой функции проходит через точку (2; 3)?', answer: 'y = x + 1', choices: ['y = 2x − 1', 'y = x + 1', 'y = 3x − 3', 'y = −x + 5'], hint: 'Подставь x=2 и проверь y.', dumbledore: 'y = 2 + 1 = 3. Точка (2;3) на графике y = x + 1.', timer: 30 }
+{ id: 6, name: 'Запретный лес', icon: locationIcons.forest, bgImage: locationImages.forest, taskNum: 'ОГЭ №28, 30', scene: 'Единорог преградил путь. Реши задачи по геометрии...', tasks: [
+{ type: 'input', text: 'В треугольнике ABC угол C равен 90°, $\\cos B = \\frac{7}{9}$, $AB = 54$. Найдите BC.', answer: '42', hint: 'В прямоугольном треугольнике $\\cos B = \\frac{BC}{AB}$. Отсюда $BC = AB \\cdot \\cos B$.', dumbledore: '$BC = AB \\cdot \\cos B = 54 \\cdot \\frac{7}{9} = 42$' },
+{ type: 'input', text: 'В треугольнике ABC известно, что $AB = BC$, $\\angle ABC = 102°$. Найдите угол BCA (в градусах).', answer: '39', hint: 'Треугольник равнобедренный, углы при основании равны. Сумма углов = 180°.', dumbledore: '$\\angle BCA = \\frac{180° - 102°}{2} = \\frac{78°}{2} = 39°$', timer: 40 }
 ], reward: { name: 'Светящийся посох', image: itemImages.staff } },
-{ id: 7, name: 'Комната требований', icon: locationIcons.requirements, bgImage: locationImages.requirements, taskNum: 'ОГЭ №12-13', scene: 'Дверь открывается тем, кто знает прогрессии...', tasks: [
-{ type: 'choice', text: 'В арифметической прогрессии a₁ = 3, d = 4. Найдите a₅.', answer: '19', choices: ['15', '17', '19', '21'], hint: 'aₙ = a₁ + d(n−1)', dumbledore: 'a₅ = 3 + 4·4 = 19.' },
-{ type: 'input', text: 'В геометрической прогрессии b₁ = 2, q = 3. Найдите b₄.', answer: '54', hint: 'bₙ = b₁ · q^(n−1)', dumbledore: 'b₄ = 2 · 3³ = 2 · 27 = 54.', timer: 40 }
+{ id: 7, name: 'Комната требований', icon: locationIcons.requirements, bgImage: locationImages.requirements, taskNum: 'ОГЭ №32, 33', scene: 'Дверь открывается тем, кто знает формулы площадей...', tasks: [
+{ type: 'input', text: 'Сторона квадрата равна $10\\sqrt{2}$. Найдите диагональ этого квадрата.', answer: '20', hint: 'Диагональ квадрата: $d = a\\sqrt{2}$.', dumbledore: '$d = 10\\sqrt{2} \\cdot \\sqrt{2} = 10 \\cdot 2 = 20$' },
+{ type: 'input', text: 'Найдите площадь параллелограмма, если его стороны равны 5 и 4, а угол между ними равен 30°. (Используй формулу $S = ab \\sin \\alpha$)', answer: '10', hint: '$S = ab \\sin \\alpha = 5 \\cdot 4 \\cdot \\sin 30°$. Вспомни, что $\\sin 30° = 0.5$.', dumbledore: '$S = 5 \\cdot 4 \\cdot \\sin 30° = 20 \\cdot 0.5 = 10$', timer: 35 }
 ], reward: { name: 'Ключ от подвала', image: itemImages.basementKey } },
-{ id: 8, name: 'Подвал Хогвартса', icon: locationIcons.basement, bgImage: locationImages.basement, taskNum: 'ОГЭ №14-15', scene: 'Философский камень охраняют формулы...', tasks: [
-{ type: 'input', text: 'Площадь треугольника S = (a·b·sin α)/2. Найдите sin α, если a=10, b=12, S=30.', answer: '0.5', hint: 'sin α = 2S/(a·b)', dumbledore: 'sin α = 60/120 = 0.5.' },
-{ type: 'input', text: 'Площадь трапеции S = (a+b)·h/2. Найдите h, если a=5, b=7, S=24.', answer: '4', hint: 'h = 2S/(a+b)', dumbledore: 'h = 48/12 = 4.' }
+{ id: 8, name: 'Подвал Хогвартса', icon: locationIcons.basement, bgImage: locationImages.basement, taskNum: 'ОГЭ №19, 37', scene: 'Философский камень охраняют формулы и утверждения...', tasks: [
+{ type: 'input', text: 'Площадь четырёхугольника можно вычислить по формуле $$S = \\frac{d_1 \\cdot d_2 \\cdot \\sin \\alpha}{2}$$ где $d_1, d_2$ — длины диагоналей, $\\alpha$ — угол между ними. Найдите $d_1$, если $d_2 = 7$, $\\sin \\alpha = \\frac{2}{7}$, $S = 4$.', answer: '4', hint: 'Вырази $d_1$: $d_1 = \\frac{2S}{d_2 \\cdot \\sin \\alpha}$.', dumbledore: '$d_1 = \\frac{2 \\cdot 4}{7 \\cdot \\frac{2}{7}} = \\frac{8}{2} = 4$' },
+{ type: 'choice', text: 'Какие из следующих утверждений истинны?<br>1) Любые два равносторонних треугольника подобны.<br>2) В любом прямоугольнике диагонали взаимно перпендикулярны.<br>3) Все диаметры окружности равны между собой.', answer: '1, 3', choices: ['1, 2', '1, 3', '2, 3', '1, 2, 3'], hint: '1) Да — все углы 60°. 2) Нет — только в ромбе. 3) Да — все диаметры = 2r.', dumbledore: '1) Верно (углы по 60°). 2) Неверно (только в ромбе/квадрате). 3) Верно (все = 2r). Ответ: 1, 3.' }
 ], reward: { name: 'Философский камень', image: itemImages.stone } },
-{ id: 9, name: 'Парадный зал', icon: locationIcons.paradeHall, bgImage: locationImages.paradeHall, taskNum: 'ОГЭ №16-19', scene: 'Финальные испытания! Зажги новогоднюю звезду!', tasks: [
-{ type: 'input', text: 'В треугольнике ABC угол A = 45°, угол B = 60°. Найдите угол C.', answer: '75', hint: 'Сумма углов треугольника = 180°.', dumbledore: '180° − 45° − 60° = 75°.' },
-{ type: 'input', text: 'В прямоугольном треугольнике катеты равны 6 и 8. Найдите гипотенузу.', answer: '10', hint: 'Теорема Пифагора: c² = a² + b²', dumbledore: 'c = √(36+64) = √100 = 10.', timer: 30 },
-{ type: 'choice', text: 'Чему равна площадь круга радиуса 3?', answer: '9π', choices: ['6π', '9π', '12π', '3π'], hint: 'S = πr²', dumbledore: 'S = π · 3² = 9π.' }
+{ id: 9, name: 'Парадный зал', icon: locationIcons.paradeHall, bgImage: locationImages.paradeHall, taskNum: 'ОГЭ №38, 39', scene: 'Финальные испытания! Докажи, что ты настоящий волшебник!', tasks: [
+{ type: 'choice', text: 'Какие из следующих утверждений истинны?<br>1) Длина гипотенузы прямоугольного треугольника меньше суммы длин его катетов.<br>2) Если точка лежит на биссектрисе угла, то она равноудалена от сторон этого угла.<br>3) Если диагонали параллелограмма равны, то этот параллелограмм является ромбом.', answer: '1, 2', choices: ['1, 2', '1, 3', '2, 3', '1, 2, 3'], hint: '1) Да — неравенство треугольника. 2) Да — свойство биссектрисы. 3) Нет — это прямоугольник.', dumbledore: '1) Верно. 2) Верно (свойство биссектрисы). 3) Неверно (это прямоугольник, а не ромб). Ответ: 1, 2.' },
+{ type: 'choice', text: 'Какие из следующих утверждений истинны?<br>1) Через заданную точку плоскости можно провести только одну прямую.<br>2) Все равносторонние треугольники подобны.<br>3) Сумма острых углов прямоугольного треугольника равна 90°.', answer: '2, 3', choices: ['1, 2', '1, 3', '2, 3', '1, 2, 3'], hint: '1) Нет — бесконечно много. 2) Да — все углы 60°. 3) Да — 180° − 90° = 90°.', dumbledore: '1) Неверно (бесконечно много). 2) Верно. 3) Верно. Ответ: 2, 3.', timer: 40 }
 ], reward: { name: 'Новогодняя звезда', image: itemImages.star } },
 { id: 10, name: '🔮 Тайная комната', icon: locationIcons.secretRoom, bgImage: locationImages.secretRoom, taskNum: 'СЕКРЕТ', scene: 'Ты нашёл скрытую комнату! Здесь хранятся древние знания...', tasks: [
-{ type: 'input', text: 'Найдите значение: √(144) + √(81)', answer: '21', hint: '√144 = 12, √81 = 9', dumbledore: '12 + 9 = 21.', timer: 25 },
-{ type: 'input', text: 'Решите: |x − 5| = 3. Запишите больший корень.', answer: '8', hint: 'x − 5 = 3 или x − 5 = −3', dumbledore: 'x = 8 или x = 2. Больший: 8.' }
+{ type: 'input', text: 'Найдите значение выражения: $$\\sqrt{11} \\cdot 3^2 \\cdot \\sqrt{22}$$', answer: '99√2', hint: '$\\sqrt{11} \\cdot \\sqrt{22} = \\sqrt{242} = 11\\sqrt{2}$. Умножь на $3^2 = 9$.', dumbledore: '$\\sqrt{11} \\cdot \\sqrt{22} = \\sqrt{242} = 11\\sqrt{2}$. $9 \\cdot 11\\sqrt{2} = 99\\sqrt{2}$', timer: 45 },
+{ type: 'input', text: 'Найдите значение выражения $$\\frac{a^{14}}{a^8}$$ при $a = 2$.', answer: '64', hint: 'Используй свойство $\\frac{a^m}{a^n} = a^{m-n}$.', dumbledore: '$\\frac{a^{14}}{a^8} = a^6 = 2^6 = 64$' }
 ], reward: { name: 'Камень времени', image: itemImages.timeStone }, secret: true, unlockCondition: s => s.completedTasks >= 5 && s.score >= 500 },
 { id: 11, name: '🏆 Поле для квиддича', icon: locationIcons.quidditch, bgImage: locationImages.quidditch, taskNum: 'СЕКРЕТ', scene: 'Ты поймал золотой снитч! Бонусное задание...', tasks: [
-{ type: 'input', text: 'Сколько будет 15² − 12²?', answer: '81', hint: 'Используй формулу разности квадратов: a² − b² = (a−b)(a+b)', dumbledore: '(15−12)(15+12) = 3·27 = 81.', timer: 20 },
-{ type: 'choice', text: 'Чему равен sin 30°?', answer: '0.5', choices: ['0.3', '0.5', '0.7', '1'], hint: 'Вспомни таблицу значений тригонометрических функций.', dumbledore: 'sin 30° = 1/2 = 0.5.' }
+{ type: 'input', text: 'Поезд начал движение от станции. За первую секунду состав сдвинулся на 0,2 м, а за каждую следующую секунду он проходил на 0,6 м больше, чем за предыдущую. Сколько метров состав прошёл за первые 8 секунд движения?', answer: '18.4', hint: 'Арифметическая прогрессия: $a_1 = 0.2$, $d = 0.6$, $n = 8$. $S_8 = \\frac{2a_1 + d(n-1)}{2} \\cdot n$.', dumbledore: '$S_8 = \\frac{2 \\cdot 0.2 + 0.6 \\cdot 7}{2} \\cdot 8 = \\frac{0.4 + 4.2}{2} \\cdot 8 = 2.3 \\cdot 8 = 18.4$ м', timer: 50 },
+{ type: 'input', text: 'Найдите значение: $$4.4 - 1.7 \\cdot 3$$', answer: '-0.7', hint: 'Сначала умножение: $1.7 \\cdot 3 = 5.1$. Затем вычитание.', dumbledore: '$4.4 - 1.7 \\cdot 3 = 4.4 - 5.1 = -0.7$' }
 ], reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch }, secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.completedTasks >= 8 }
 ];
 const hintQuestions = [
@@ -468,7 +492,7 @@ const hintQuestions = [
 ];
 const potionRecipes = [
 { name: 'Зелье невидимости', item: { name: 'Мантия-невидимка', icon: '🧥', id: 'cloak', effect: 'Пропуск задания', count: 1 }, ingredients: [{ name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' }, { name: 'Паутина акромантула', emoji: '🕸️' }] },
-{ name: 'Зелье заморозки времени', item: { name: 'Камень времени', icon: '⏳', id: 'timeStone', effect: 'Остановка таймера', count: 2 }, ingredients: [{ name: 'Песок часов', emoji: '⌛' }, { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' }] },
+{ name: 'Зелье заморозки времени', item: { name: 'Камень времени', icon: '⏳', id: 'timeStone', effect: 'Заморозка таймера (1 задание)', count: 1 }, ingredients: [{ name: 'Песок часов', emoji: '⌛' }, { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' }] },
 { name: 'Зелье удачи', item: { name: 'Феликс Фелицис', icon: '🍀', id: 'luck', effect: '+50 очков', count: 1 }, ingredients: [{ name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' }, { name: 'Перо совы', emoji: '🪶' }] }
 ];
 const achievements = [
@@ -480,7 +504,7 @@ const achievements = [
 { id: 'dumbledore_friend', name: 'Друг Дамблдора', icon: '🤝', desc: 'Использованы все подсказки Дамблдора', check: s => s.dumbledoreHintsUsed >= 3 },
 { id: 'quick_mind', name: 'Быстрый ум', icon: '⚡', desc: '3 правильных примера подряд', check: s => s.consecutiveHintCorrect >= 3 },
 { id: 'collector', name: 'Коллекционер', icon: '🎒', desc: 'Собрано 5 артефактов', check: s => s.inventory.length >= 5 },
-{ id: 'master', name: 'Мастер Хогвартса', icon: '👑', desc: 'Все 9 артефактов собраны', check: s => s.inventory.length >= 9 },
+{ id: 'master', name: 'Мастер Хогвартса', icon: '👑', desc: 'Все артефакты собраны', check: s => s.inventory.length >= 11 },
 { id: 'speed_demon', name: 'Демон скорости', icon: '💨', desc: 'Решено задание на скорость с бонусом', check: s => s.speedBonuses >= 1 },
 { id: 'secret_finder', name: 'Искатель секретов', icon: '🔮', desc: 'Найдена секретная локация', check: s => s.secretLocationsFound >= 1 }
 ];
@@ -491,11 +515,12 @@ dumbledoreHintsLeft: 3, dumbledoreHintsUsed: 0,
 unlockedLocations: [0], score: 0, hintsCorrect: 0, hintsWrong: 0,
 consecutiveHintCorrect: 0, unlockedAchievements: new Set(),
 speedBonuses: 0, secretLocationsFound: 0,
-timerActive: false, timerValue: 0, timerInterval: null, timerFrozen: false
+timerActive: false, timerValue: 0, timerInterval: null, timerFrozen: false,
+helpShown: false
 };
 function loadProgress() {
 try {
-const saved = localStorage.getItem('hogwarts_quest_v2');
+const saved = localStorage.getItem('hogwarts_quest_v4');
 if (saved) {
 const parsed = JSON.parse(saved);
 gameState = { ...gameState, ...parsed };
@@ -509,7 +534,7 @@ gameState.specialItems = parsed.specialItems || [];
 }
 function saveProgress() {
 try {
-localStorage.setItem('hogwarts_quest_v2', JSON.stringify({
+localStorage.setItem('hogwarts_quest_v4', JSON.stringify({
 ...gameState,
 unlockedAchievements: Array.from(gameState.unlockedAchievements)
 }));
@@ -517,7 +542,7 @@ unlockedAchievements: Array.from(gameState.unlockedAchievements)
 }
 function resetProgress() {
 if (confirm('Сбросить весь прогресс?')) {
-localStorage.removeItem('hogwarts_quest_v2');
+localStorage.removeItem('hogwarts_quest_v4');
 location.reload();
 }
 }
@@ -550,6 +575,9 @@ function playAchievement() { [523, 659, 784, 1047].forEach((f, i) => playTone(f,
 function playDoorOpen() { playTone(150, 0.5, 'sawtooth', 0.08, 0); playTone(300, 0.8, 'sine', 0.1, 0.3); }
 function playFinal() { const m = [523, 659, 784, 1047, 784, 1047, 1319]; m.forEach((f, i) => playTone(f, 0.25, 'sine', 0.12, i * 0.15)); }
 function playTimerWarning() { playTone(880, 0.1, 'square', 0.1); }
+function playSecretUnlock() {
+[392, 440, 523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.25, 'sine', 0.15, i * 0.12));
+}
 function startMagicMusic() {
 const ctx = getAudioCtx();
 if (!ctx || musicPlaying) return;
@@ -594,7 +622,7 @@ function resizeParticles() { particlesCanvas.width = window.innerWidth; particle
 window.addEventListener('resize', resizeParticles);
 resizeParticles();
 function spawnMagicParticles(x, y, count = 40) {
-const colors = ['#d4af37', '#ffd700', '#ffed4e', '#ff6b6b', '#00cc66', '#6ab0ff'];
+const colors = ['#d4af37', '#ffd700', '#ffed4e', '#ff6b6b', '#00cc66', '#6ab0ff', '#9b59b6'];
 for (let i = 0; i < count; i++) {
 const angle = (Math.PI * 2 * i) / count;
 const speed = 2 + Math.random() * 4;
@@ -745,6 +773,17 @@ setTimeout(type, speed);
 }
 type();
 }
+function renderMathInElement(el) {
+if (typeof renderMathInElement !== 'undefined') {
+renderMathInElement(el, {
+delimiters: [
+{left: '$$', right: '$$', display: true},
+{left: '$', right: '$', display: false}
+],
+throwOnError: false
+});
+}
+}
 function startTimer(seconds) {
 stopTimer();
 gameState.timerValue = seconds;
@@ -791,7 +830,7 @@ if (cloakItem.count <= 0) {
 gameState.specialItems = gameState.specialItems.filter(i => i.id !== 'timeStone');
 }
 const timerDisplay = document.getElementById('timer-display');
-timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО';
+timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО (1 задание)';
 timerDisplay.style.color = '#6ab0ff';
 timerDisplay.style.borderColor = '#6ab0ff';
 updateInventory();
@@ -809,16 +848,57 @@ document.getElementById('status-bar').style.display = 'block';
 checkSecretLocations();
 updateStatusBar();
 renderMap();
+if (!gameState.helpShown) {
+showHelpModal();
+}
+}
+function showHelpModal() {
+document.getElementById('info-modal-title').textContent = '📖 Как играть';
+document.getElementById('info-modal-text').innerHTML = `
+<strong>💡 Подсказка от Гермионы</strong> — сначала реши простой пример (умножение, деление, степени). За правильный ответ получишь подсказку к задаче и <strong>+25 очков</strong>.<br><br>
+<strong>🧙‍♂️ Помощь Дамблдора</strong> — сразу даёт подробное решение задачи. У тебя всего <strong>3 подсказки</strong> на весь квест!<br><br>
+<strong>🧪 Зельеварение</strong> — перетащи 3 правильных ингредиента в котёл и свари зелье. Получишь спецпредмет:<br>
+• 🧥 <strong>Мантия-невидимка</strong> — пропускает задание<br>
+• ⏳ <strong>Камень времени</strong> — замораживает таймер на <strong>одно задание</strong><br>
+• 🍀 <strong>Феликс Фелицис</strong> — мгновенно +50 очков<br><br>
+<span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий (смотри в статус-баре слева). Пройди ВСЕ локации, включая секретные, чтобы завершить квест!
+`;
+document.getElementById('info-modal').classList.add('show');
+document.getElementById('info-overlay').classList.add('show');
+gameState.helpShown = true;
+}
+function closeInfoModal() {
+document.getElementById('info-modal').classList.remove('show');
+document.getElementById('info-overlay').classList.remove('show');
+}
+function showSecretUnlockNotification(locName) {
+document.getElementById('info-modal-title').textContent = '🔮 ТАЙНАЯ КОМНАТА ОТКРЫТА!';
+document.getElementById('info-modal-text').innerHTML = `
+<div style="font-size: 1.3em; text-align: center; margin: 20px 0;">✨ ${locName} ✨</div>
+Ты обнаружил скрытую локацию на карте Хогвартса! Здесь тебя ждут дополнительные задания и уникальный артефакт.<br><br>
+<strong>Найди её на карте</strong> — она подсвечена фиолетовым и отмечена значком <strong>✨ СЕКРЕТНАЯ</strong>.<br><br>
+<em>Пройди все секретные локации, чтобы завершить квест!</em>
+`;
+document.getElementById('info-modal').classList.add('show');
+document.getElementById('info-overlay').classList.add('show');
 }
 function checkSecretLocations() {
+const newlyUnlocked = [];
 questData.forEach(loc => {
 if (loc.secret && !gameState.unlockedLocations.includes(loc.id)) {
 if (loc.unlockCondition && loc.unlockCondition(gameState)) {
 gameState.unlockedLocations.push(loc.id);
 gameState.secretLocationsFound++;
+newlyUnlocked.push(loc.name);
 }
 }
 });
+if (newlyUnlocked.length > 0) {
+playSecretUnlock();
+setTimeout(() => {
+showSecretUnlockNotification(newlyUnlocked.join(', '));
+}, 500);
+}
 }
 function getTotalTasks() {
 return questData.reduce((sum, loc) => sum + loc.tasks.length, 0);
@@ -945,7 +1025,7 @@ typeWriter(sceneEl, loc.scene, 25);
 } else {
 sceneEl.textContent = 'Продолжаем испытание...';
 }
-document.getElementById('task-text').textContent = task.text;
+document.getElementById('task-text').innerHTML = task.text;
 document.getElementById('feedback').className = 'feedback';
 document.getElementById('feedback').style.display = 'none';
 document.getElementById('reward').classList.remove('show');
@@ -955,26 +1035,22 @@ const hintBtn = document.getElementById('hint-btn');
 const dumbledoreBtn = document.getElementById('dumbledore-btn');
 const potionBtn = document.getElementById('potion-btn');
 const specialBar = document.getElementById('special-items-bar');
-// Сброс состояния кнопок
 checkBtn.style.display = 'inline-block';
 hintBtn.style.display = 'none';
 dumbledoreBtn.style.display = 'none';
 potionBtn.style.display = 'none';
 specialBar.style.display = 'none';
 if (loc.id === 0) {
-// Стартовая локация: показываем только кнопку "Получить карту"
 hintBtn.style.display = 'none';
 dumbledoreBtn.style.display = 'none';
 potionBtn.style.display = 'none';
 } else {
-// Обычные локации: показываем все кнопки
 hintBtn.style.display = 'inline-block';
 dumbledoreBtn.style.display = 'inline-block';
 if (gameState.dumbledoreHintsLeft <= 0) dumbledoreBtn.disabled = true;
 if (gameState.completedTasks >= 3 && !loc.secret) {
 potionBtn.style.display = 'inline-block';
 }
-// Спецпредметы
 const cloakItem = gameState.specialItems.find(i => i.id === 'cloak');
 const timeStoneItem = gameState.specialItems.find(i => i.id === 'timeStone');
 const luckItem = gameState.specialItems.find(i => i.id === 'luck');
@@ -996,10 +1072,7 @@ specialBar.style.display = 'flex';
 if (task.type === 'start') {
 answerArea.innerHTML = '';
 checkBtn.textContent = '🗺️ Получить карту';
-checkBtn.onclick = () => {
-console.log('Кнопка нажата! Переходим к завершению стартового задания.');
-completeCurrentTask();
-};
+checkBtn.onclick = () => completeCurrentTask();
 stopTimer();
 } else if (task.type === 'input') {
 answerArea.innerHTML = `<input type="text" class="answer-input" id="answer-input" placeholder="Введите ответ..." autofocus>`;
@@ -1020,6 +1093,10 @@ checkBtn.onclick = checkAnswer;
 if (task.timer) startTimer(task.timer);
 else stopTimer();
 }
+setTimeout(() => {
+renderMathInElement(document.getElementById('task-text'));
+renderMathInElement(answerArea);
+}, 50);
 }
 function selectChoice(btn) {
 playClick();
@@ -1051,7 +1128,7 @@ if (freezeTimer()) {
 playSuccess();
 const feedback = document.getElementById('feedback');
 feedback.className = 'feedback success';
-feedback.innerHTML = '⏳ Время заморожено! Решай спокойно.';
+feedback.innerHTML = '⏳ Время заморожено на это задание! Решай спокойно.';
 feedback.style.display = 'block';
 updateInventory();
 }
@@ -1142,18 +1219,19 @@ if (!gameState.completedLocations.includes(gameState.currentLocationId)) {
 gameState.completedLocations.push(gameState.currentLocationId);
 }
 checkSecretLocations();
-const isFinal = gameState.completedLocations.filter(k => typeof k === 'number').length >= 10;
+// Проверяем, пройдены ли ВСЕ локации (включая секретные)
+const allLocationsCompleted = questData.every(loc => gameState.completedLocations.includes(loc.id));
 reward.innerHTML = `
 <div class="reward-title">🎁 Артефакт получен!</div>
 <img class="reward-image" src="${loc.reward.image}" alt="${loc.reward.name}">
 <div class="reward-text">${loc.reward.name}</div>
 <div class="reward-points">+${points} очков ✨</div>
-<button class="btn" onclick="showMap()" style="margin-top: 18px;">${isFinal ? '🎄 К финалу!' : '🗺️ Вернуться к карте'}</button>
+<button class="btn" onclick="showMap()" style="margin-top: 18px;">${allLocationsCompleted ? '🎄 К финалу!' : '🗺️ Вернуться к карте'}</button>
 `;
 reward.classList.add('show');
 checkAchievements();
 saveProgress();
-if (isFinal) {
+if (allLocationsCompleted) {
 setTimeout(showFinalScreen, 3000);
 }
 } else {
@@ -1172,6 +1250,8 @@ updateStatusBar();
 function nextTask() {
 gameState.currentTaskIndex++;
 gameState.selectedChoice = null;
+// Сбрасываем заморозку таймера для следующего задания
+gameState.timerFrozen = false;
 showCurrentTask();
 }
 function updateInventory() {
@@ -1239,6 +1319,7 @@ const loc = questData[gameState.currentLocationId];
 const task = loc.tasks[gameState.currentTaskIndex];
 document.getElementById('hint-reveal').innerHTML = `<strong>💡 Подсказка от Гермионы:</strong><br><br>${task.hint}`;
 document.getElementById('hint-reveal').classList.add('show');
+setTimeout(() => renderMathInElement(document.getElementById('hint-reveal')), 50);
 gameState.hintsCorrect++;
 gameState.consecutiveHintCorrect++;
 gameState.score += 25;
@@ -1265,6 +1346,7 @@ const task = loc.tasks[gameState.currentTaskIndex];
 document.getElementById('dumbledore-text').innerHTML = `<em>«${task.dumbledore}»</em><br><br>— Альбус Дамблдор`;
 document.getElementById('dumbledore-modal').classList.add('show');
 document.getElementById('dumbledore-overlay').classList.add('show');
+setTimeout(() => renderMathInElement(document.getElementById('dumbledore-text')), 50);
 gameState.dumbledoreHintsLeft--;
 gameState.dumbledoreHintsUsed++;
 updateStatusBar();
@@ -1459,7 +1541,9 @@ const hintModal = document.getElementById('hint-modal');
 const dumbledoreModal = document.getElementById('dumbledore-modal');
 const achievementModal = document.getElementById('achievement-modal');
 const potionModal = document.getElementById('potion-modal');
-if (achievementModal.classList.contains('show')) closeAchievementModal();
+const infoModal = document.getElementById('info-modal');
+if (infoModal.classList.contains('show')) closeInfoModal();
+else if (achievementModal.classList.contains('show')) closeAchievementModal();
 else if (potionModal.classList.contains('show')) {}
 else if (hintModal.classList.contains('show')) checkHintAnswer();
 else if (document.getElementById('answer-input') && document.activeElement === document.getElementById('answer-input')) checkAnswer();
