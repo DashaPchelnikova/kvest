@@ -178,6 +178,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 .inventory-item.special { background: rgba(155, 89, 182, 0.3); border-color: #9b59b6; }
 .inventory-item:hover::after { content: attr(data-name); position: absolute; bottom: -38px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.95); padding: 5px 10px; border-radius: 5px; font-size: 0.75em; white-space: nowrap; z-index: 101; font-family: Georgia, serif; color: #e8d5a3; border: 1px solid #d4af37; }
 .inventory-empty { color: #666; font-size: 0.9em; font-style: italic; text-align: center; width: 100%; }
+.potion-result-image { width: 90px; height: 90px; border-radius: 10px; border: 3px solid #d4af37; box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); object-fit: cover; margin: 10px auto; display: block; }
 .status-bar { position: fixed; top: 20px; left: 20px; background: rgba(10, 10, 30, 0.95); border: 2px solid #d4af37; border-radius: 12px; padding: 12px 18px; z-index: 100; font-family: 'Cinzel', serif; font-size: 1em; color: #d4af37; box-shadow: 0 5px 20px rgba(0,0,0,0.5); min-width: 220px; }
 .status-bar div { margin: 4px 0; word-spacing: 0.08em; }
 .progress-bar-container { width: 100%; height: 12px; background: rgba(0,0,0,0.5); border-radius: 6px; margin-top: 8px; overflow: hidden; border: 1px solid #d4af37; }
@@ -301,10 +302,10 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="dumbledore-letter">
 <strong>Дорогой ученик!</strong><br><br>
 Накануне Нового года тёмные силы похитили <strong>9 новогодних артефактов</strong>, без которых праздник в Хогвартсе не наступит. Большой Зал замер, ёлка погасла, а Дед Мороз застрял где-то между платформой 9¾ и Диагон-аллеей.<br><br>
-Пройди через все <strong>локации</strong> замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
-🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками.<br><br>
+Пройди через все <strong>10 локаций</strong> замка (включая 2 секретные!), решая магические задачи — и верни артефакты до боя курантов!<br><br>
+🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре слева!<br><br>
 🧪 <strong>Секрет:</strong> собери ингредиенты для зелья и получи магические предметы, которые помогут в пути!<br><br>
-<span class="signature">С верой в тебя,<br>Альбус Дамблдор</span>
+<span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
 </div>
 <button class="btn" onclick="startQuest()">🗺️ Взять карту и начать</button>
 </div>
@@ -312,7 +313,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="screen-bg"></div>
 <div class="map-header">
 <h2 class="map-title">🗺️ Карта Хогвартса</h2>
-<p class="map-subtitle">Выбери локацию и пройди все задания, чтобы получить артефакт./p>
+<p class="map-subtitle">Выбери локацию и пройди все задания, чтобы получить артефакт. Пройди ВСЕ локации (включая секретные) для финала!</p>
 </div>
 <div class="map-container">
 <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
@@ -409,7 +410,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 <div class="final-stats" id="final-stats"></div>
 <div class="final-artifacts" id="final-artifacts"></div>
 <div class="final-message">
-<p>Ты собрал <strong>11 новогодних артефактов</strong> и спас праздник в Хогвартсе! 🎄</p>
+<p>Ты собрал все <strong>артефакты</strong> и спас праздник в Хогвартсе! 🎄</p>
 <p>Настоящая магия — это не палочка и не заклинания, а твоё умение мыслить логически и не сдаваться перед трудностями.</p>
 <p><strong>С Новым 2027 годом! ✨🎆</strong></p>
 <p>Пусть в новом году твои нейронные связи работают быстрее, чем «Молния», а любые задачи — от школьных до жизненных — щёлкаются как орешки (или открываются как «Алохомора»).</p>
@@ -420,7 +421,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, #0a0a1a 
 </div>
 <script>
 const locationImages = { greatHall: 'большой зал.jpg', map: 'карта хогварца.jpg', library: 'библиотека.jpg', greenhouse: 'оранжерея.jpg', potions: 'класс зельеварения.jpg', astronomy: 'башня астрономии.jpg', predictions: 'комната предсказаний.jpg', forest: 'запретный лес.jpg', requirements: 'комната требований.jpg', basement: 'подвал.jpg', paradeHall: 'парадный зал.jpg', secretRoom: 'комната требований.jpg', quidditch: 'большой зал.jpg' };
-const itemImages = { map: 'карта хогварца.jpg', key: 'ключ.jpg', branch: 'ветка.jpg', invisibility: 'зелье невидимости.jpg', compass: 'звёздный компас.jpg', crystalBall: 'хрустальный шар.jpg', staff: 'волшебный посох.jpg', basementKey: 'ключ от подвала.jpg', stone: 'философский камень.jpg', star: 'новогодняя звезда.jpg', timeStone: 'хрустальный шар.jpg', goldenSnitch: 'звёздный компас.jpg' };
+const itemImages = { map: 'карта хогварца.jpg', key: 'ключ.jpg', branch: 'ветка.jpg', invisibility: 'зелье невидимости.jpg', compass: 'звёздный компас.jpg', crystalBall: 'хрустальный шар.jpg', staff: 'волшебный посох.jpg', basementKey: 'ключ от подвала.jpg', stone: 'философский камень.jpg', star: 'новогодняя звезда.jpg', timeStone: 'камень времени.jpg', goldenSnitch: 'золотой снитч.jpg', luck: 'зелье удачи.jpg', cloak: 'мантия невидимка.jpg' };
 const locationIcons = {
 greatHall: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a0a" stroke="#d4af37" stroke-width="3"/><rect x="40" y="110" width="120" height="50" fill="#8b0000" opacity="0.7" rx="3"/><path d="M50,110 L50,80 L100,60 L150,80 L150,110" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="70" cy="95" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/></circle><circle cx="100" cy="85" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="130" cy="95" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.3s" repeatCount="indefinite"/></circle></svg>`,
 library: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#2a1810" stroke="#8b4513" stroke-width="3"/><rect x="45" y="70" width="25" height="70" fill="#8b0000" rx="2"/><rect x="75" y="60" width="25" height="80" fill="#006400" rx="2"/><rect x="105" y="75" width="25" height="65" fill="#00008b" rx="2"/><rect x="135" y="65" width="25" height="75" fill="#4b0082" rx="2"/></svg>`,
@@ -491,9 +492,9 @@ const hintQuestions = [
 { q: '12 × 12 = ?', a: '144' }, { q: '1000 ÷ 8 = ?', a: '125' }
 ];
 const potionRecipes = [
-{ name: 'Зелье невидимости', item: { name: 'Мантия-невидимка', icon: '🧥', id: 'cloak', effect: 'Пропуск задания', count: 1 }, ingredients: [{ name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' }, { name: 'Паутина акромантула', emoji: '🕸️' }] },
-{ name: 'Зелье заморозки времени', item: { name: 'Камень времени', icon: '⏳', id: 'timeStone', effect: 'Заморозка таймера (1 задание)', count: 1 }, ingredients: [{ name: 'Песок часов', emoji: '⌛' }, { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' }] },
-{ name: 'Зелье удачи', item: { name: 'Феликс Фелицис', icon: '🍀', id: 'luck', effect: '+50 очков', count: 1 }, ingredients: [{ name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' }, { name: 'Перо совы', emoji: '🪶' }] }
+{ name: 'Зелье невидимости', item: { name: 'Мантия-невидимка', icon: '🧥', id: 'cloak', effect: 'Пропуск задания', count: 1, image: itemImages.cloak }, ingredients: [{ name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' }, { name: 'Паутина акромантула', emoji: '🕸️' }] },
+{ name: 'Зелье заморозки времени', item: { name: 'Камень времени', icon: '⏳', id: 'timeStone', effect: 'Заморозка таймера (1 задание)', count: 1, image: itemImages.timeStone }, ingredients: [{ name: 'Песок часов', emoji: '⌛' }, { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' }] },
+{ name: 'Зелье удачи', item: { name: 'Феликс Фелицис', icon: '🍀', id: 'luck', effect: '+50 очков', count: 1, image: itemImages.luck }, ingredients: [{ name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' }, { name: 'Перо совы', emoji: '🪶' }] }
 ];
 const achievements = [
 { id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено первое задание', check: s => s.completedTasks >= 1 },
@@ -520,7 +521,7 @@ helpShown: false
 };
 function loadProgress() {
 try {
-const saved = localStorage.getItem('hogwarts_quest_v4');
+const saved = localStorage.getItem('hogwarts_quest_v5');
 if (saved) {
 const parsed = JSON.parse(saved);
 gameState = { ...gameState, ...parsed };
@@ -534,7 +535,7 @@ gameState.specialItems = parsed.specialItems || [];
 }
 function saveProgress() {
 try {
-localStorage.setItem('hogwarts_quest_v4', JSON.stringify({
+localStorage.setItem('hogwarts_quest_v5', JSON.stringify({
 ...gameState,
 unlockedAchievements: Array.from(gameState.unlockedAchievements)
 }));
@@ -542,7 +543,7 @@ unlockedAchievements: Array.from(gameState.unlockedAchievements)
 }
 function resetProgress() {
 if (confirm('Сбросить весь прогресс?')) {
-localStorage.removeItem('hogwarts_quest_v4');
+localStorage.removeItem('hogwarts_quest_v5');
 location.reload();
 }
 }
@@ -575,9 +576,7 @@ function playAchievement() { [523, 659, 784, 1047].forEach((f, i) => playTone(f,
 function playDoorOpen() { playTone(150, 0.5, 'sawtooth', 0.08, 0); playTone(300, 0.8, 'sine', 0.1, 0.3); }
 function playFinal() { const m = [523, 659, 784, 1047, 784, 1047, 1319]; m.forEach((f, i) => playTone(f, 0.25, 'sine', 0.12, i * 0.15)); }
 function playTimerWarning() { playTone(880, 0.1, 'square', 0.1); }
-function playSecretUnlock() {
-[392, 440, 523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.25, 'sine', 0.15, i * 0.12));
-}
+function playSecretUnlock() { [392, 440, 523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.25, 'sine', 0.15, i * 0.12)); }
 function startMagicMusic() {
 const ctx = getAudioCtx();
 if (!ctx || musicPlaying) return;
@@ -794,10 +793,11 @@ const timerValue = document.getElementById('timer-value');
 timerDisplay.style.display = 'block';
 timerValue.textContent = seconds;
 timerDisplay.classList.add('safe');
+timerDisplay.innerHTML = '⏱️ <span id="timer-value">' + seconds + '</span>с';
 gameState.timerInterval = setInterval(() => {
 if (gameState.timerFrozen) return;
 gameState.timerValue--;
-timerValue.textContent = gameState.timerValue;
+document.getElementById('timer-value').textContent = gameState.timerValue;
 if (gameState.timerValue <= 10) {
 timerDisplay.classList.remove('safe');
 if (gameState.timerValue <= 5) playTimerWarning();
@@ -822,15 +822,15 @@ document.getElementById('timer-display').style.display = 'none';
 }
 function freezeTimer() {
 if (!gameState.timerActive) return false;
-const cloakItem = gameState.specialItems.find(i => i.id === 'timeStone' && i.count > 0);
-if (!cloakItem) return false;
+const stoneItem = gameState.specialItems.find(i => i.id === 'timeStone' && i.count > 0);
+if (!stoneItem) return false;
 gameState.timerFrozen = true;
-cloakItem.count--;
-if (cloakItem.count <= 0) {
+stoneItem.count--;
+if (stoneItem.count <= 0) {
 gameState.specialItems = gameState.specialItems.filter(i => i.id !== 'timeStone');
 }
 const timerDisplay = document.getElementById('timer-display');
-timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО';
+timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО (1 задание)';
 timerDisplay.style.color = '#6ab0ff';
 timerDisplay.style.borderColor = '#6ab0ff';
 updateInventory();
@@ -1219,8 +1219,7 @@ if (!gameState.completedLocations.includes(gameState.currentLocationId)) {
 gameState.completedLocations.push(gameState.currentLocationId);
 }
 checkSecretLocations();
-// Проверяем, пройдены ли ВСЕ локации (включая секретные)
-const allLocationsCompleted = questData.every(loc => gameState.completedLocations.includes(loc.id));
+const allLocationsCompleted = questData.every(l => gameState.completedLocations.includes(l.id));
 reward.innerHTML = `
 <div class="reward-title">🎁 Артефакт получен!</div>
 <img class="reward-image" src="${loc.reward.image}" alt="${loc.reward.name}">
@@ -1250,7 +1249,6 @@ updateStatusBar();
 function nextTask() {
 gameState.currentTaskIndex++;
 gameState.selectedChoice = null;
-// Сбрасываем заморозку таймера для следующего задания
 gameState.timerFrozen = false;
 showCurrentTask();
 }
@@ -1277,7 +1275,11 @@ gameState.specialItems.forEach(item => {
 const itemDiv = document.createElement('div');
 itemDiv.className = 'inventory-item special';
 itemDiv.setAttribute('data-name', `${item.name} (${item.effect}) ×${item.count}`);
+if (item.image) {
+itemDiv.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+} else {
 itemDiv.innerHTML = `<span style="font-size: 1.8em;">${item.icon}</span>`;
+}
 specialContainer.appendChild(itemDiv);
 });
 }
@@ -1460,9 +1462,11 @@ gameState.specialItems.push(item);
 const existing = gameState.specialItems.find(i => i.id === item.id);
 existing.count += item.count;
 }
+const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
 document.getElementById('potion-result').innerHTML = `
 <p style="color: #00ff00; font-size: 1.2em;">✅ Зелье сварено!</p>
-<p style="color: #d4af37; font-size: 1.1em;">Получено: ${item.icon} ${item.name}</p>
+${imageHTML}
+<p style="color: #d4af37; font-size: 1.1em;">Получено: ${item.name}</p>
 <p style="color: #e8d5a3; font-size: 0.95em;">Эффект: ${item.effect} (${item.count} шт.)</p>
 `;
 const rect = document.getElementById('potion-modal').getBoundingClientRect();
