@@ -657,7 +657,19 @@ dumbledore: 'По клеткам: основание $a = 4$, высота $h = 
 reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch },
 secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.completedTasks >= 8 }
 ];
-
+  
+// Универсальная нормализация ответа
+function normalizeAnswer(str) {
+    if (!str) return '';
+    return String(str)
+        .trim()                          // убираем пробелы по краям
+        .replace(/\s+/g, '')             // убираем все пробелы внутри
+        .replace(',', '.')               // запятая → точка
+        .replace('−', '-')               // длинное тире → минус
+        .replace('–', '-')               // среднее тире → минус
+        .replace('—', '-')               // длинное тире → минус
+        .toLowerCase();                  // к нижнему регистру
+}
 const hintQuestions = [
 { q: 'Сколько будет 7 × 8?', a: '56' }, { q: 'Квадрат числа 9?', a: '81' },
 { q: '144 ÷ 12 = ?', a: '12' }, { q: 'Куб числа 3?', a: '27' },
@@ -1334,48 +1346,54 @@ saveProgress();
 }
 }
 function checkAnswer() {
-const loc = questData[gameState.currentLocationId];
-const task = loc.tasks[gameState.currentTaskIndex];
-const feedback = document.getElementById('feedback');
-let userAnswer = '';
-if (task.type === 'input') {
-userAnswer = document.getElementById('answer-input').value.trim();
-} else if (task.type === 'choice') {
-userAnswer = gameState.selectedChoice;
-if (!userAnswer) {
-feedback.className = 'feedback error';
-feedback.innerHTML = '⚠️ Выбери один из вариантов ответа!';
-feedback.style.display = 'block';
-playError();
-return;
-}
-}
-if (userAnswer === task.answer) {
-feedback.className = 'feedback success';
-let successMsg = '✨ Правильно! Заклинание сработало!';
-if (task.timer && gameState.timerActive && !gameState.timerFrozen) {
-const timeBonus = Math.floor(gameState.timerValue * 2);
-gameState.score += timeBonus;
-gameState.speedBonuses++;
-successMsg += `<br>⚡ Бонус за скорость: +${timeBonus} очков!`;
-}
-feedback.innerHTML = successMsg;
-feedback.style.display = 'block';
-playSuccess();
-stopTimer();
-const rect = document.getElementById('task-screen').getBoundingClientRect();
-spawnMagicParticles(rect.width / 2, rect.height / 2, 60);
-completeCurrentTask();
-} else {
-feedback.className = 'feedback error';
-let errorMsg = '❌ Неверно. Попробуй ещё раз!';
-if (task.type === 'input') {
-errorMsg += '<br><small style="color: #aaa;">Или используй подсказку — реши простой пример</small>';
-}
-feedback.innerHTML = errorMsg;
-feedback.style.display = 'block';
-playError();
-}
+    const loc = questData[gameState.currentLocationId];
+    const task = loc.tasks[gameState.currentTaskIndex];
+    const feedback = document.getElementById('feedback');
+    let userAnswer = '';
+    
+    if (task.type === 'input') {
+        userAnswer = document.getElementById('answer-input').value.trim();
+    } else if (task.type === 'choice') {
+        userAnswer = gameState.selectedChoice;
+        if (!userAnswer) {
+            feedback.className = 'feedback error';
+            feedback.innerHTML = '⚠️ Выбери один из вариантов ответа!';
+            feedback.style.display = 'block';
+            playError();
+            return;
+        }
+    }
+    
+    // Нормализуем оба ответа перед сравнением
+    const normalizedUser = normalizeAnswer(userAnswer);
+    const normalizedCorrect = normalizeAnswer(task.answer);
+    
+    if (normalizedUser === normalizedCorrect) {
+        feedback.className = 'feedback success';
+        let successMsg = '✨ Правильно! Заклинание сработало!';
+        if (task.timer && gameState.timerActive && !gameState.timerFrozen) {
+            const timeBonus = Math.floor(gameState.timerValue * 2);
+            gameState.score += timeBonus;
+            gameState.speedBonuses++;
+            successMsg += `<br>⚡ Бонус за скорость: +${timeBonus} очков!`;
+        }
+        feedback.innerHTML = successMsg;
+        feedback.style.display = 'block';
+        playSuccess();
+        stopTimer();
+        const rect = document.getElementById('task-screen').getBoundingClientRect();
+        spawnMagicParticles(rect.width / 2, rect.height / 2, 60);
+        completeCurrentTask();
+    } else {
+        feedback.className = 'feedback error';
+        let errorMsg = '❌ Неверно. Попробуй ещё раз!';
+        if (task.type === 'input') {
+            errorMsg += '<br><small style="color: #aaa;">Или используй подсказку — реши простой пример</small>';
+        }
+        feedback.innerHTML = errorMsg;
+        feedback.style.display = 'block';
+        playError();
+    }
 }
 function completeCurrentTask() {
 const loc = questData[gameState.currentLocationId];
