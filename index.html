@@ -2,86 +2,266 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta nameraw="viewport" content="width=device-width, initial-scale=1.0">
-<title>Зельеварение</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новогоднее приключение в Хогвартсе</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Georgia&display=swap" rel="stylesheet">
 <style>
 :root {
-    --bg-dark: #1a1a2e;
-    --bg-card: #16213e;
-    --accent: #0f3460;
-    --gold: #e94560;
-    --text-light: #a0a0a0;
-    --success: #00ff00;
-    --error: #ff6b6b;
+    --gold: #d4af37;
+    --gold-light: #ffd700;
+    --gold-dark: #8b6914;
+    --red: #8b0000;
+    --red-light: #a00000;
+    --green: #00cc66;
+    --purple: #9b59b6;
+    --bg-dark: #0a0a1a;
+    --bg-mid: #1a1a3e;
+    --text-light: #e8d5a3;
+    --text-gold: #f0e6d2;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: var(--bg-dark);
-    color:: var(--text-light);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.overlay {
+body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 50%, #0f1a3a 100%); min-height: 100vh; color: var(--text-light); overflow-x: hidden; position: relative; }
+
+.snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.snowflake { position: absolute; top: -10px; color: white; animation: fall linear infinite; opacity: 0.8; user-select: none; }
+@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+
+.candles-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.candle { position: absolute; width: 4px; height: 30px; background: linear-gradient(to bottom, #f5e6c8, #d4a574); border-radius: 2px; transform-origin: bottom center; animation: sway 2s ease-in-out infinite; }
+.candle::before { content: ''; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 12px; height: 18px; background: radial-gradient(ellipse at center, #ffeb3b 0%, #ff9800 40%, #ff5722 70%, transparent 100%); border-radius: 50% 50% 20% 20%; animation: flicker 0.3s infinite alternate; box-shadow: 0 0 20px #ff9800, 0 0 40px #ff5722; }
+@keyframes flicker { 0% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; } 100% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 0.85; } }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+#particles-canvas, #fireworks-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+#fireworks-canvas { z-index: 4; }
+
+.screen { display: none; min-height: 100vh; padding: 20px; position: relative; z-index: 10; }
+.screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.screen-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; background-repeat: no-repeat; z-index: -1; }
+.screen-bg::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 26, 0.55); }
+
+#start-screen { text-align: center; }
+#start-screen .screen-bg { background-image: url('большой зал.jpg'); }
+
+.hogwarts-crest { width: 150px; height: 150px; margin: 0 auto 25px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+.title { font-family: 'Cinzel Decorative', serif; font-size: 2.8em; color: var(--gold); text-shadow: 0 0 20px rgba(212, 175, 55, 0.6); margin-bottom: 25px; letter-spacing: 0.05em; line-height: 1.3; }
+
+.dumbledore-letter { background: linear-gradient(135deg, rgba(244, 228, 188, 0.95) 0%, rgba(212, 184, 150, 0.95) 100%); color: #3a2a1a; padding: 30px 35px; border-radius: 8px; max-width: 650px; margin: 0 auto 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.6), inset 0 0 30px rgba(139, 105, 20, 0.2); font-style: italic; font-size: 1.1em; line-height: 1.8; word-spacing: 0.1em; border: 3px solid var(--gold-dark); position: relative; }
+.dumbledore-letter::before { content: '✉️'; position: absolute; top: -18px; right: 30px; font-size: 2em; background: var(--bg-dark); padding: 5px 10px; border-radius: 50%; border: 2px solid var(--gold-dark); }
+.dumbledore-letter strong { color: var(--red); font-style: normal; }
+.dumbledore-letter .signature { display: block; margin-top: 20px; text-align: right; font-family: 'Cinzel', serif; font-style: normal; font-weight: bold; color: #5c3a1a; }
+
+.btn { background: linear-gradient(135deg, var(--red) 0%, #5c0000 100%); color: var(--gold); border: 2px solid var(--gold); padding: 14px 35px; font-size: 1.1em; font-family: 'Cinzel', serif; cursor: pointer; border-radius: 5px; transition: all 0.3s; text-transform: uppercase; letter-spacing: 2px; word-spacing: 0.1em; font-weight: 600; }
+.btn:hover { background: linear-gradient(135deg, var(--red-light) 0%, #700000 100%); transform: scale(1.05); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6); }
+.btn:disabled { background: #333; border-color: #666; color: #666; cursor: not-allowed; transform: none; }
+.btn-small { padding: 10px 22px; font-size: 1em; }
+.btn-green { background: linear-gradient(135deg, #006400, #004d00); }
+.btn-green:hover { background: linear-gradient(135deg, #008000, #006400); }
+
+#map-screen { padding: 120px 20px 40px 20px; align-items: stretch; }
+#map-screen .screen-bg { background-image: url('карта хогварца.jpg'); }
+.map-header { text-align: center; margin-bottom: 30px; position: relative; z-index: 2; background: rgba(10, 10, 26, 0.75); padding: 20px; border-radius: 15px; border: 2px solid var(--gold); backdrop-filter: blur(5px); max-width: 800px; margin-left: auto; margin-right: auto; }
+.map-title { font-family: 'Cinzel Decorative', serif; font-size: 2.2em; color: var(--gold-light); letter-spacing: 0.05em; margin-bottom: 10px; text-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 2px 2px 4px rgba(0,0,0,0.9); }
+.map-subtitle { font-size: 1.05em; color: #f0e6d2; word-spacing: 0.1em; text-shadow: 1px 1px 3px rgba(0,0,0,0.9); line-height: 1.5; }
+.map-container { position: relative; max-width: 1200px; margin: 0 auto; width: 100%; z-index: 2; }
+.map-path-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.path-line { stroke: var(--gold); stroke-width: 3; fill: none; stroke-dasharray: 8, 6; opacity: 0.5; }
+.path-line.completed { stroke: var(--green); opacity: 0.8; stroke-dasharray: none; }
+.path-line.current { stroke: #ff6b6b; opacity: 1; stroke-dasharray: none; animation: pathPulse 1.5s infinite; }
+.path-line.secret { stroke: var(--purple); stroke-width: 4; opacity: 0.9; stroke-dasharray: 4, 4; }
+@keyframes pathPulse { 0%, 100% { stroke-opacity: 1; stroke-width: 3; } 50% { stroke-opacity: 0.5; stroke-width: 5; } }
+
+.locations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; position: relative; z-index: 2; }
+
+.location-card { background: rgba(20, 20, 40, 0.88); border: 3px solid var(--gold); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.location-card:hover:not(.locked):not(.completed) { transform: translateY(-6px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5); border-color: var(--gold-light); }
+.location-card.locked { opacity: 0.4; cursor: not-allowed; border-color: #555; filter: grayscale(0.7); }
+.location-card.completed { border-color: var(--green); background: rgba(0, 204, 102, 0.15); }
+.location-card.current { border-color: #ff6b6b; animation: pulse-border 2s infinite; }
+.location-card.secret { border-color: var(--purple); background: linear-gradient(135deg, rgba(155, 89, 182, 0.2), rgba(20, 20, 40, 0.88)); box-shadow: 0 0 25px rgba(155, 89, 182, 0.5); }
+.location-card.secret::before { content: '✨ СЕКРЕТНАЯ'; position: absolute; top: 8px; right: -28px; background: var(--purple); color: white; padding: 2px 30px; font-size: 0.65em; font-family: 'Cinzel', serif; transform: rotate(45deg); letter-spacing: 1px; }
+@keyframes pulse-border { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); } 50% { box-shadow: 0 0 0 8px rgba(255, 107, 107, 0); } }
+
+.location-icon { width: 70px; height: 70px; margin-bottom: 8px; }
+.location-icon svg { width: 100%; height: 100%; }
+.location-name { font-family: 'Cinzel', serif; font-size: 1.05em; font-weight: bold; margin-bottom: 6px; color: var(--gold); letter-spacing: 0.02em; line-height: 1.2; }
+.location-progress { font-size: 0.85em; color: var(--gold-light); margin-bottom: 5px; font-family: 'Cinzel', serif; }
+.location-status { font-size: 0.9em; color: #c0c0c0; word-spacing: 0.06em; }
+.lock-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5em; color: #666; text-shadow: 0 0 10px rgba(0,0,0,0.8); }
+
+.potion-float-btn {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0,0,0,0.7);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 100;
-}
-.overlay.show { display: flex; }
-.potion-modal {
-    background: var(--bg-card);
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: linear-gradient(135deg, #006400 0%, #004d00 100%);
+    border: 3px solid #00cc66;
+    color: #00ff00;
+    padding: 10px;
     border-radius: 15px;
-    padding: 30px;
-    max-width: 600px;
-    width: 90%;
-    position: relative;
-    z-index: 150;
-}
-.close-modal {
-    position: absolute;
-    top: 10px; right: 15px;
-    background: none;
-    border: none;
-    color: var(--text-light);
-    font-size: 1.5em;
     cursor: pointer;
-}
-.potion-title {
-    color: var(--gold);
-    font-size: 1.8em;
-    text-align: center;
-    margin-bottom: 20px;
-}
-.ingredients-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin-bottom: 20px;
-}
-.ingredient {
-    background: var(--accent);
-    border: 2px solid var(--gold);
-    border-radius: 10px;
-    padding: 15px;
-    text-align: center;
-    cursor: pointer;
+    z-index: 99;
     transition: all 0.3s;
+    box-shadow: 0 0 25px rgba(0, 204, 102, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100px;
+    animation: potionGlow 2s ease-in-out infinite alternate;
 }
-.ingredient:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px var(--gold);
+@keyframes potionGlow {
+    0% { box-shadow: 0 0 20px rgba(0, 204, 102, 0.4); }
+    100% { box-shadow: 0 0 35px rgba(0, 204, 102, 0.8), 0 0 50px rgba(0, 255, 100, 0.3); }
 }
-.ingredient.selected {
-    background: var(--gold);
-    color: white;
+.potion-float-btn:hover {
+    transform: translateY(-50%) scale(1.08);
+    background: linear-gradient(135deg, #008000 0%, #006400 100%);
+    box-shadow: 0 0 40px rgba(0, 204, 102, 0.9);
 }
+.potion-float-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: translateY(-50%);
+    animation: none;
+}
+.potion-float-btn img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #00ff00;
+    background: rgba(0,0,0,0.4);
+}
+.potion-float-btn .potion-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8em;
+    text-align: center;
+    color: #00ff00;
+    letter-spacing: 0.05em;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.door-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 300; align-items: center; justify-content: center; flex-direction: column; }
+.door-overlay.show { display: flex; animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.door-container { position: relative; width: 260px; height: 380px; perspective: 1000px; }
+.door-frame { position: absolute; width: 100%; height: 100%; border: 8px solid var(--gold-dark); border-radius: 130px 130px 0 0; background: linear-gradient(135deg, #2a1a0a, #1a0a00); box-shadow: 0 0 50px rgba(212, 175, 55, 0.6), inset 0 0 30px rgba(0,0,0,0.8); }
+.door { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #4a2a0a, #2a1505); border-radius: 130px 130px 0 0; transform-origin: left center; transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: inset 0 0 20px rgba(0,0,0,0.6); }
+.door.open { transform: rotateY(-110deg); }
+.door-handle { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 10px var(--gold); }
+.door-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 130px 130px 0 0; background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.8) 0%, transparent 70%); opacity: 0; transition: opacity 0.5s; }
+.door-glow.show { opacity: 1; animation: glowPulse 1s infinite; }
+@keyframes glowPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+.door-text { font-family: 'Cinzel Decorative', serif; font-size: 1.8em; color: var(--gold); margin-top: 25px; text-align: center; letter-spacing: 0.05em; text-shadow: 0 0 20px rgba(212, 175, 55, 0.8); }
+
+#task-screen { max-width: 850px; margin: 0 auto; padding: 35px 20px; }
+#task-screen .screen-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
+#task-screen .screen-bg::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 26, 0.55); }
+.task-container { background: rgba(15, 15, 35, 0.85); border: 3px solid var(--gold); border-radius: 15px; padding: 30px; width: 100%; box-shadow: 0 0 40px rgba(212, 175, 55, 0.2); position: relative; z-index: 2; }
+.task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 15px; border-bottom: 2px solid var(--gold); flex-wrap: wrap; gap: 10px; }
+.task-location { font-family: 'Cinzel', serif; font-size: 1.5em; color: var(--gold); letter-spacing: 0.04em; }
+.task-progress-indicator { font-family: 'Cinzel', serif; font-size: 0.95em; color: var(--gold-light); background: rgba(0,0,0,0.4); padding: 6px 12px; border-radius: 5px; border: 1px solid var(--gold); }
+.timer-display { font-family: 'Cinzel Decorative', serif; font-size: 1.3em; color: #ff6b6b; background: rgba(255, 0, 0, 0.1); padding: 8px 15px; border-radius: 5px; border: 2px solid #ff6b6b; animation: timerPulse 1s infinite; }
+.timer-display.safe { color: var(--green); border-color: var(--green); background: rgba(0, 204, 102, 0.1); animation: none; }
+@keyframes timerPulse { 0%, 100% { box-shadow: 0 0 10px rgba(255, 107, 107, 0.5); } 50% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.8); } }
+
+.task-scene { background: rgba(0, 0, 0, 0.4); border: 2px solid var(--gold-dark); border-radius: 10px; padding: 18px; margin-bottom: 22px; font-size: 1.05em; line-height: 1.6; color: #c0b080; font-style: italic; word-spacing: 0.08em; min-height: 55px; }
+.task-scene::before { content: '🕯️ '; }
+.task-text { font-size: 1.25em; line-height: 1.8; margin-bottom: 18px; color: var(--text-gold); word-spacing: 0.1em; letter-spacing: 0.02em; }
+.task-text .katex { color: var(--gold-light); font-size: 1.15em; }
+.task-text .katex-display { margin: 15px 0; text-align: center; }
+.task-text .katex-display > .katex { color: var(--gold-light); font-size: 1.4em; }
+.task-figure { background: rgba(255,255,255,0.05); border: 1px solid var(--gold-dark); border-radius: 10px; padding: 12px; margin: 12px auto; display: block; max-width: 100%; }
+
+.answer-input { width: 100%; padding: 14px; font-size: 1.2em; font-family: Georgia, serif; background: rgba(255, 255, 255, 0.08); border: 2px solid var(--gold); border-radius: 5px; color: var(--gold); margin-bottom: 16px; letter-spacing: 0.05em; }
+.answer-input:focus { outline: none; border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); background: rgba(255, 255, 255, 0.12); }
+
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.choice-btn { background: rgba(139, 0, 0, 0.3); color: var(--text-light); border: 2px solid var(--gold); padding: 12px 18px; font-size: 1.05em; font-family: Georgia, serif; cursor: pointer; border-radius: 5px; transition: all 0.3s; word-spacing: 0.08em; }
+.choice-btn:hover { background: rgba(139, 0, 0, 0.6); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3); }
+.choice-btn.selected { background: rgba(212, 175, 55, 0.4); border-color: var(--gold-light); box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); }
+.choice-btn .katex { color: var(--gold-light); }
+
+.task-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.hint-button { background: linear-gradient(135deg, #4a0080, #2d004d); color: var(--gold); border: 2px solid var(--gold); padding: 10px 22px; font-size: 1em; font-family: 'Cinzel', serif; cursor: pointer; border-radius: 5px; transition: all 0.3s; letter-spacing: 0.04em; }
+.hint-button:hover:not(:disabled) { background: linear-gradient(135deg, #6000a0, #400070); transform: scale(1.03); box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+.hint-button:disabled { opacity: 0.4; cursor: not-allowed; }
+.dumbledore-hint-btn { background: linear-gradient(135deg, #1a4a8a, #0a2a5a); }
+.dumbledore-hint-btn:hover:not(:disabled) { background: linear-gradient(135deg, #2a5a9a, #1a3a6a); }
+.hint-count { background: var(--gold); color: #000; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; margin-left: 8px; font-weight: bold; }
+
+.special-items-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; padding: 8px; background: rgba(155, 89, 182, 0.15); border: 1px solid var(--purple); border-radius: 8px; }
+.special-item-btn { background: linear-gradient(135deg, var(--purple), #6c3483); color: white; border: 2px solid var(--gold); padding: 7px 13px; font-size: 0.9em; font-family: 'Cinzel', serif; cursor: pointer; border-radius: 5px; transition: all 0.3s; display: flex; align-items: center; gap: 6px; }
+.special-item-btn:hover:not(:disabled) { transform: scale(1.05); box-shadow: 0 0 15px rgba(155, 89, 182, 0.6); }
+.special-item-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.special-item-btn .count { background: var(--gold); color: #000; padding: 1px 6px; border-radius: 8px; font-size: 0.8em; font-weight: bold; }
+
+.feedback { padding: 14px; border-radius: 8px; margin-top: 16px; font-size: 1.15em; display: none; line-height: 1.6; word-spacing: 0.1em; }
+.feedback.success { background: rgba(0, 204, 102, 0.2); border: 2px solid var(--green); color: #90ee90; display: block; }
+.feedback.error { background: rgba(255, 50, 50, 0.2); border: 2px solid #ff3333; color: #ff9999; display: block; }
+
+.reward { margin-top: 18px; padding: 20px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(139, 105, 20, 0.25)); border: 2px solid var(--gold); border-radius: 10px; display: none; text-align: center; }
+.reward.show { display: block; animation: slideIn 0.6s; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+.reward-title { font-family: 'Cinzel Decorative', serif; font-size: 1.4em; color: var(--gold); margin-bottom: 10px; letter-spacing: 0.04em; }
+.reward-image { width: 160px; height: 160px; margin: 12px auto; border-radius: 10px; border: 3px solid var(--gold); box-shadow: 0 0 25px rgba(212, 175, 55, 0.6); object-fit: cover; background: rgba(0,0,0,0.4); }
+.reward-text { font-size: 1.2em; color: var(--text-gold); word-spacing: 0.12em; }
+.reward-points { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.1em; margin-top: 8px; letter-spacing: 0.05em; }
+
+.overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); z-index: 150; }
+.overlay.show { display: block; }
+
+.hint-modal, .dumbledore-modal, .achievement-modal, .potion-modal, .info-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 3px solid var(--gold); border-radius: 15px; padding: 30px; max-width: 600px; width: 90%; z-index: 200; max-height: 90vh; overflow-y: auto; }
+.hint-modal { background: linear-gradient(135deg, #1a1a3e, #0a0a2e); box-shadow: 0 0 60px rgba(212, 175, 55, 0.6); }
+.hint-modal.show, .dumbledore-modal.show, .achievement-modal.show, .potion-modal.show, .info-modal.show { display: block; animation: modalSlide 0.4s; }
+@keyframes modalSlide { from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.dumbledore-modal { background: linear-gradient(135deg, #1a3a6a, #0a1a3a); border-color: #6ab0ff; box-shadow: 0 0 60px rgba(106, 176, 255, 0.6); }
+.achievement-modal { background: linear-gradient(135deg, #3a1a0a, #1a0a00); border-color: var(--gold-light); box-shadow: 0 0 60px rgba(255, 215, 0, 0.6); text-align: center; }
+.potion-modal { background: linear-gradient(135deg, #0a2a1a, #051a0f); border-color: var(--green); box-shadow: 0 0 60px rgba(0, 204, 102, 0.6); max-width: 700px; }
+.info-modal { background: linear-gradient(135deg, #2a0a3e, #1a0528); border-color: var(--purple); box-shadow: 0 0 60px rgba(155, 89, 182, 0.6); text-align: center; }
+
+.hint-modal-title, .achievement-title, .potion-title, .info-modal-title { font-family: 'Cinzel Decorative', serif; font-size: 1.5em; color: var(--gold); margin-bottom: 15px; text-align: center; letter-spacing: 0.04em; }
+.hint-question { font-size: 1.15em; line-height: 1.6; color: var(--text-gold); margin-bottom: 15px; word-spacing: 0.1em; text-align: center; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid var(--gold-dark); }
+.hint-input { width: 100%; padding: 12px; font-size: 1.1em; font-family: Georgia, serif; background: rgba(255, 255, 255, 0.08); border: 2px solid var(--gold); border-radius: 5px; color: var(--gold); margin-bottom: 12px; letter-spacing: 0.05em; }
+.hint-input:focus { outline: none; border-color: var(--gold-light); }
+.hint-reveal { display: none; padding: 15px; background: rgba(212, 175, 55, 0.2); border: 2px solid var(--gold); border-radius: 10px; margin-top: 15px; font-size: 1.1em; line-height: 1.7; color: var(--text-gold); word-spacing: 0.1em; }
+.hint-reveal.show { display: block; animation: slideIn 0.5s; }
+.hint-reveal .katex { color: var(--gold-light); font-size: 1.1em; }
+
+.close-modal { position: absolute; top: 10px; right: 10px; background: var(--red); border: 2px solid var(--gold); color: var(--gold); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1.1em; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+.close-modal:hover { background: var(--red-light); transform: scale(1.1); }
+
+.dumbledore-avatar { font-size: 3.5em; text-align: center; margin-bottom: 12px; }
+.dumbledore-text { font-size: 1.1em; line-height: 1.7; color: var(--text-gold); word-spacing: 0.1em; font-style: italic; text-align: center; }
+.dumbledore-text .katex { color: var(--gold-light); font-size: 1.1em; }
+
+.achievement-icon { font-size: 4.5em; margin: 12px 0; animation: achievementPop 0.8s; }
+@keyframes achievementPop { 0% { transform: scale(0) rotate(-180deg); } 60% { transform: scale(1.3) rotate(10deg); } 100% { transform: scale(1) rotate(0); } }
+.achievement-name { font-family: 'Cinzel Decorative', serif; font-size: 1.6em; color: var(--gold-light); margin-bottom: 8px; letter-spacing: 0.05em; }
+.achievement-desc { font-size: 1.05em; color: var(--text-gold); word-spacing: 0.1em; line-height: 1.5; }
+
+.info-modal-text { font-size: 1em; line-height: 1.6; color: var(--text-gold); word-spacing: 0.08em; text-align: left; margin: 12px 0; }
+.info-modal-text strong { color: var(--gold-light); }
+.info-modal-text .secret-highlight { color: var(--gold); font-weight: bold; }
+
+.potion-area { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin: 15px 0; }
+.potion-recipe-info { text-align: center; margin-bottom: 12px; padding: 10px; background: rgba(212, 175, 55, 0.15); border: 2px solid var(--gold); border-radius: 10px; }
+.potion-recipe-name { font-family: 'Cinzel Decorative', serif; font-size: 1.3em; color: var(--gold-light); margin-bottom: 6px; }
+.potion-recipe-effect { font-size: 0.95em; color: var(--text-light); }
+.potion-recipe-hint { font-size: 0.85em; color: #a0a0a0; margin-top: 4px; font-style: italic; }
+
+.ingredients-container { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; min-height: 90px; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 2px dashed var(--green); }
+.ingredient { width: 75px; height: 75px; background: rgba(0, 204, 102, 0.15); border: 2px solid var(--green); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: grab; transition: all 0.3s; font-size: 0.75em; color: var(--text-light); user-select: none; padding: 4px; }
+.ingredient:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(0, 204, 102, 0.6); background: rgba(0, 204, 102, 0.3); }
+.ingredient.dragging { opacity: 0.5; cursor: grabbing; }
+.ingredient .emoji { font-size: 1.8em; margin-bottom: 2px; }
 .ingredient.hint-highlight {
     border-color: #00ff00 !important;
     background: rgba(0, 255, 0, 0.3) !important;
@@ -89,282 +269,1502 @@ body {
     animation: hintPulse 1s ease-in-out infinite;
 }
 @keyframes hintPulse {
-    0%, 100% { box-shadow: to 0 0 15px rgba(0, 255, 0, 0.6); }
+    0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 0, 0.6); }
     50% { box-shadow: 0 0 25px rgba(0, 255, 0, 1); }
 }
-.cauldron {
-    background: var(--accent);
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 20px;
-    min-height: 100px;
+
+.cauldron-wrapper { display: flex; flex-direction: column; align-items: center; }
+.cauldron { width: 140px; height: 140px; background: radial-gradient(ellipse at center, #2a1a0a 0%, #0a0500 100%); border: 4px solid var(--gold-dark); border-radius: 50% 50% 45% 45%; position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: all 0.5s; overflow: hidden; }
+.cauldron.brewing { animation: cauldronBubble 0.5s infinite alternate; }
+@keyframes cauldronBubble { 0% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.3); } 100% { box-shadow: 0 0 40px rgba(0, 255, 0, 0.8); } }
+.cauldron.drag-over { border-color: #00ff00; box-shadow: 0 0 30px rgba(0, 255, 0, 0.6); transform: scale(1.05); }
+.cauldron .bubbles { position: absolute; top: -20px; width: 100%; height: 20px; }
+.bubble { position: absolute; bottom: 0; width: 8px; height: 8px; background: #00ff00; border-radius: 50%; animation: bubbleRise 1.5s infinite; opacity: 0.7; }
+@keyframes bubbleRise { 0% { transform: translateY(0) scale(1); opacity: 0.7; } 100% { transform: translateY(-20px) scale(0.3); opacity: 0; } }
+.cauldron-contents { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 120px; z-index: 2; }
+.cauldron-item { font-size: 1.6em; animation: dropIn 0.3s; }
+@keyframes dropIn { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.potion-progress { margin-top: 10px; font-family: 'Cinzel', serif; color: var(--green); font-size: 1em; }
+.potion-attempts { margin-top: 6px; font-size: 0.85em; color: #a0a0a0; }
+
+.inventory { position: fixed; top: 15px; right: 15px; background: rgba(10, 10, 30, 0.95); border: 2px solid var(--gold); border-radius: 10px; padding: 12px; z-index: 100; max-width: 240px; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+.inventory-title { font-family: 'Cinzel', serif; font-size: 1em; margin-bottom: 8px; text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 6px; letter-spacing: 0.05em; color: var(--gold); }
+.inventory-section { margin-bottom: 8px; }
+.inventory-section-title { font-size: 0.8em; color: #a0a0a0; margin-bottom: 4px; text-align: center; font-style: italic; }
+.inventory-items { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 40px; }
+.inventory-item { width: 48px; height: 48px; background: rgba(212, 175, 55, 0.25); border: 1px solid var(--gold); border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: help; position: relative; transition: transform 0.2s; overflow: hidden; }
+.inventory-item:hover { transform: scale(1.15); }
+.inventory-item img { width: 100%; height: 100%; object-fit: cover; }
+.inventory-item.special { background: rgba(155, 89, 182, 0.3); border-color: var(--purple); }
+.inventory-item:hover::after { content: attr(data-name); position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.95); padding: 4px 8px; border-radius: 5px; font-size: 0.7em; white-space: nowrap; z-index: 101; font-family: Georgia, serif; color: var(--text-light); border: 1px solid var(--gold); }
+.inventory-empty { color: #666; font-size: 0.85em; font-style: italic; text-align: center; width: 100%; }
+
+.potion-result-image { width: 80px; height: 80px; border-radius: 10px; border: 3px solid var(--gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); object-fit: cover; margin: 8px auto; display: block; }
+
+.status-bar { position: fixed; top: 15px; left: 15px; background: rgba(10, 10, 30, 0.95); border: 2px solid var(--gold); border-radius: 10px; padding: 10px 15px; z-index: 100; font-family: 'Cinzel', serif; font-size: 0.9em; color: var(--gold); box-shadow: 0 5px 20px rgba(0,0,0,0.5); min-width: 200px; }
+.status-bar div { margin: 3px 0; word-spacing: 0.06em; }
+.progress-bar-container { width: 100%; height: 10px; background: rgba(0,0,0,0.5); border-radius: 5px; margin-top: 6px; overflow: hidden; border: 1px solid var(--gold); }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light), #ffed4e); border-radius: 5px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 10px rgba(212, 175, 55, 0.6); }
+.score-display { font-family: 'Cinzel Decorative', serif; font-size: 1.1em; color: var(--gold-light); text-align: center; margin-top: 5px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+.secrets-info { font-size: 0.8em; color: var(--purple); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--purple); line-height: 1.4; }
+.secrets-info strong { color: var(--gold); }
+
+.back-btn { position: fixed; bottom: 15px; left: 15px; background: rgba(10, 10, 30, 0.95); border: 2px solid var(--gold); color: var(--gold); padding: 10px 20px; border-radius: 5px; cursor: pointer; font-family: 'Cinzel', serif; z-index: 100; font-size: 0.95em; letter-spacing: 0.04em; transition: all 0.3s; }
+.back-btn:hover { background: rgba(139, 0, 0, 0.95); transform: scale(1.05); }
+.reset-btn { position: fixed; bottom: 15px; right: 15px; background: rgba(10, 10, 30, 0.9); border: 2px solid #666; color: #999; padding: 10px 18px; border-radius: 5px; cursor: pointer; font-family: 'Cinzel', serif; z-index: 100; font-size: 0.9em; transition: all 0.3s; }
+.reset-btn:hover { background: rgba(139, 0, 0, 0.9); border-color: var(--gold); color: var(--gold); }
+
+#final-screen { text-align: center; }
+#final-screen .screen-bg { background-image: url('парадный зал.jpg'); }
+.final-title { font-family: 'Cinzel Decorative', serif; font-size: 2.8em; color: var(--gold); margin-bottom: 25px; animation: glow 2s ease-in-out infinite alternate; letter-spacing: 0.05em; text-shadow: 0 0 30px rgba(212, 175, 55, 0.8); position: relative; z-index: 2; }
+@keyframes glow { from { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); } to { text-shadow: 0 0 40px rgba(212, 175, 55, 0.9), 0 0 60px rgba(255, 215, 0, 0.5); } }
+.final-message { font-size: 1.2em; line-height: 1.8; max-width: 750px; margin: 0 auto 30px; color: var(--text-gold); word-spacing: 0.12em; letter-spacing: 0.02em; padding: 0 20px; position: relative; z-index: 2; }
+.final-message p { margin-bottom: 15px; }
+.final-stats { display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; margin: 20px auto; padding: 18px; background: rgba(0,0,0,0.5); border-radius: 15px; border: 2px solid var(--gold); max-width: 700px; position: relative; z-index: 2; }
+.final-stat { text-align: center; font-family: 'Cinzel', serif; }
+.final-stat-value { font-family: 'Cinzel Decorative', serif; font-size: 2.2em; color: var(--gold-light); text-shadow: 0 0 15px rgba(255, 215, 0, 0.6); }
+.final-stat-label { font-size: 0.95em; color: var(--text-light); margin-top: 4px; word-spacing: 0.08em; }
+.final-artifacts { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: 25px auto; padding: 20px; background: rgba(0,0,0,0.5); border-radius: 15px; border: 2px solid var(--gold); max-width: 750px; position: relative; z-index: 2; }
+.final-artifact { width: 90px; height: 90px; border-radius: 10px; border: 2px solid var(--gold); overflow: hidden; animation: float 2s ease-in-out infinite; box-shadow: 0 0 15px rgba(212, 175, 55, 0.5); cursor: help; position: relative; }
+.final-artifact img { width: 100%; height: 100%; object-fit: cover; }
+.final-artifact:hover::after { content: attr(data-name); position: absolute; bottom: -28px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.95); padding: 4px 8px; border-radius: 5px; font-size: 0.75em; white-space: nowrap; color: var(--text-light); border: 1px solid var(--gold); }
+.final-artifact:nth-child(2) { animation-delay: 0.2s; }
+.final-artifact:nth-child(3) { animation-delay: 0.4s; }
+.final-artifact:nth-child(4) { animation-delay: 0.6s; }
+.final-artifact:nth-child(5) { animation-delay: 0.8s; }
+
+.achievement-toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #3a1a0a, #1a0a00); border: 3px solid var(--gold-light); border-radius: 12px; padding: 12px 20px; z-index: 400; display: none; align-items: center; gap: 12px; box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); animation: toastSlide 0.5s; }
+.achievement-toast.show { display: flex; }
+@keyframes toastSlide { from { transform: translateX(-50%) translateY(-100px); opacity: 0; } to { transform: translateX(-50%) translateY(0); opacity: 1; } }
+.toast-icon { font-size: 2.2em; }
+.toast-content { text-align: left; }
+.toast-title { font-family: 'Cinzel Decorative', serif; color: var(--gold-light); font-size: 1em; letter-spacing: 0.04em; }
+.toast-name { color: var(--text-light); font-size: 0.9em; word-spacing: 0.08em; }
+
+@media (max-width: 768px) {
+    .title { font-size: 1.8em; }
+    .map-title { font-size: 1.6em; }
+    #map-screen { padding: 100px 10px 20px 10px; }
+    .locations-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .location-card { min-height: 180px; padding: 10px; }
+    .location-icon { width: 60px; height: 60px; }
+    .location-name { font-size: 0.95em; }
+    .task-container { padding: 18px; }
+    .task-location { font-size: 1.2em; }
+    .task-text { font-size: 1.05em; }
+    .final-message { font-size: 1em; }
+    .inventory { max-width: 180px; top: 10px; right: 10px; padding: 8px; }
+    .inventory-item { width: 42px; height: 42px; }
+    .status-bar { top: 10px; left: 10px; padding: 8px 12px; font-size: 0.8em; min-width: 170px; }
+    .hogwarts-crest { width: 110px; height: 110px; }
+    .final-artifact { width: 65px; height: 65px; }
+    .door-container { width: 200px; height: 300px; }
+    .dumbledore-letter { padding: 20px 15px; font-size: 0.95em; }
+    .potion-area { flex-direction: column; }
+    .cauldron { width: 120px; height: 120px; }
+    .ingredient { width: 65px; height: 65px; }
+    .potion-float-btn { right: 10px; width: 75px; padding: 8px; }
+    .potion-float-btn img { width: 55px; height: 55px; }
+    .potion-float-btn .potion-label { font-size: 0.7em; }
 }
-.cauldron-title {
-    color: var(--gold);
-    font-size: 1.2em;
-    margin-bottom: 10px;
-}
-.cauldron-ingredients {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-.btn {
-    background: var(--gold);
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    font-size: 1em;
-    cursor: pointer;
-    margin: 5px;
-    transition: all 0.3s;
-}
-.btn:hover {
-    background: #ff6b6b;
-    transform: scale(1.02);
-}
-.btn:disabled {
-    background: var(--text-light);
-    cursor: not-allowed;
-}
-.potion-result {
-    margin-top: 20px;
-    padding: 15px;
-    border-radius: 10px;
-    text-align: center;
-}
-.potion-attempts {
-    color: var(--text-light);
-    font-size: 0.9em;
-    margin-top: 10px;
-    text-align: center;
-}
-.potion-result-image {
-    width: 80px;
-    height: 80px;
-    margin: 10px auto;
+
+@media (max-width: 480px) {
+    .locations-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .location-card { min-height: 160px; }
+    .status-bar { min-width: 150px; font-size: 0.75em; }
+    .inventory { max-width: 150px; }
 }
 </style>
 </head>
 <body>
+<div class="snow" id="snow"></div>
+<div class="candles-container" id="candles"></div>
+<canvas id="particles-canvas"></canvas>
+<canvas id="fireworks-canvas"></canvas>
+
+<div class="achievement-toast" id="achievement-toast">
+<div class="toast-icon" id="toast-icon">🏆</div>
+<div class="toast-content">
+<div class="toast-title">🎉 ДОСТИЖЕНИЕ!</div>
+<div class="toast-name" id="toast-name"></div>
+</div>
+</div>
+
+<div class="status-bar" id="status-bar" style="display: none;">
+<div>📍 <span id="status-location">—</span></div>
+<div>🎯 <span id="status-progress">0</span>/<span id="status-total">23</span></div>
+<div>🔮 <span id="status-hints">3</span></div>
+<div class="progress-bar-container">
+<div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
+</div>
+<div class="score-display">⭐ <span id="score-value">0</span></div>
+<div class="secrets-info">🔮 <strong>Секреты:</strong><br>• 5 заданий + 500 очков<br>• 8 заданий без подсказок</div>
+</div>
+
+<div class="inventory" id="inventory" style="display: none;">
+<div class="inventory-title">🎒 Инвентарь</div>
+<div class="inventory-section">
+<div class="inventory-section-title">Артефакты</div>
+<div class="inventory-items" id="inventory-artifacts">
+<div class="inventory-empty">Пусто</div>
+</div>
+</div>
+<div class="inventory-section">
+<div class="inventory-section-title">Спецпредметы</div>
+<div class="inventory-items" id="inventory-special">
+<div class="inventory-empty">—</div>
+</div>
+</div>
+</div>
+
+<button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта</button>
+<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
+
+<button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()" title="Сварить зелье">
+    <img src="котел.jpg" alt="Котёл" onerror="this.style.display='none'; this.nextElementSibling.style.fontSize='2.5em';">
+    <span class="potion-label">🧪 Зелье</span>
+</button>
+
+<div class="door-overlay" id="door-overlay">
+<div class="door-container">
+<div class="door-frame">
+<div class="door-glow" id="door-glow"></div>
+<div class="door" id="door"><div class="door-handle"></div></div>
+</div>
+</div>
+<div class="door-text" id="door-text">Открываем...</div>
+</div>
+
+<div class="screen active" id="start-screen">
+<div class="screen-bg"></div>
+<div class="hogwarts-crest">
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<circle cx="100" cy="100" r="95" fill="#1a1a2e" stroke="#d4af37" stroke-width="4"/>
+<path d="M100,20 L100,180 M20,100 L180,100" stroke="#d4af37" stroke-width="2" opacity="0.5"/>
+<text x="100" y="70" font-size="50" text-anchor="middle" fill="#d4af37" font-family="serif" font-weight="bold">H</text>
+<text x="100" y="130" font-size="18" text-anchor="middle" fill="#d4af37" font-family="serif">DRACO</text>
+<text x="100" y="150" font-size="14" text-anchor="middle" fill="#d4af37" font-family="serif">DORMIENS</text>
+<text x="100" y="170" font-size="14" text-anchor="middle" fill="#d4af37" font-family="serif">NUMQUAM</text>
+<circle cx="100" cy="100" r="85" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.4"/>
+</svg>
+</div>
+<h1 class="title">Новогоднее приключение<br>в Хогвартсе</h1>
+<div class="dumbledore-letter">
+<strong>Дорогой ученик!</strong><br><br>
+Накануне Нового года тёмные силы похитили <strong>11 артефактов</strong>, без которых праздник не наступит. Большой Зал замер, ёлка погасла!<br><br>
+Пройди через все локации замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
+🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре!<br><br>
+🧪 <strong>Мини-игра:</strong> собери ингредиенты для зелья и получи магические предметы!<br><br>
+<span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
+</div>
+<button class="btn" onclick="startQuest()">🗺️ Начать</button>
+</div>
+
+<div class="screen" id="map-screen">
+<div class="screen-bg"></div>
+<div class="map-header">
+<h2 class="map-title">🗺️ Карта Хогвартса</h2>
+<p class="map-subtitle">Выбери локацию и пройди все задания. Пройди ВСЕ локации для финала!</p>
+</div>
+<div class="map-container">
+<svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
+<div class="locations-grid" id="locations-grid"></div>
+</div>
+</div>
+
+<div class="screen" id="task-screen">
+<div class="screen-bg" id="task-bg"></div>
+<div class="task-container">
+<div class="task-header">
+<div class="task-location" id="task-location"></div>
+<div class="task-progress-indicator" id="task-progress-indicator"></div>
+<div class="timer-display safe" id="timer-display" style="display: none;">⏱️ <span id="timer-value">0</span>с</div>
+</div>
+<div class="task-scene" id="task-scene"></div>
+<div class="task-text" id="task-text"></div>
+<div id="answer-area"></div>
+<div class="special-items-bar" id="special-items-bar" style="display: none;"></div>
+<div class="task-actions" id="task-actions">
+<button class="btn" id="check-btn">✨ Проверить</button>
+<button class="hint-button" id="hint-btn" onclick="showHintModal()">💡 Подсказка</button>
+<button class="hint-button dumbledore-hint-btn" id="dumbledore-btn" onclick="showDumbledoreHint()">
+🧙‍♂️ Дамблдор<span class="hint-count" id="dumbledore-count">3</span>
+</button>
+</div>
+<div class="feedback" id="feedback"></div>
+<div class="reward" id="reward"></div>
+</div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="hint-modal" id="hint-modal">
+<button class="close-modal" onclick="closeHintModal()">✕</button>
+<h3 class="hint-modal-title">🔮 Магический вопрос</h3>
+<p class="hint-question" id="hint-question"></p>
+<input type="text" class="hint-input" id="hint-input" placeholder="Введите ответ...">
+<button class="btn btn-small" onclick="checkHintAnswer()">Проверить</button>
+<div class="hint-reveal" id="hint-reveal"></div>
+</div>
+
+<div class="overlay" id="dumbledore-overlay"></div>
+<div class="dumbledore-modal" id="dumbledore-modal">
+<button class="close-modal" onclick="closeDumbledoreModal()">✕</button>
+<div class="dumbledore-avatar">🧙‍♂️</div>
+<p class="dumbledore-text" id="dumbledore-text"></p>
+<div style="text-align: center; margin-top: 20px;">
+<button class="btn btn-small" onclick="closeDumbledoreModal()">Благодарю!</button>
+</div>
+</div>
+
+<div class="overlay" id="achievement-overlay"></div>
+<div class="achievement-modal" id="achievement-modal">
+<button class="close-modal" onclick="closeAchievementModal()">✕</button>
+<div class="achievement-icon" id="achievement-icon">🏆</div>
+<div class="achievement-name" id="achievement-name"></div>
+<div class="achievement-desc" id="achievement-desc"></div>
+<div style="text-align: center; margin-top: 20px;">
+<button class="btn btn-small" onclick="closeAchievementModal()">Продолжить</button>
+</div>
+</div>
 
 <div class="overlay" id="potion-overlay"></div>
 <div class="potion-modal" id="potion-modal">
-    <button class="close-modal" onclick="closePotionModal()">✕</button>
-    <h2 class="potion-title">🧪 Зельеварение</h2>
-    
-    <div class="ingredients-grid" id="ingredients-grid"></div>
-    
-    <div class="cauldron">
-        <div class="cauldron-title">Котёл (0/3)</div>
-        <div class="cauldron-ingredients" id="cauldron-ingredients"></div>
-    </div>
-    
-    <div style="text-align: center;">
-        <button class="btn" id="brew-btn" onclick="brewPotion()">Сварить зелье</button>
-        <button class="btn" id="reset-btn" onclick="resetCauldron()">Очистить котёл</button>
-    </div>
-    
-    <div class="potion-attempts" id="potion-attempts">Попыток: 0/5</div>
-    <div class="potion-result" id="potion-result"></div>
+<button class="close-modal" onclick="closePotionModal()">✕</button>
+<h3 class="potion-title">🧪 Мастерская зелий</h3>
+<div class="potion-recipe-info" id="potion-recipe-info"></div>
+<div class="potion-area">
+<div>
+<div style="color: #00cc66; text-align: center; margin-bottom: 8px; font-family: 'Cinzel', serif; font-size: 0.95em;">Ингредиенты:</div>
+<div class="ingredients-container" id="ingredients-container"></div>
+</div>
+<div class="cauldron-wrapper">
+<div class="cauldron" id="cauldron" ondrop="dropIngredient(event)" ondragover="allowDrop(event)" ondragleave="leaveCauldron(event)">
+<div class="bubbles" id="cauldron-bubbles"></div>
+<div class="cauldron-contents" id="cauldron-contents"></div>
+<div style="color: #00cc66; font-size: 0.75em; margin-top: 5px; z-index: 2;">Котёл</div>
+</div>
+<div class="potion-progress" id="potion-progress">0/3</div>
+<div class="potion-attempts" id="potion-attempts">Попыток: 0/5</div>
+<div style="display: flex; gap: 8px; margin-top: 8px;">
+<button class="btn btn-small btn-green" onclick="brewPotion()">⚗️ Сварить</button>
+<button class="btn btn-small" onclick="resetCauldron()" style="background: linear-gradient(135deg, #5c0000, #3a0000);">🔄 Сброс</button>
+</div>
+</div>
+</div>
+<div id="potion-result" style="margin-top: 12px; text-align: center;"></div>
+</div>
+
+<div class="overlay" id="info-overlay"></div>
+<div class="info-modal" id="info-modal">
+<button class="close-modal" onclick="closeInfoModal()">✕</button>
+<h3 class="info-modal-title" id="info-modal-title">📖 Подсказка</h3>
+<div class="info-modal-text" id="info-modal-text"></div>
+<div style="text-align: center; margin-top: 20px;">
+<button class="btn btn-small" onclick="closeInfoModal()">Понятно!</button>
+</div>
+</div>
+
+<div class="screen" id="final-screen">
+<div class="screen-bg"></div>
+<h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
+<div class="final-stats" id="final-stats"></div>
+<div class="final-artifacts" id="final-artifacts"></div>
+<div class="final-message">
+<p>Ты собрал все <strong>артефакты</strong> и спас праздник в Хогвартсе! 🎄</p>
+<p>Настоящая магия — это умение мыслить логически и не сдаваться перед трудностями.</p>
+<p><strong>С Новым 2027 годом! ✨🎆</strong></p>
+<p>Пусть в новом году твои нейронные связи работают быстрее, чем «Молния», а любые задачи щёлкаются как орешки!</p>
+<p>Желаю крутых оценок, верных друзей и никаких «хвостов». Помни: ты уже волшебник! 🦉</p>
+<p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
+</div>
+<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();">🔄 Ещё раз</button>
 </div>
 
 <script>
-// Состояние игры
-let gameState = {
-    specialItems: [],
-    potionsBrewed: 0
+const locationImages = { greatHall: 'большой зал.jpg', map: 'карта хогварца.jpg', library: 'библиотека.jpg', greenhouse: 'оранжерея.jpg', potions: 'класс зельеварения.jpg', astronomy: 'башня астрономии.jpg', predictions: 'комната предсказаний.jpg', forest: 'запретный лес.jpg', requirements: 'комната требований.jpg', basement: 'подвал.jpg', paradeHall: 'парадный зал.jpg', secretRoom: 'комната требований.jpg', quidditch: 'большой зал.jpg' };
+const itemImages = { map: 'карта хогварца.jpg', key: 'ключ.jpg', branch: 'ветка.jpg', invisibility: 'зелье невидимости.jpg', compass: 'звёздный компас.jpg', crystalBall: 'хрустальный шар.jpg', staff: 'волшебный посох.jpg', basementKey: 'ключ от подвала.jpg', stone: 'философский камень.jpg', star: 'новогодняя звезда.jpg', timeStone: 'камень времени.jpg', goldenSnitch: 'золотой снитч.jpg', luck: 'зелье удачи.jpg', cloak: 'мантия невидимка.jpg' };
+
+const locationIcons = {
+greatHall: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a0a" stroke="#d4af37" stroke-width="3"/><rect x="40" y="110" width="120" height="50" fill="#8b0000" opacity="0.7" rx="3"/><path d="M50,110 L50,80 L100,60 L150,80 L150,110" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="70" cy="95" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/></circle><circle cx="100" cy="85" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="130" cy="95" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.3s" repeatCount="indefinite"/></circle></svg>`,
+library: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#2a1810" stroke="#8b4513" stroke-width="3"/><rect x="45" y="70" width="25" height="70" fill="#8b0000" rx="2"/><rect x="75" y="60" width="25" height="80" fill="#006400" rx="2"/><rect x="105" y="75" width="25" height="65" fill="#00008b" rx="2"/><rect x="135" y="65" width="25" height="75" fill="#4b0082" rx="2"/></svg>`,
+greenhouse: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a2a1a" stroke="#00cc66" stroke-width="3"/><path d="M60,140 Q60,80 100,70 Q140,80 140,140 Z" fill="#006400" opacity="0.6"/><circle cx="85" cy="95" r="5" fill="#ff69b4"><animate attributeName="r" values="5;7;5" dur="2s" repeatCount="indefinite"/></circle><circle cx="115" cy="90" r="5" fill="#ff69b4"><animate attributeName="r" values="5;7;5" dur="2.3s" repeatCount="indefinite"/></circle><circle cx="100" cy="85" r="4" fill="#ffd700"><animate attributeName="r" values="4;6;4" dur="1.8s" repeatCount="indefinite"/></circle></svg>`,
+potions: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0f0f1e" stroke="#00ff00" stroke-width="3"/><path d="M75,145 L75,95 Q75,85 85,85 L115,85 Q125,85 125,95 L125,145 Z" fill="#00ff00" opacity="0.3"/><circle cx="90" cy="120" r="3" fill="#00ff00"><animate attributeName="cy" values="120;110;120" dur="1.5s" repeatCount="indefinite"/></circle><circle cx="105" cy="125" r="2" fill="#00ff00"><animate attributeName="cy" values="125;115;125" dur="1.8s" repeatCount="indefinite"/></circle></svg>`,
+astronomy: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a0a2e" stroke="#6ab0ff" stroke-width="3"/><circle cx="100" cy="100" r="40" fill="none" stroke="#6ab0ff" stroke-width="1" opacity="0.7"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="20s" repeatCount="indefinite"/></circle><circle cx="70" cy="70" r="2" fill="#fff"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle><circle cx="130" cy="80" r="1.5" fill="#fff"><animate attributeName="opacity" values="1;0.3;1" dur="2.5s" repeatCount="indefinite"/></circle><circle cx="80" cy="130" r="2" fill="#fff"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle></svg>`,
+predictions: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a2e" stroke="#9b59b6" stroke-width="3"/><circle cx="100" cy="100" r="50" fill="none" stroke="#9b59b6" stroke-width="2"><animate attributeName="r" values="50;52;50" dur="3s" repeatCount="indefinite"/></circle><circle cx="85" cy="90" r="3" fill="#fff" opacity="0.8"><animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/></circle><circle cx="110" cy="95" r="2" fill="#fff" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="2.3s" repeatCount="indefinite"/></circle></svg>`,
+forest: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a1a0a" stroke="#2ecc71" stroke-width="3"/><path d="M70,140 L70,90 L55,90 L85,60 L85,75 L100,75 L100,140 Z" fill="#1a4a1a"><animateTransform attributeName="transform" type="rotate" values="-2 85 140;2 85 140;-2 85 140" dur="3s" repeatCount="indefinite"/></path><path d="M110,140 L110,85 L95,85 L125,50 L125,70 L140,70 L140,140 Z" fill="#1a4a1a"><animateTransform attributeName="transform" type="rotate" values="2 125 140;-2 125 140;2 125 140" dur="3.5s" repeatCount="indefinite"/></path></svg>`,
+requirements: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a1a1a" stroke="#e67e22" stroke-width="3"/><rect x="60" y="70" width="80" height="70" fill="#2a1a0a" rx="3"/><circle cx="100" cy="105" r="20" fill="none" stroke="#e67e22" stroke-width="2"><animate attributeName="r" values="20;22;20" dur="2s" repeatCount="indefinite"/></circle></svg>`,
+basement: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a0a" stroke="#c0392b" stroke-width="3"/><circle cx="100" cy="100" r="25" fill="#c0392b" opacity="0.5"><animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" repeatCount="indefinite"/></circle><circle cx="100" cy="100" r="15" fill="#ff6b6b" opacity="0.7"><animate attributeName="r" values="15;18;15" dur="1.5s" repeatCount="indefinite"/></circle></svg>`,
+paradeHall: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a1a0a" stroke="#ffd700" stroke-width="3"/><polygon points="100,40 115,75 150,75 122,97 132,132 100,112 68,132 78,97 50,75 85,75" fill="#ffd700" opacity="0.8"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="10s" repeatCount="indefinite"/></polygon></svg>`,
+secretRoom: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#2a0a3e" stroke="#9b59b6" stroke-width="3"><animate attributeName="stroke" values="#9b59b6;#d4af37;#9b59b6" dur="3s" repeatCount="indefinite"/></circle><text x="100" y="110" font-size="60" text-anchor="middle" fill="#9b59b6">🔮<animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/></text></svg>`,
+quidditch: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a1a3e" stroke="#ffd700" stroke-width="3"/><circle cx="100" cy="100" r="15" fill="#ffd700"><animate attributeName="r" values="15;18;15" dur="1s" repeatCount="indefinite"/></circle><path d="M85,100 Q70,80 60,90" stroke="#ffd700" stroke-width="2" fill="none"><animate attributeName="d" values="M85,100 Q70,80 60,90;M85,100 Q70,120 60,110;M85,100 Q70,80 60,90" dur="2s" repeatCount="indefinite"/></path><path d="M115,100 Q130,80 140,90" stroke="#ffd700" stroke-width="2" fill="none"><animate attributeName="d" values="M115,100 Q130,80 140,90;M115,100 Q130,120 140,110;M115,100 Q130,80 140,90" dur="2s" repeatCount="indefinite"/></path></svg>`
 };
 
-// Рецепты зелий
-const potionRecipes = [
-    {
-        name: "Зелье силы",
-        icon: "💪",
-        effect: "Увеличивает силу на 10",
-        count: 1,
-        ingredients: [
-            { name: "Корень мандрагоры", icon: "🌿" },
-            { name: "Слеза единорога", icon: "💧" },
-            { name: "Пыль дракона", icon: "✨" }
-        ]
-    },
-    {
-        name: "Зелье мудрости",
-        icon: "🧠",
-        effect: "Увеличивает мудрость на 15",
-        count: 1,
-        ingredients: [
-            { name: "Лепесток розы", icon: "🌹" },
-            { name: "Сок алоэ", icon: "🌱" },
-            { name: "Пыль феи", icon: "🧚" }
-        ]
-    }
+const exteriorAngleSVG = `<svg class="task-figure" viewBox="0 0 400 200" style="max-width:400px;"><line x1="50" y1="170" x2="350" y2="170" stroke="#e8d5a3" stroke-width="2"/><polygon points="350,165 360,170 350,175" fill="#e8d5a3"/><polygon points="100,170 300,170 280,50" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><text x="90" y="185" fill="#ffd700" font-size="18" text-anchor="middle">A</text><text x="285" y="40" fill="#ffd700" font-size="18" text-anchor="middle">B</text><text x="305" y="185" fill="#ffd700" font-size="18" text-anchor="middle">C</text><text x="330" y="155" fill="#ff6b6b" font-size="14" text-anchor="middle">?</text></svg>`;
+
+const triangleTwoAnglesSVG = `<svg class="task-figure" viewBox="0 0 400 250" style="max-width:400px;"><polygon points="200,40 60,220 340,220" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><text x="200" y="30" fill="#ffd700" font-size="16" text-anchor="middle">72°</text><text x="50" y="235" fill="#ffd700" font-size="16" text-anchor="middle">42°</text><text x="350" y="235" fill="#ff6b6b" font-size="18" text-anchor="middle" font-weight="bold">?</text></svg>`;
+
+const parallelogramSVG = `<svg class="task-figure" viewBox="0 0 400 300" style="max-width:400px;"><polygon points="100,250 300,250 350,80 150,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><line x1="100" y1="250" x2="350" y2="80" stroke="#6ab0ff" stroke-width="2"/><line x1="300" y1="250" x2="150" y2="80" stroke="#6ab0ff" stroke-width="2"/><circle cx="225" cy="165" r="4" fill="#ff6b6b"/><text x="90" y="265" fill="#ffd700" font-size="16" text-anchor="middle">A</text><text x="310" y="265" fill="#ffd700" font-size="16" text-anchor="middle">D</text><text x="360" y="75" fill="#ffd700" font-size="16" text-anchor="middle">C</text><text x="140" y="75" fill="#ffd700" font-size="16" text-anchor="middle">B</text><text x="240" y="155" fill="#ff6b6b" font-size="16" text-anchor="middle">O</text></svg>`;
+
+const triangleGridSVG = `<svg class="task-figure" viewBox="0 0 320 360" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;"><defs><pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/></pattern></defs><rect width="320" height="360" fill="url(#grid2)"/><polygon points="96,320 224,320 192,32" fill="rgba(212,175,55,0.15)" stroke="#ffd700" stroke-width="2"/></svg>`;
+
+const questData = [
+{ id: 0, name: 'Большой Зал', icon: locationIcons.greatHall, bgImage: locationImages.greatHall, scene: 'Ты входишь в Большой Зал. Свечи мерцают, но ёлка погасла. Дамблдор вручает тебе карту...', tasks: [{ type: 'start', text: 'Добро пожаловать! Нажми кнопку, чтобы получить карту.', answer: null }], reward: { name: 'Карта Хогвартса', image: itemImages.map } },
+{ id: 1, name: 'Библиотека', icon: locationIcons.library, bgImage: locationImages.library, scene: 'Мадам Пинс разрешает взять свиток, но сначала докажи мастерство...', tasks: [
+{ type: 'input', text: 'Найдите значение: $$8{,}1 \\cdot 7{,}2$$', answer: '58.32', hint: 'Умножь 81 на 72, затем отдели 2 знака.', dumbledore: '$8{,}1 \\cdot 7{,}2 = 58{,}32$' },
+{ type: 'input', text: 'Найдите значение: $$\\dfrac{\\sqrt{75} \\cdot \\sqrt{10}}{\\sqrt{30}}$$', answer: '5', hint: '$\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$', dumbledore: '$\\sqrt{\\frac{75 \\cdot 10}{30}} = \\sqrt{25} = 5$', timer: 40 }
+], reward: { name: 'Ключ от оранжереи', image: itemImages.key } },
+{ id: 2, name: 'Оранжерея', icon: locationIcons.greenhouse, bgImage: locationImages.greenhouse, scene: 'Профессор Спраут просит помочь с числами на прямой...', tasks: [
+{ type: 'choice', text: 'Одно из чисел $\\sqrt{28}, \\sqrt{33}, \\sqrt{38}, \\sqrt{47}$ отмечено точкой A.<br><br><svg class="task-figure" viewBox="0 0 500 120" style="max-width:500px;"><line x1="30" y1="60" x2="470" y2="60" stroke="#e8d5a3" stroke-width="2"/><polygon points="470,55 480,60 470,65" fill="#e8d5a3"/><line x1="80" y1="55" x2="80" y2="65" stroke="#e8d5a3" stroke-width="2"/><line x1="230" y1="55" x2="230" y2="65" stroke="#e8d5a3" stroke-width="2"/><line x1="380" y1="55" x2="380" y2="65" stroke="#e8d5a3" stroke-width="2"/><text x="80" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle">5</text><text x="230" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle">6</text><text x="380" y="85" fill="#e8d5a3" font-size="18" text-anchor="middle">7</text><circle cx="200" cy="60" r="6" fill="#ffd700"/><text x="200" y="40" fill="#ffd700" font-size="20" text-anchor="middle" font-weight="bold">A</text></svg><br>Какое это число?', answer: '√33', choices: ['√28', '√33', '√38', '√47'], hint: '$\\sqrt{33} \\approx 5{,}74$ — между 5 и 6', dumbledore: '$\\sqrt{33} \\approx 5{,}74$ — точка A между 5 и 6' },
+{ type: 'input', text: 'Найдите корень: $$3x - 2 = -2x$$', answer: '0.4', hint: '$3x + 2x = 2 \\Rightarrow 5x = 2$', dumbledore: '$x = \\frac{2}{5} = 0{,}4$', timer: 30 }
+], reward: { name: 'Волшебная ветка', image: itemImages.branch } },
+{ id: 3, name: 'Класс зельеварения', icon: locationIcons.potions, bgImage: locationImages.potions, scene: 'Снейп требует решить задачу на движение!', tasks: [
+{ type: 'input', text: 'Велосипедист ехал 2 часа со скоростью 15 км/ч. Какое расстояние он проехал?', answer: '30', hint: '$S = v \\cdot t$', dumbledore: '$S = 15 \\cdot 2 = 30$ км' },
+{ type: 'input', text: 'На экзамене 20 билетов, Саша не выучил 2. Найдите вероятность выученного билета.', answer: '0.9', hint: '$P = \\frac{18}{20}$', dumbledore: '$P = \\frac{18}{20} = 0{,}9$', timer: 35 }
+], reward: { name: 'Зелье невидимости', image: itemImages.invisibility } },
+{ id: 4, name: 'Башня астрономии', icon: locationIcons.astronomy, bgImage: locationImages.astronomy, scene: 'Профессор Синистра показывает задачи с формулами...', tasks: [
+{ type: 'input', text: 'Формула $t_C = \\frac{5}{9}(t_F - 32)$. Сколько °C соответствует 5°F?', answer: '-15', hint: '$t_C = \\frac{5}{9}(5 - 32)$', dumbledore: '$t_C = \\frac{5}{9} \\cdot (-27) = -15$' },
+{ type: 'input', text: 'Найдите значение: $$\\dfrac{16^4}{8^6}$$', answer: '0.25', hint: '$16 = 2^4$, $8 = 2^3$', dumbledore: '$\\frac{2^{16}}{2^{18}} = 2^{-2} = 0{,}25$', timer: 50 }
+], reward: { name: 'Звёздный компас', image: itemImages.compass } },
+{ id: 5, name: 'Комната предсказаний', icon: locationIcons.predictions, bgImage: locationImages.predictions, scene: 'Хрустальный шар показывает будущее через прогрессии...', tasks: [
+{ type: 'input', text: 'Автомобиль проехал 15 м за 1-ю сек, каждую следующую на 2 м меньше. Сколько метров за 5 сек?', answer: '55', hint: '$a_1 = 15$, $d = -2$. $S_5 = ?$', dumbledore: '$S_5 = \\frac{2 \\cdot 15 + (-2) \\cdot 4}{2} \\cdot 5 = 55$ м' },
+{ type: 'input', text: 'В амфитеатре 14 рядов. В первом 16 мест, в каждом следующем на 2 больше. Сколько всего мест?', answer: '406', hint: '$a_1 = 16$, $d = 2$, $n = 14$', dumbledore: '$S_{14} = 29 \\cdot 14 = 406$', timer: 55 }
+], reward: { name: 'Хрустальный шар', image: itemImages.crystalBall } },
+{ id: 6, name: 'Запретный лес', icon: locationIcons.forest, bgImage: locationImages.forest, scene: 'Единорог преградил путь. Реши задачи по геометрии...', tasks: [
+{ type: 'input', text: 'В треугольнике ABC угол C = 133°. Найдите внешний угол при вершине C.<br><br>' + exteriorAngleSVG, answer: '47', hint: 'Внешний угол = 180° − 133°', dumbledore: '$180° - 133° = 47°$' },
+{ type: 'input', text: 'В треугольнике ABC: $AB = BC$, $\\angle ABC = 102°$. Найдите угол BCA.', answer: '39', hint: 'Равнобедренный, углы при основании равны', dumbledore: '$\\angle BCA = \\frac{180° - 102°}{2} = 39°$', timer: 40 }
+], reward: { name: 'Светящийся посох', image: itemImages.staff } },
+{ id: 7, name: 'Комната требований', icon: locationIcons.requirements, bgImage: locationImages.requirements, scene: 'Дверь открывается тем, кто знает свойства фигур...', tasks: [
+{ type: 'input', text: 'В треугольнике два угла равны 72° и 42°. Найдите третий угол.<br><br>' + triangleTwoAnglesSVG, answer: '66', hint: 'Сумма углов = 180°', dumbledore: '$180° - 72° - 42° = 66°$' },
+{ type: 'input', text: 'Диагонали параллелограмма ABCD пересекаются в O, AC=16, BD=20. Найдите DO.<br><br>' + parallelogramSVG, answer: '10', hint: 'Диагонали делятся пополам', dumbledore: '$DO = \\frac{BD}{2} = 10$' }
+], reward: { name: 'Ключ от подвала', image: itemImages.basementKey } },
+{ id: 8, name: 'Подвал Хогвартса', icon: locationIcons.basement, bgImage: locationImages.basement, scene: 'Философский камень охраняют формулы...', tasks: [
+{ type: 'input', text: 'Площадь $S = \\frac{d_1 \\cdot d_2 \\cdot \\sin\\alpha}{2}$. Найдите $d_1$, если $d_2=7$, $\\sin\\alpha=\\frac{2}{7}$, $S=4$.', answer: '4', hint: '$d_1 = \\frac{2S}{d_2 \\cdot \\sin\\alpha}$', dumbledore: '$d_1 = \\frac{8}{2} = 4$' },
+{ type: 'choice', text: 'Какие утверждения истинны?<br>1) Равносторонние треугольники подобны<br>2) В прямоугольнике диагонали перпендикулярны<br>3) Все диаметры окружности равны', answer: '1, 3', choices: ['1, 2', '1, 3', '2, 3', '1, 2, 3'], hint: '2) только в ромбе', dumbledore: '1) ✓ 2) ✗ 3) ✓ Ответ: 1, 3' }
+], reward: { name: 'Философский камень', image: itemImages.stone } },
+{ id: 9, name: 'Парадный зал', icon: locationIcons.paradeHall, bgImage: locationImages.paradeHall, scene: 'Финальные испытания!', tasks: [
+{ type: 'input', text: 'Решите: $$x^2 - 10x + 24 = 0$$ Запишите меньший корень.', answer: '4', hint: '$D = 100 - 96 = 4$', dumbledore: '$x_1 = 4$, $x_2 = 6$. Меньший: 4' },
+{ type: 'input', text: 'На клетчатой бумаге (1×1) изображена трапеция. Найдите площадь.<br><br><svg class="task-figure" viewBox="0 0 320 360" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/></pattern></defs><rect width="320" height="360" fill="url(#grid)"/><polygon points="80,320 280,320 240,80 160,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/></svg>', answer: '21', hint: '$S = \\frac{a+b}{2} \\cdot h$. Посчитай по клеткам.', dumbledore: '$a=2, b=5, h=6$. $S = \\frac{7}{2} \\cdot 6 = 21$', timer: 40 }
+], reward: { name: 'Новогодняя звезда', image: itemImages.star } },
+{ id: 10, name: '🔮 Тайная комната', icon: locationIcons.secretRoom, bgImage: locationImages.secretRoom, scene: 'Ты нашёл скрытую комнату!', tasks: [
+{ type: 'input', text: 'Найдите значение: $$\\dfrac{9}{5} \\cdot \\dfrac{2}{3}$$', answer: '1.2', hint: '$\\frac{9 \\cdot 2}{5 \\cdot 3} = \\frac{18}{15}$', dumbledore: '$\\frac{18}{15} = \\frac{6}{5} = 1{,}2$', timer: 45 },
+{ type: 'input', text: 'Найдите значение: $$4{,}4 - 1{,}7$$', answer: '2.7', hint: 'Вычитание десятичных дробей', dumbledore: '$4{,}4 - 1{,}7 = 2{,}7$' }
+], reward: { name: 'Камень времени', image: itemImages.timeStone }, secret: true, unlockCondition: s => s.completedTasks >= 5 && s.score >= 500 },
+{ id: 11, name: '🏆 Поле для квиддича', icon: locationIcons.quidditch, bgImage: locationImages.quidditch, scene: 'Ты поймал золотой снитч!', tasks: [
+{ type: 'input', text: 'Поезд за 1-ю сек сдвинулся на 0,2 м, каждую следующую на 0,6 м больше. Сколько метров за 8 сек?', answer: '18.4', hint: '$a_1 = 0.2$, $d = 0.6$, $n = 8$', dumbledore: '$S_8 = 2.3 \\cdot 8 = 18.4$ м', timer: 50 },
+{ type: 'input', text: 'На клетчатой бумаге изображён треугольник. Найдите площадь.<br><br>' + triangleGridSVG, answer: '18', hint: '$S = \\frac{a \\cdot h}{2}$. Посчитай по клеткам.', dumbledore: '$a = 4$, $h = 9$. $S = \\frac{4 \\cdot 9}{2} = 18$' }
+], reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch }, secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.completedTasks >= 8 }
 ];
 
+const hintQuestions = [
+{ q: '7 × 8 = ?', a: '56' }, { q: '9² = ?', a: '81' }, { q: '144 ÷ 12 = ?', a: '12' },
+{ q: '3³ = ?', a: '27' }, { q: '15 + 27 = ?', a: '42' }, { q: '√169 = ?', a: '13' },
+{ q: '100 − 37 = ?', a: '63' }, { q: '2⁶ = ?', a: '64' }, { q: '25 × 4 = ?', a: '100' },
+{ q: '√81 = ?', a: '9' }, { q: '12 × 12 = ?', a: '144' }, { q: '1000 ÷ 8 = ?', a: '125' }
+];
+
+const potionRecipes = [
+{ name: 'Зелье невидимости', item: { name: 'Мантия-невидимка', icon: '🧥', id: 'cloak', effect: 'Пропуск задания', count: 1, image: itemImages.cloak }, ingredients: [{ name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' }, { name: 'Паутина акромантула', emoji: '🕸️' }] },
+{ name: 'Зелье заморозки', item: { name: 'Камень времени', icon: '⏳', id: 'timeStone', effect: 'Заморозка таймера', count: 1, image: itemImages.timeStone }, ingredients: [{ name: 'Песок часов', emoji: '⌛' }, { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' }] },
+{ name: 'Зелье удачи', item: { name: 'Феликс Фелицис', icon: '🍀', id: 'luck', effect: '+50 очков', count: 1, image: itemImages.luck }, ingredients: [{ name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' }, { name: 'Серебряная пыль', emoji: '⭐' }] }
+];
+
+const achievements = [
+{ id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено 1 задание', check: s => s.completedTasks >= 1 },
+{ id: 'quarter', name: 'Ученик', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.completedTasks >= 5 },
+{ id: 'halfway', name: 'Половина пути', icon: '⭐', desc: 'Пройдено 9 заданий', check: s => s.completedTasks >= 9 },
+{ id: 'wizard', name: 'Волшебник', icon: '🧙', desc: 'Все задания пройдены!', check: s => s.completedTasks >= 23 },
+{ id: 'no_hints', name: 'Самостоятельный', icon: '🎓', desc: 'Без подсказок Дамблдора', check: s => s.completedTasks >= 23 && s.dumbledoreHintsUsed === 0 },
+{ id: 'dumbledore_friend', name: 'Друг Дамблдора', icon: '🤝', desc: 'Все подсказки использованы', check: s => s.dumbledoreHintsUsed >= 3 },
+{ id: 'quick_mind', name: 'Быстрый ум', icon: '⚡', desc: '3 правильных примера подряд', check: s => s.consecutiveHintCorrect >= 3 },
+{ id: 'collector', name: 'Коллекционер', icon: '🎒', desc: 'Собрано 5 артефактов', check: s => s.inventory.length >= 5 },
+{ id: 'master', name: 'Мастер', icon: '👑', desc: 'Все артефакты собраны', check: s => s.inventory.length >= 11 },
+{ id: 'speed_demon', name: 'Демон скорости', icon: '💨', desc: 'Бонус за скорость', check: s => s.speedBonuses >= 1 },
+{ id: 'secret_finder', name: 'Искатель секретов', icon: '🔮', desc: 'Найдена секретная локация', check: s => s.secretLocationsFound >= 1 },
+{ id: 'alchemist', name: 'Алхимик', icon: '⚗️', desc: 'Сварено 3 зелья', check: s => s.potionsBrewed >= 3 }
+];
+
+let gameState = {
+currentLocationId: null, currentTaskIndex: 0, selectedChoice: null,
+completedLocations: [], completedTasks: 0, inventory: [], specialItems: [],
+dumbledoreHintsLeft: 3, dumbledoreHintsUsed: 0,
+unlockedLocations: [0], score: 0, hintsCorrect: 0, hintsWrong: 0,
+consecutiveHintCorrect: 0, unlockedAchievements: new Set(),
+speedBonuses: 0, secretLocationsFound: 0, potionsBrewed: 0,
+timerActive: false, timerValue: 0, timerInterval: null, timerFrozen: false,
+helpShown: false
+};
+
+function normalizeAnswer(str) {
+    if (!str) return '';
+    return String(str).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-').replace('–', '-').replace('—', '-').toLowerCase();
+}
+
+function loadProgress() {
+    try {
+        const saved = localStorage.getItem('hogwarts_quest_v9');
+        if (saved) {
+            const parsed = JSON.parse(saved);
+            gameState = { ...gameState, ...parsed };
+            gameState.unlockedAchievements = new Set(parsed.unlockedAchievements || []);
+            gameState.unlockedLocations = parsed.unlockedLocations || [0];
+            gameState.completedLocations = parsed.completedLocations || [];
+            gameState.inventory = parsed.inventory || [];
+            gameState.specialItems = parsed.specialItems || [];
+        }
+    } catch(e) { console.log('Ошибка загрузки:', e); }
+}
+
+function saveProgress() {
+    try {
+        localStorage.setItem('hogwarts_quest_v9', JSON.stringify({
+            ...gameState,
+            unlockedAchievements: Array.from(gameState.unlockedAchievements)
+        }));
+    } catch(e) { console.log('Ошибка сохранения:', e); }
+}
+
+function resetProgress() {
+    if (confirm('Сбросить весь прогресс?')) {
+        localStorage.removeItem('hogwarts_quest_v9');
+        location.reload();
+    }
+}
+
+let audioCtx = null, musicPlaying = false, musicOscillators = [];
+function getAudioCtx() {
+    if (!audioCtx) {
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; }
+    }
+    return audioCtx;
+}
+function playTone(freq, duration, type = 'sine', volume = 0.15, delay = 0) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    gain.gain.setValueAtTime(0, ctx.currentTime + delay);
+    gain.gain.linearRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + delay);
+    osc.stop(ctx.currentTime + delay + duration);
+}
+function playSuccess() { playTone(523, 0.15, 'sine', 0.15, 0); playTone(659, 0.15, 'sine', 0.15, 0.1); playTone(784, 0.3, 'sine', 0.15, 0.2); }
+function playError() { playTone(200, 0.2, 'sawtooth', 0.1, 0); playTone(150, 0.3, 'sawtooth', 0.1, 0.15); }
+function playClick() { playTone(800, 0.05, 'square', 0.08); }
+function playHint() { playTone(440, 0.1, 'sine', 0.1, 0); playTone(554, 0.1, 'sine', 0.1, 0.08); playTone(659, 0.15, 'sine', 0.1, 0.16); }
+function playAchievement() { [523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.2, 'sine', 0.12, i * 0.1)); }
+function playDoorOpen() { playTone(150, 0.5, 'sawtooth', 0.08, 0); playTone(300, 0.8, 'sine', 0.1, 0.3); }
+function playFinal() { const m = [523, 659, 784, 1047, 784, 1047, 1319]; m.forEach((f, i) => playTone(f, 0.25, 'sine', 0.12, i * 0.15)); }
+function playTimerWarning() { playTone(880, 0.1, 'square', 0.1); }
+function playSecretUnlock() { [392, 440, 523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.25, 'sine', 0.15, i * 0.12)); }
+function playBrewSuccess() { [523, 659, 784, 1047, 1319].forEach((f, i) => playTone(f, 0.3, 'sine', 0.15, i * 0.15)); }
+function playBrewFail() { playTone(200, 0.3, 'sawtooth', 0.15, 0); playTone(150, 0.4, 'sawtooth', 0.15, 0.2); }
+
+const particlesCanvas = document.getElementById('particles-canvas');
+const pCtx = particlesCanvas.getContext('2d');
+let particles = [];
+function resizeParticles() { particlesCanvas.width = window.innerWidth; particlesCanvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeParticles);
+resizeParticles();
+
+function spawnMagicParticles(x, y, count = 40) {
+    const colors = ['#d4af37', '#ffd700', '#ffed4e', '#ff6b6b', '#00cc66', '#6ab0ff', '#9b59b6'];
+    for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = 2 + Math.random() * 4;
+        particles.push({
+            x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+            life: 1, decay: 0.015 + Math.random() * 0.01, size: 3 + Math.random() * 4,
+            color: colors[Math.floor(Math.random() * colors.length)], gravity: 0.05
+        });
+    }
+}
+function animateParticles() {
+    pCtx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+    particles = particles.filter(p => p.life > 0);
+    particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.life -= p.decay;
+        pCtx.globalAlpha = p.life; pCtx.fillStyle = p.color;
+        pCtx.shadowBlur = 10; pCtx.shadowColor = p.color;
+        pCtx.beginPath(); pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); pCtx.fill();
+    });
+    pCtx.globalAlpha = 1; pCtx.shadowBlur = 0;
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+const fwCanvas = document.getElementById('fireworks-canvas');
+const fwCtx = fwCanvas.getContext('2d');
+let fireworks = [];
+function resizeFireworks() { fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeFireworks);
+resizeFireworks();
+
+class Firework {
+    constructor() {
+        this.x = Math.random() * fwCanvas.width;
+        this.y = fwCanvas.height;
+        this.targetY = Math.random() * fwCanvas.height * 0.5;
+        this.speed = 4 + Math.random() * 3;
+        this.exploded = false; this.particles = [];
+        this.color = ['#d4af37', '#ff3333', '#00ff88', '#6ab0ff', '#ff69b4', '#ffd700', '#9b59b6'][Math.floor(Math.random() * 7)];
+    }
+    update() {
+        if (!this.exploded) {
+            this.y -= this.speed;
+            if (this.y <= this.targetY) this.explode();
+        } else {
+            this.particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.015; });
+            this.particles = this.particles.filter(p => p.life > 0);
+        }
+    }
+    explode() {
+        this.exploded = true;
+        const count = 60 + Math.floor(Math.random() * 30);
+        for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count;
+            const speed = 1 + Math.random() * 4;
+            this.particles.push({ x: this.x, y: this.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color: this.color });
+        }
+    }
+    draw() {
+        if (!this.exploded) {
+            fwCtx.fillStyle = this.color; fwCtx.shadowBlur = 10; fwCtx.shadowColor = this.color;
+            fwCtx.beginPath(); fwCtx.arc(this.x, this.y, 3, 0, Math.PI * 2); fwCtx.fill();
+        } else {
+            this.particles.forEach(p => {
+                fwCtx.globalAlpha = p.life; fwCtx.fillStyle = p.color;
+                fwCtx.shadowBlur = 8; fwCtx.shadowColor = p.color;
+                fwCtx.beginPath(); fwCtx.arc(p.x, p.y, 2.5, 0, Math.PI * 2); fwCtx.fill();
+            });
+            fwCtx.globalAlpha = 1;
+        }
+        fwCtx.shadowBlur = 0;
+    }
+    isDead() { return this.exploded && this.particles.length === 0; }
+}
+function animateFireworks() {
+    fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+    fireworks = fireworks.filter(f => !f.isDead());
+    fireworks.forEach(f => { f.update(); f.draw(); });
+    requestAnimationFrame(animateFireworks);
+}
+animateFireworks();
+function launchFireworks(duration = 10000) {
+    const start = Date.now();
+    const interval = setInterval(() => { fireworks.push(new Firework()); if (Date.now() - start > duration) clearInterval(interval); }, 400);
+}
+
+function createSnow() {
+    const container = document.getElementById('snow');
+    for (let i = 0; i < 50; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake'; flake.innerHTML = '❄';
+        flake.style.left = Math.random() * 100 + '%';
+        flake.style.animationDuration = (Math.random() * 4 + 3) + 's';
+        flake.style.animationDelay = Math.random() * 5 + 's';
+        flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+        flake.style.opacity = Math.random() * 0.6 + 0.3;
+        container.appendChild(flake);
+    }
+}
+function createCandles() {
+    const container = document.getElementById('candles');
+    const positions = [{x: 5, y: 15}, {x: 15, y: 8}, {x: 25, y: 12}, {x: 75, y: 10}, {x: 85, y: 15}, {x: 95, y: 8}, {x: 50, y: 5}, {x: 40, y: 12}, {x: 60, y: 10}];
+    positions.forEach((pos, i) => {
+        const candle = document.createElement('div');
+        candle.className = 'candle';
+        candle.style.left = pos.x + '%'; candle.style.top = pos.y + '%';
+        candle.style.animationDelay = (i * 0.3) + 's';
+        container.appendChild(candle);
+    });
+}
+
+function checkAchievements() {
+    achievements.forEach(ach => {
+        if (!gameState.unlockedAchievements.has(ach.id) && ach.check(gameState)) {
+            gameState.unlockedAchievements.add(ach.id);
+            showAchievementToast(ach);
+            setTimeout(() => showAchievementModal(ach), 2500);
+            playAchievement();
+        }
+    });
+}
+function showAchievementToast(ach) {
+    document.getElementById('toast-icon').textContent = ach.icon;
+    document.getElementById('toast-name').textContent = ach.name + ' — ' + ach.desc;
+    const toast = document.getElementById('achievement-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+function showAchievementModal(ach) {
+    document.getElementById('achievement-icon').textContent = ach.icon;
+    document.getElementById('achievement-name').textContent = ach.name;
+    document.getElementById('achievement-desc').textContent = ach.desc;
+    document.getElementById('achievement-modal').classList.add('show');
+    document.getElementById('achievement-overlay').classList.add('show');
+}
+function closeAchievementModal() {
+    document.getElementById('achievement-modal').classList.remove('show');
+    document.getElementById('achievement-overlay').classList.remove('show');
+}
+
+function typeWriter(element, text, speed = 25) {
+    element.textContent = '';
+    let i = 0;
+    function type() {
+        if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+
+function renderMath(el) {
+    if (!el) return;
+    if (typeof window.renderMathInElement === 'function') {
+        try {
+            window.renderMathInElement(el, {
+                delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '$', right: '$', display: false }
+                ],
+                throwOnError: false
+            });
+        } catch(e) { console.warn('KaTeX error:', e); }
+    }
+}
+
+function startTimer(seconds) {
+    stopTimer();
+    gameState.timerValue = seconds;
+    gameState.timerActive = true;
+    gameState.timerFrozen = false;
+    const timerDisplay = document.getElementById('timer-display');
+    timerDisplay.style.display = 'block';
+    timerDisplay.classList.add('safe');
+    timerDisplay.innerHTML = '⏱️ <span id="timer-value">' + seconds + '</span>с';
+    gameState.timerInterval = setInterval(() => {
+        if (gameState.timerFrozen) return;
+        gameState.timerValue--;
+        const span = document.getElementById('timer-value');
+        if (span) span.textContent = gameState.timerValue;
+        if (gameState.timerValue <= 10) {
+            timerDisplay.classList.remove('safe');
+            if (gameState.timerValue <= 5) playTimerWarning();
+        }
+        if (gameState.timerValue <= 0) {
+            stopTimer();
+            const feedback = document.getElementById('feedback');
+            feedback.className = 'feedback error';
+            feedback.innerHTML = '⏰ Время вышло!';
+            feedback.style.display = 'block';
+            playError();
+        }
+    }, 1000);
+}
+function stopTimer() {
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+        gameState.timerInterval = null;
+    }
+    gameState.timerActive = false;
+    const td = document.getElementById('timer-display');
+    if (td) td.style.display = 'none';
+}
+function freezeTimer() {
+    if (!gameState.timerActive) return false;
+    const stoneItem = gameState.specialItems.find(i => i.id === 'timeStone' && i.count > 0);
+    if (!stoneItem) return false;
+    gameState.timerFrozen = true;
+    stoneItem.count--;
+    if (stoneItem.count <= 0) {
+        gameState.specialItems = gameState.specialItems.filter(i => i.id !== 'timeStone');
+    }
+    const timerDisplay = document.getElementById('timer-display');
+    timerDisplay.innerHTML = '⏸️ ЗАМОРОЖЕНО';
+    timerDisplay.style.color = '#6ab0ff';
+    timerDisplay.style.borderColor = '#6ab0ff';
+    updateInventory();
+    saveProgress();
+    return true;
+}
+
+function startQuest() {
+    playClick();
+    document.getElementById('start-screen').classList.remove('active');
+    document.getElementById('map-screen').classList.add('active');
+    document.getElementById('inventory').style.display = 'block';
+    document.getElementById('back-btn').style.display = 'block';
+    document.getElementById('reset-btn').style.display = 'block';
+    document.getElementById('status-bar').style.display = 'block';
+    checkSecretLocations();
+    updateStatusBar();
+    renderMap();
+    updatePotionFloatBtn();
+    if (!gameState.helpShown) {
+        showHelpModal();
+    }
+}
+
+function showHelpModal() {
+    document.getElementById('info-modal-title').textContent = '📖 Как играть';
+    document.getElementById('info-modal-text').innerHTML = `
+<strong>💡 Подсказка</strong> — реши простой пример, получи подсказку к задаче и <strong>+25 очков</strong>.<br><br>
+<strong>🧙‍♂️ Дамблдор</strong> — сразу даёт решение. Всего <strong>3 подсказки</strong>!<br><br>
+<strong>🧪 Зельеварение</strong> (кнопка справа) — собери 3 ингредиента в котёл:<br>
+• 🧥 <strong>Мантия</strong> — пропуск задания<br>
+• ⏳ <strong>Камень</strong> — заморозка таймера<br>
+• 🍀 <strong>Феликс</strong> — +50 очков<br><br>
+<strong>🎓 Подсказка в зельеварении:</strong> после 5 неудачных попыток нужный ингредиент подсветится зелёным, и попытки станут безлимитными!<br><br>
+<span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий. Пройди ВСЕ локации для финала!
+`;
+    document.getElementById('info-modal').classList.add('show');
+    document.getElementById('info-overlay').classList.add('show');
+    gameState.helpShown = true;
+}
+function closeInfoModal() {
+    document.getElementById('info-modal').classList.remove('show');
+    document.getElementById('info-overlay').classList.remove('show');
+}
+
+function showSecretUnlockNotification(locName) {
+    document.getElementById('info-modal-title').textContent = '🔮 ТАЙНАЯ КОМНАТА!';
+    document.getElementById('info-modal-text').innerHTML = `
+<div style="font-size: 1.2em; text-align: center; margin: 15px 0;">✨ ${locName} ✨</div>
+Ты обнаружил скрытую локацию! Найди её на карте — она подсвечена фиолетовым.<br><br>
+<em>Пройди все секретные локации для завершения квеста!</em>
+`;
+    document.getElementById('info-modal').classList.add('show');
+    document.getElementById('info-overlay').classList.add('show');
+}
+
+function checkSecretLocations() {
+    const newlyUnlocked = [];
+    questData.forEach(loc => {
+        if (loc.secret && !gameState.unlockedLocations.includes(loc.id)) {
+            if (loc.unlockCondition && loc.unlockCondition(gameState)) {
+                gameState.unlockedLocations.push(loc.id);
+                gameState.secretLocationsFound++;
+                newlyUnlocked.push(loc.name);
+            }
+        }
+    });
+    if (newlyUnlocked.length > 0) {
+        playSecretUnlock();
+        setTimeout(() => showSecretUnlockNotification(newlyUnlocked.join(', ')), 500);
+    }
+}
+
+function getTotalTasks() {
+    return questData.reduce((sum, loc) => sum + loc.tasks.length, 0);
+}
+
+function updateStatusBar() {
+    const currentLoc = gameState.currentLocationId !== null ? questData[gameState.currentLocationId] : null;
+    document.getElementById('status-location').textContent = currentLoc ? currentLoc.name : '—';
+    document.getElementById('status-progress').textContent = gameState.completedTasks;
+    document.getElementById('status-total').textContent = getTotalTasks();
+    document.getElementById('status-hints').textContent = gameState.dumbledoreHintsLeft;
+    document.getElementById('dumbledore-count').textContent = gameState.dumbledoreHintsLeft;
+    document.getElementById('score-value').textContent = gameState.score;
+    const progress = (gameState.completedTasks / getTotalTasks()) * 100;
+    document.getElementById('progress-bar-fill').style.width = progress + '%';
+    if (gameState.dumbledoreHintsLeft <= 0) {
+        document.getElementById('dumbledore-btn').disabled = true;
+    }
+}
+
+function updatePotionFloatBtn() {
+    const potionFloatBtn = document.getElementById('potion-float-btn');
+    if (gameState.completedTasks >= 3) {
+        potionFloatBtn.style.display = 'flex';
+    } else {
+        potionFloatBtn.style.display = 'none';
+    }
+}
+
+function renderMap() {
+    const grid = document.getElementById('locations-grid');
+    grid.innerHTML = '';
+    questData.forEach((loc, idx) => {
+        const card = document.createElement('div');
+        card.className = 'location-card';
+        const isUnlocked = gameState.unlockedLocations.includes(idx);
+        const isCompleted = gameState.completedLocations.includes(idx);
+        const completedInLoc = loc.tasks.filter((_, i) => gameState.completedLocations.includes(idx + '_' + i)).length;
+        const isCurrent = !isCompleted && isUnlocked && idx === Math.min(...gameState.unlockedLocations.filter(i => !gameState.completedLocations.includes(i) && typeof i === 'number'));
+        if (!isUnlocked) card.classList.add('locked');
+        if (isCompleted) card.classList.add('completed');
+        if (isCurrent) card.classList.add('current');
+        if (loc.secret && isUnlocked) card.classList.add('secret');
+        let statusText = '';
+        if (isCompleted) statusText = '✅';
+        else if (isUnlocked) statusText = loc.secret ? '✨' : '🔓';
+        else statusText = '🔒';
+        const progressText = isUnlocked && !isCompleted ? `${completedInLoc}/${loc.tasks.length}` : '';
+        card.innerHTML = `
+<div class="location-icon">${loc.icon}</div>
+<div class="location-name">${loc.name}</div>
+${progressText ? `<div class="location-progress">${progressText}</div>` : ''}
+<div class="location-status">${statusText}</div>
+${!isUnlocked ? '<div class="lock-icon">🔒</div>' : ''}
+`;
+        if (isUnlocked && !isCompleted) {
+            card.onclick = () => openLocationWithDoor(idx);
+        } else if (isCompleted) {
+            card.style.cursor = 'default';
+        }
+        grid.appendChild(card);
+    });
+    setTimeout(drawMapPath, 100);
+}
+
+function drawMapPath() {
+    const svg = document.getElementById('map-path-svg');
+    svg.innerHTML = '';
+    const cards = document.querySelectorAll('.location-card');
+    if (cards.length < 2) return;
+    const svgRect = svg.getBoundingClientRect();
+    const points = [];
+    cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        points.push({ x: rect.left + rect.width / 2 - svgRect.left, y: rect.top + rect.height / 2 - svgRect.top });
+    });
+    for (let i = 0; i < points.length - 1; i++) {
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', points[i].x); line.setAttribute('y1', points[i].y);
+        line.setAttribute('x2', points[i+1].x); line.setAttribute('y2', points[i+1].y);
+        line.setAttribute('class', 'path-line');
+        const iCompleted = gameState.completedLocations.includes(i);
+        const iPlus1Completed = gameState.completedLocations.includes(i+1);
+        if (iCompleted && iPlus1Completed) line.classList.add('completed');
+        else if (iCompleted && !iPlus1Completed) line.classList.add('current');
+        else if (questData[i+1]?.secret && gameState.unlockedLocations.includes(i+1)) line.classList.add('secret');
+        svg.appendChild(line);
+    }
+}
+
+function openLocationWithDoor(idx) {
+    playClick();
+    const overlay = document.getElementById('door-overlay');
+    const door = document.getElementById('door');
+    const glow = document.getElementById('door-glow');
+    const text = document.getElementById('door-text');
+    overlay.classList.add('show');
+    door.classList.remove('open');
+    glow.classList.remove('show');
+    text.textContent = 'Открываем...';
+    setTimeout(() => {
+        playDoorOpen();
+        glow.classList.add('show');
+        door.classList.add('open');
+        text.textContent = questData[idx].name;
+    }, 800);
+    setTimeout(() => {
+        overlay.classList.remove('show');
+        openLocation(idx);
+    }, 2000);
+}
+
+function openLocation(idx) {
+    gameState.currentLocationId = idx;
+    gameState.currentTaskIndex = 0;
+    gameState.selectedChoice = null;
+    const loc = questData[idx];
+    document.getElementById('map-screen').classList.remove('active');
+    document.getElementById('task-screen').classList.add('active');
+    document.getElementById('potion-float-btn').style.display = 'none';
+    const taskBg = document.getElementById('task-bg');
+    taskBg.style.backgroundImage = `url('${loc.bgImage}')`;
+    showCurrentTask();
+    updateStatusBar();
+}
+
+function showCurrentTask() {
+    const loc = questData[gameState.currentLocationId];
+    const task = loc.tasks[gameState.currentTaskIndex];
+    const taskKey = gameState.currentLocationId + '_' + gameState.currentTaskIndex;
+    const isTaskCompleted = gameState.completedLocations.includes(taskKey);
+    
+    document.getElementById('task-location').textContent = loc.name;
+    document.getElementById('task-progress-indicator').textContent = `${gameState.currentTaskIndex + 1}/${loc.tasks.length}`;
+    
+    const sceneEl = document.getElementById('task-scene');
+    if (gameState.currentTaskIndex === 0) {
+        typeWriter(sceneEl, loc.scene, 20);
+    } else {
+        sceneEl.textContent = 'Продолжаем...';
+    }
+    
+    document.getElementById('task-text').innerHTML = task.text;
+    document.getElementById('feedback').className = 'feedback';
+    document.getElementById('feedback').style.display = 'none';
+    document.getElementById('reward').classList.remove('show');
+    
+    const answerArea = document.getElementById('answer-area');
+    const checkBtn = document.getElementById('check-btn');
+    const hintBtn = document.getElementById('hint-btn');
+    const dumbledoreBtn = document.getElementById('dumbledore-btn');
+    const specialBar = document.getElementById('special-items-bar');
+    
+    checkBtn.style.display = 'none';
+    hintBtn.style.display = 'none';
+    dumbledoreBtn.style.display = 'none';
+    specialBar.style.display = 'none';
+    answerArea.innerHTML = '';
+    
+    if (loc.id === 0) {
+        if (isTaskCompleted) {
+            answerArea.innerHTML = '<p style="font-size: 1.2em; color: #00cc66; text-align: center; margin: 20px 0;">✅ Карта уже получена!</p>';
+            checkBtn.textContent = '🗺️ К карте';
+            checkBtn.style.display = 'inline-block';
+            checkBtn.onclick = () => showMap();
+        } else {
+            checkBtn.textContent = '🗺️ Получить карту';
+            checkBtn.style.display = 'inline-block';
+            checkBtn.onclick = () => completeCurrentTask();
+        }
+        stopTimer();
+    } else {
+        hintBtn.style.display = 'inline-block';
+        dumbledoreBtn.style.display = 'inline-block';
+        if (gameState.dumbledoreHintsLeft <= 0) dumbledoreBtn.disabled = true;
+        
+        const cloakItem = gameState.specialItems.find(i => i.id === 'cloak');
+        const timeStoneItem = gameState.specialItems.find(i => i.id === 'timeStone');
+        const luckItem = gameState.specialItems.find(i => i.id === 'luck');
+        let specialHTML = '';
+        if (cloakItem && cloakItem.count > 0) specialHTML += `<button class="special-item-btn" onclick="useCloak()">🧥 <span class="count">${cloakItem.count}</span></button>`;
+        if (timeStoneItem && timeStoneItem.count > 0 && task.timer) specialHTML += `<button class="special-item-btn" onclick="useTimeStone()">⏳ <span class="count">${timeStoneItem.count}</span></button>`;
+        if (luckItem && luckItem.count > 0) specialHTML += `<button class="special-item-btn" onclick="useLuck()">🍀 <span class="count">${luckItem.count}</span></button>`;
+        if (specialHTML) {
+            specialBar.innerHTML = specialHTML;
+            specialBar.style.display = 'flex';
+        }
+        
+        if (isTaskCompleted) {
+            if (gameState.currentTaskIndex < loc.tasks.length - 1) {
+                answerArea.innerHTML = '<p style="font-size: 1.1em; color: #00cc66; text-align: center; margin: 15px 0;">✅ Задание выполнено!</p>';
+                checkBtn.textContent = '➡️ Следующее задание';
+                checkBtn.style.display = 'inline-block';
+                checkBtn.onclick = () => nextTask();
+            } else {
+                answerArea.innerHTML = '<p style="font-size: 1.2em; color: #ffd700; text-align: center; margin: 20px 0;">🎉 Локация пройдена!</p>';
+                checkBtn.textContent = '🗺️ К карте';
+                checkBtn.style.display = 'inline-block';
+                checkBtn.onclick = () => showMap();
+            }
+            stopTimer();
+        } else {
+            if (task.type === 'input') {
+                answerArea.innerHTML = `<input type="text" class="answer-input" id="answer-input" placeholder="Ответ..." autofocus>`;
+                checkBtn.textContent = '✨ Проверить';
+                checkBtn.style.display = 'inline-block';
+                checkBtn.onclick = checkAnswer;
+                setTimeout(() => document.getElementById('answer-input').focus(), 100);
+                if (task.timer) startTimer(task.timer);
+                else stopTimer();
+            } else if (task.type === 'choice') {
+                let choicesHTML = '<div class="choices">';
+                task.choices.forEach(choice => {
+                    choicesHTML += `<button class="choice-btn" data-value="${choice}" onclick="selectChoice(this)">${choice}</button>`;
+                });
+                choicesHTML += '</div>';
+                answerArea.innerHTML = choicesHTML;
+                checkBtn.textContent = '✨ Проверить';
+                checkBtn.style.display = 'inline-block';
+                checkBtn.onclick = checkAnswer;
+                if (task.timer) startTimer(task.timer);
+                else stopTimer();
+            }
+        }
+    }
+    
+    setTimeout(() => {
+        renderMath(document.getElementById('task-text'));
+        renderMath(answerArea);
+    }, 100);
+}
+
+function selectChoice(btn) {
+    playClick();
+    document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    gameState.selectedChoice = btn.getAttribute('data-value');
+}
+
+function useCloak() {
+    const cloakItem = gameState.specialItems.find(i => i.id === 'cloak' && i.count > 0);
+    if (!cloakItem) return;
+    if (confirm('Пропустить задание?')) {
+        cloakItem.count--;
+        if (cloakItem.count <= 0) gameState.specialItems = gameState.specialItems.filter(i => i.id !== 'cloak');
+        stopTimer();
+        const feedback = document.getElementById('feedback');
+        feedback.className = 'feedback success';
+        feedback.innerHTML = '🧥 Задание пропущено!';
+        feedback.style.display = 'block';
+        playSuccess();
+        completeCurrentTask();
+        updateInventory();
+        saveProgress();
+    }
+}
+function useTimeStone() {
+    if (freezeTimer()) {
+        playSuccess();
+        const feedback = document.getElementById('feedback');
+        feedback.className = 'feedback success';
+        feedback.innerHTML = '⏳ Время заморожено!';
+        feedback.style.display = 'block';
+        updateInventory();
+    }
+}
+function useLuck() {
+    const luckItem = gameState.specialItems.find(i => i.id === 'luck' && i.count > 0);
+    if (!luckItem) return;
+    if (confirm('Получить +50 очков?')) {
+        luckItem.count--;
+        if (luckItem.count <= 0) gameState.specialItems = gameState.specialItems.filter(i => i.id !== 'luck');
+        gameState.score += 50;
+        playSuccess();
+        const feedback = document.getElementById('feedback');
+        feedback.className = 'feedback success';
+        feedback.innerHTML = '🍀 +50 очков!';
+        feedback.style.display = 'block';
+        updateStatusBar();
+        updateInventory();
+        saveProgress();
+    }
+}
+
+function checkAnswer() {
+    const loc = questData[gameState.currentLocationId];
+    const task = loc.tasks[gameState.currentTaskIndex];
+    const feedback = document.getElementById('feedback');
+    let userAnswer = '';
+    if (task.type === 'input') {
+        userAnswer = document.getElementById('answer-input').value.trim();
+        if (!userAnswer) {
+            feedback.className = 'feedback error';
+            feedback.innerHTML = '⚠️ Введите ответ!';
+            feedback.style.display = 'block';
+            playError();
+            return;
+        }
+    } else if (task.type === 'choice') {
+        userAnswer = gameState.selectedChoice;
+        if (!userAnswer) {
+            feedback.className = 'feedback error';
+            feedback.innerHTML = '⚠️ Выберите ответ!';
+            feedback.style.display = 'block';
+            playError();
+            return;
+        }
+    }
+    const normalizedUser = normalizeAnswer(userAnswer);
+    const normalizedCorrect = normalizeAnswer(task.answer);
+    if (normalizedUser === normalizedCorrect) {
+        feedback.className = 'feedback success';
+        let successMsg = '✨ Правильно!';
+        if (task.timer && gameState.timerActive && !gameState.timerFrozen) {
+            const timeBonus = Math.floor(gameState.timerValue * 2);
+            gameState.score += timeBonus;
+            gameState.speedBonuses++;
+            successMsg += `<br>⚡ +${timeBonus} очков!`;
+        }
+        feedback.innerHTML = successMsg;
+        feedback.style.display = 'block';
+        playSuccess();
+        stopTimer();
+        const rect = document.getElementById('task-screen').getBoundingClientRect();
+        spawnMagicParticles(rect.width / 2, rect.height / 2, 60);
+        completeCurrentTask();
+    } else {
+        feedback.className = 'feedback error';
+        let errorMsg = '❌ Неверно!';
+        if (task.type === 'input') errorMsg += '<br><small style="color: #aaa;">Используй подсказку</small>';
+        feedback.innerHTML = errorMsg;
+        feedback.style.display = 'block';
+        playError();
+    }
+}
+
+function completeCurrentTask() {
+    const loc = questData[gameState.currentLocationId];
+    const task = loc.tasks[gameState.currentTaskIndex];
+    const taskKey = gameState.currentLocationId + '_' + gameState.currentTaskIndex;
+    if (!gameState.completedLocations.includes(taskKey)) {
+        gameState.completedLocations.push(taskKey);
+        gameState.completedTasks++;
+        let points = 100;
+        if (task.type === 'start') points = 50;
+        gameState.score += points;
+        const reward = document.getElementById('reward');
+        if (gameState.currentTaskIndex === loc.tasks.length - 1) {
+            if (!gameState.inventory.find(i => i.name === loc.reward.name)) {
+                gameState.inventory.push(loc.reward);
+            }
+            const nextIdx = gameState.currentLocationId + 1;
+            if (nextIdx < questData.length && !gameState.unlockedLocations.includes(nextIdx)) {
+                gameState.unlockedLocations.push(nextIdx);
+            }
+            if (!gameState.completedLocations.includes(gameState.currentLocationId)) {
+                gameState.completedLocations.push(gameState.currentLocationId);
+            }
+            checkSecretLocations();
+            const allLocationsCompleted = questData.every(l => gameState.completedLocations.includes(l.id));
+            reward.innerHTML = `
+<div class="reward-title">🎁 Артефакт!</div>
+<img class="reward-image" src="${loc.reward.image}" alt="${loc.reward.name}">
+<div class="reward-text">${loc.reward.name}</div>
+<div class="reward-points">+${points} очков</div>
+<button class="btn" onclick="showMap()" style="margin-top: 15px;">${allLocationsCompleted ? '🎄 Финал!' : '🗺️ К карте'}</button>
+`;
+            reward.classList.add('show');
+            checkAchievements();
+            saveProgress();
+            if (allLocationsCompleted) setTimeout(showFinalScreen, 3000);
+        } else {
+            reward.innerHTML = `
+<div class="reward-title">✅ Готово!</div>
+<div class="reward-text">Следующее задание...</div>
+<div class="reward-points">+${points} очков</div>
+<button class="btn" onclick="nextTask()" style="margin-top: 15px;">➡️ Далее</button>
+`;
+            reward.classList.add('show');
+            saveProgress();
+        }
+    }
+    updateStatusBar();
+}
+
+function nextTask() {
+    gameState.currentTaskIndex++;
+    gameState.selectedChoice = null;
+    gameState.timerFrozen = false;
+    showCurrentTask();
+}
+
+function updateInventory() {
+    const artifactsContainer = document.getElementById('inventory-artifacts');
+    const specialContainer = document.getElementById('inventory-special');
+    artifactsContainer.innerHTML = '';
+    specialContainer.innerHTML = '';
+    if (gameState.inventory.length === 0) {
+        artifactsContainer.innerHTML = '<div class="inventory-empty">Пусто</div>';
+    } else {
+        gameState.inventory.forEach(item => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'inventory-item';
+            itemDiv.setAttribute('data-name', item.name);
+            itemDiv.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+            artifactsContainer.appendChild(itemDiv);
+        });
+    }
+    if (gameState.specialItems.length === 0) {
+        specialContainer.innerHTML = '<div class="inventory-empty">—</div>';
+    } else {
+        gameState.specialItems.forEach(item => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'inventory-item special';
+            itemDiv.setAttribute('data-name', `${item.name} ×${item.count}`);
+            if (item.image) {
+                itemDiv.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+            } else {
+                itemDiv.innerHTML = `<span style="font-size: 1.6em;">${item.icon}</span>`;
+            }
+            specialContainer.appendChild(itemDiv);
+        });
+    }
+}
+
+function showMap() {
+    playClick();
+    stopTimer();
+    document.getElementById('task-screen').classList.remove('active');
+    document.getElementById('map-screen').classList.add('active');
+    gameState.currentLocationId = null;
+    checkSecretLocations();
+    updateInventory();
+    renderMap();
+    updateStatusBar();
+    updatePotionFloatBtn();
+}
+
+function showHintModal() {
+    const loc = questData[gameState.currentLocationId];
+    if (loc.id === 0) return;
+    playHint();
+    const randomQ = hintQuestions[Math.floor(Math.random() * hintQuestions.length)];
+    gameState.currentHintQuestion = randomQ;
+    document.getElementById('hint-question').textContent = randomQ.q;
+    document.getElementById('hint-input').value = '';
+    document.getElementById('hint-reveal').classList.remove('show');
+    document.getElementById('hint-modal').classList.add('show');
+    document.getElementById('overlay').classList.add('show');
+    setTimeout(() => document.getElementById('hint-input').focus(), 100);
+}
+function closeHintModal() {
+    document.getElementById('hint-modal').classList.remove('show');
+    document.getElementById('overlay').classList.remove('show');
+}
+function checkHintAnswer() {
+    const input = document.getElementById('hint-input').value.trim();
+    const correct = gameState.currentHintQuestion.a;
+    if (input === correct) {
+        playSuccess();
+        const loc = questData[gameState.currentLocationId];
+        const task = loc.tasks[gameState.currentTaskIndex];
+        document.getElementById('hint-reveal').innerHTML = `<strong>💡 Подсказка:</strong><br><br>${task.hint}`;
+        document.getElementById('hint-reveal').classList.add('show');
+        setTimeout(() => renderMath(document.getElementById('hint-reveal')), 100);
+        gameState.hintsCorrect++;
+        gameState.consecutiveHintCorrect++;
+        gameState.score += 25;
+        updateStatusBar();
+        checkAchievements();
+        saveProgress();
+        const rect = document.getElementById('hint-modal').getBoundingClientRect();
+        spawnMagicParticles(rect.width / 2, rect.height / 2, 30);
+    } else {
+        playError();
+        gameState.hintsWrong++;
+        gameState.consecutiveHintCorrect = 0;
+        alert('Неверно!');
+        document.getElementById('hint-input').value = '';
+        document.getElementById('hint-input').focus();
+    }
+}
+
+function showDumbledoreHint() {
+    if (gameState.dumbledoreHintsLeft <= 0) return;
+    const loc = questData[gameState.currentLocationId];
+    if (loc.id === 0) return;
+    playHint();
+    const task = loc.tasks[gameState.currentTaskIndex];
+    document.getElementById('dumbledore-text').innerHTML = `<em>«${task.dumbledore}»</em><br><br>— Дамблдор`;
+    document.getElementById('dumbledore-modal').classList.add('show');
+    document.getElementById('dumbledore-overlay').classList.add('show');
+    setTimeout(() => renderMath(document.getElementById('dumbledore-text')), 100);
+    gameState.dumbledoreHintsLeft--;
+    gameState.dumbledoreHintsUsed++;
+    updateStatusBar();
+    checkAchievements();
+    saveProgress();
+}
+function closeDumbledoreModal() {
+    document.getElementById('dumbledore-modal').classList.remove('show');
+    document.getElementById('dumbledore-overlay').classList.remove('show');
+}
+
+// ====== ЗЕЛЬЕВАРЕНИЕ С ПОДСВЕТКОЙ ИНГРЕДИЕНТА ======
 let currentPotionRecipe = null;
 let cauldronIngredients = [];
 let potionAttempts = 0;
-let potionUnlocked = false;
 let potionHintUsed = false;
+let potionUnlocked = false;
 
-// Инициализация
-function initPotionModal() {
+function openPotionGameFromMap() {
+    if (gameState.completedTasks < 3) {
+        alert('Зельеварение откроется после выполнения 3 заданий!');
+        return;
+    }
+    openPotionGame();
+}
+
+function openPotionGame() {
+    playClick();
     currentPotionRecipe = potionRecipes[Math.floor(Math.random() * potionRecipes.length)];
     cauldronIngredients = [];
     potionAttempts = 0;
-    potionUnlocked = false;
     potionHintUsed = false;
+    potionUnlocked = false;
     
-    renderIngredients();
-    renderCauldron();
-    updateAttemptsDisplay();
     document.getElementById('potion-result').innerHTML = '';
-    document.querySelectorAll('#potion-modal .btn').forEach(btn => btn8btn.disabled = false);
+    document.getElementById('cauldron-contents').innerHTML = '';
+    document.getElementById('potion-progress').textContent = '0/3';
+    document.getElementById('potion-attempts').textContent = 'Попыток: 0/5';
+    document.getElementById('cauldron').classList.remove('brewing');
+    
+    document.querySelectorAll('#potion-modal .btn').forEach(btn => {
+        btn.disabled = false;
+    });
     document.querySelectorAll('.ingredient').forEach(el => {
         el.style.pointerEvents = 'auto';
         el.style.opacity = '1';
+        el.classList.remove('hint-highlight');
     });
     
-    document.getElementById('potion-overlay').classList.add('show');
-}
-
-function renderIngredients() {
-    const grid = document.getElementById('ingredients-grid');
-    grid.innerHTML = '';
+    document.getElementById('potion-recipe-info').innerHTML = `
+<div class="potion-recipe-name">🧪 ${currentPotionRecipe.name}</div>
+<div class="potion-recipe-effect">${currentPotionRecipe.item.effect}</div>
+<div class="potion-recipe-hint">Найди 3 ингредиента!</div>
+`;
     
+    const ingredientsContainer = document.getElementById('ingredients-container');
+    ingredientsContainer.innerHTML = '';
     const allIngredients = [
-        { name: "Корень мандрагоры", icon: "🌿" },
-        { name: "Слеза единорога", icon:
-    "💧" },
-        { name: "Пыль дракона", icon: "✨" },
-        {  name: "Лепесток розы", icon: "🌹" },
-        { name: "Сок алоэ", icon: " 🌱" },
-        { name: "Пыль феи", icon: "🧚" }
+        { name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' },
+        { name: 'Паутина акромантула', emoji: '🕸️' }, { name: 'Песок часов', emoji: '⌛' },
+        { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' },
+        { name: 'Золотой лепесток', emoji: '🌼' }, { name: 'Слёзы феникса', emoji: '🔥' },
+        { name: 'Серебряная пыль', emoji: '⭐' }, { name: 'Жабья кожа', emoji: '🐸' },
+        { name: 'Глаз тритона', emoji: '👁️' }, { name: 'Клык вампира', emoji: '🧛' }
     ];
-    
-    allIngredients.forEach(ing => {
-        const el = document.createElement('div');
-        el.className = 'ingredient';
-        el.dataset.name = ing.name;
-        el.innerHTML = `<div style="font-size: 2em;">${ing.icon}</div><div>${ing.name}</div>`;
-        el.onclick = () => toggleIngredient(el, ing);
-        grid.appendChild(el);
+    const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
+    const shuffled = [...allIngredients].sort(() => Math.random() - 0.5).slice(0, 6);
+    recipeNames.forEach(name => {
+        if (!shuffled.find(i => i.name === name)) {
+            shuffled[Math.floor(Math.random() * shuffled.length)] = allIngredients.find(i => i.name === name);
+        }
     });
-}
-
-function toggleIngredient(el, ing) {
-    if (cauldronIngredients.length >= 3) return;
+    shuffled.forEach(ing => {
+        const div = document.createElement('div');
+        div.className = 'ingredient';
+        div.draggable = true;
+        div.innerHTML = `<span class="emoji">${ing.emoji}</span><span>${ing.name}</span>`;
+        div.dataset.name = ing.name;
+        div.ondragstart = (e) => dragIngredient(e, ing);
+        div.onclick = () => clickIngredient(ing, div);
+        ingredientsContainer.appendChild(div);
+    });
     
-    const idx = cauldronIngredients.findIndex(i => i.name === ing.name);
-    if (idx >= 0) {
-        cauldronIngredients.splice(idx, 1);
-        el.classList.remove('selected');
-    } else {
-        cauldronIngredients.push(ing);
-        el.classList.add('selected');
+    document.getElementById('potion-modal').classList.add('show');
+    document.getElementById('potion-overlay').classList.add('show');
+    
+    const bubblesContainer = document.getElementById('cauldron-bubbles');
+    bubblesContainer.innerHTML = '';
+    for (let i = 0; i < 3; i++) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.style.left = (30 + Math.random() * 40) + '%';
+        bubble.style.animationDelay = (Math.random() * 1.5) + 's';
+        bubblesContainer.appendChild(bubble);
     }
-    
-    renderCauldron();
 }
 
-function renderCauldron() {
-    const cauldron = document.getElementById('cauldron-ingredients');
-    cauldron.innerHTML = '';
-    
-    cauldronIngredients.forEach(ing => {
-        const el = document.createElement('div');
-        el.className = 'ingredient selected';
-        el.innerHTML = `<div style="font-size: 1.5em;">${ing.icon}</div><div style="font-size: 0.8em;">${ing.name}</div>`;
-        cauldron.appendChild(el);
-    });
-    
-    document.querySelector('.cauldron-title').textContent = `Котёл (${cauldronIngredients.length}/3)`;
+function dragIngredient(e, ingredient) {
+    e.dataTransfer.setData('text/plain', JSON.stringify(ingredient));
+    e.target.classList.add('dragging');
 }
-
+function allowDrop(e) {
+    e.preventDefault();
+    document.getElementById('cauldron').classList.add('drag-over');
+}
+function leaveCauldron(e) {
+    document.getElementById('cauldron').classList.remove('drag-over');
+}
+function dropIngredient(e) {
+    e.preventDefault();
+    document.getElementById('cauldron').classList.remove('drag-over');
+    const data = e.dataTransfer.getData('text/plain');
+    if (data) {
+        const ingredient = JSON.parse(data);
+        addIngredientToCauldron(ingredient);
+    }
+}
+function clickIngredient(ingredient, element) {
+    addIngredientToCauldron(ingredient, element);
+}
+function addIngredientToCauldron(ingredient, element) {
+    if (cauldronIngredients.length >= 3) return;
+    if (cauldronIngredients.find(i => i.name === ingredient.name)) return;
+    cauldronIngredients.push(ingredient);
+    const contents = document.getElementById('cauldron-contents');
+    const item = document.createElement('span');
+    item.className = 'cauldron-item';
+    item.textContent = ingredient.emoji;
+    contents.appendChild(item);
+    document.getElementById('potion-progress').textContent = `${cauldronIngredients.length}/3`;
+    playClick();
+    const cauldron = document.getElementById('cauldron');
+    cauldron.classList.add('brewing');
+    setTimeout(() => cauldron.classList.remove('brewing'), 1000);
+}
 function resetCauldron() {
     cauldronIngredients = [];
-    document.querySelectorAll('.ingredient').forEach(el => el.classList.remove('selected'));
-    renderCauldron();
-    document.getElementById('potion-result').innerHTML = '';
-}
-
-function updateAttemptsDisplay() {
-    document.getElementById('potion-attempts').textContent = 
-        potionUnlocked ? 'Попыток: ∞' : `Поп: ${potionAttempts}/5`;
+    document.getElementById('cauldron-contents').innerHTML = '';
+    document.getElementById('potion-progress').textContent = '0/3';
+    playClick();
 }
 
 function brewPotion() {
     if (cauldronIngredients.length !== 3) {
         document.getElementById('potion-result').innerHTML = '<p style="color: #ff6b6b;">Нужно 3 ингредиента!</p>';
+        playError();
         return;
     }
-    
     potionAttempts++;
     
     const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
-    const cauldronNames = cauldronIngredients.map.
-    map(i => i.name);
+    const cauldronNames = cauldronIngredients.map(i => i.name);
     const isCorrect = recipeNames.every(name => cauldronNames.includes(name));
     
+    console.log('Попытка:', potionAttempts, 'Правильно:', isCorrect, 'Подсказка:', potionHintUsed, 'Безлимит:', potionUnlocked);
+    
     if (isCorrect) {
-        // УСПЕХ
-        const item = { ...currentPotionRecipe };
-        if (!gameState.specialItems.find(i => i.name === item.name)) {
+        playBrewSuccess();
+        const item = { ...currentPotionRecipe.item, count: currentPotionRecipe.item.count };
+        if (!gameState.specialItems.find(i => i.id === item.id)) {
             gameState.specialItems.push(item);
         } else {
-            const existing = gameState.specialItems.find(i => i.name === item.name);
+            const existing = gameState.specialItems.find(i => i.id === item.id);
             existing.count += item.count;
         }
         gameState.potionsBrewed = (gameState.potionsBrewed || 0) + 1;
-        
+        const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
         document.getElementById('potion-result').innerHTML = `
-            <p style="color: #00ff00; font-size: 1.2em; font and font-weight: bold;">✅ Зелье готово!</p>
-            <div style="font-size: 3em;">${item.icon}</div>
-            <p style="color: var(--gold); font-size: 1.05em;">${item.name}</p>
-            <p style="color: var(--text-light); font-size: 0.9em;">${item.effect} (${item.count} шт.)</p>
-            <p style="color: #6ab0ff; font-size: 0.85em; margin-top: 8px;">Закроется через 3 сек...</p>
-        `;
-        
+<p style="color: #00ff00; font-size: 1.2em; font-weight: bold;">✅ Зелье готово!</p>
+${imageHTML}
+<p style="color: var(--gold); font-size: 1.05em;">${item.name}</p>
+<p style="color: var(--text-light); font-size: 0.9em;">${item.effect} (${item.count} шт.)</p>
+<p style="color: #6ab0ff; font-size: 0.85em; margin-top: 8px;">Закроется через 3 сек...</p>
+`;
         document.querySelectorAll('#potion-modal .btn').forEach(btn => btn.disabled = true);
         document.querySelectorAll('.ingredient').forEach(el => {
             el.style.pointerEvents = 'none';
             el.style.opacity = '0.4';
         });
-        
-        updateAttemptsDisplay();
-        setTimeout(() => closePotionModal(), 300 sp 3000);
+        const rect = document.getElementById('potion-modal').getBoundingClientRect();
+        spawnMagicParticles(rect.width / 2, rect.height / 2, 50);
+        updateInventory();
+        saveProgress();
+        checkAchievements();
+        setTimeout(() => closePotionModal(), 3000);
     } else {
-        // НЕУДАЧА
+        playBrewFail();
         resetCauldron();
         
         if (potionUnlocked) {
-            document.getElementById('potion-result').innerHTML = '<p style="color: #ff6b6b; font-size: 1.05em;">❌ Взрыв! Попробуй ещё раз</p>';
+            document.getElementById('potion-result').innerHTML = `<p style="color: #ff6b6b; font-size: 1.05em;">❌ Взрыв! Попробуй ещё раз (попытки без ограничений)</p>`;
+            document.getElementById('potion-attempts').textContent = `Попыток: ∞`;
         } else if (potionAttempts >= 5 && !potionHintUsed) {
-            // 5 попыток — подсвечиваем ингредиент
-            document.getElementById('potion-result').innerHTML = '<p style="color: #00ff00; font-size: 1.05em;">💡 Подсказка: нужный ингредиент подсвечен зелёным!</p>';
+            document.getElementById('potion-result').innerHTML = `<p style="color: #00ff00; font-size: 1.05em;">💡 Подсказка: нужный ингредиент подсвечен зелёным!</p>`;
             highlightHintIngredient();
             potionHintUsed = true;
             potionUnlocked = true;
+            document.getElementById('potion-attempts').textContent = `Попыток: ∞ (безлимит)`;
         } else {
             document.getElementById('potion-result').innerHTML = `<p style="color: #ff6b6b; font-size: 1.05em;">❌ Взрыв! Попытка ${potionAttempts}/5</p>`;
+            document.getElementById('potion-attempts').textContent = `Попыток: ${potionAttempts}/5`;
         }
-        
-        updateAttemptsDisplay();
     }
 }
 
 function highlightHintIngredient() {
-    // Выбираем случайный нужный ингредиент
     const neededIngredient = currentPotionRecipe.ingredients[Math.floor(Math.random() * currentPotionRecipe.ingredients.length)];
     
-    // Находим его в DOM и подсвечиваем
     const ingredients = document.querySelectorAll('.ingredient');
     ingredients.forEach(el => {
         if (el.dataset.name === neededIngredient.name) {
             el.classList.add('hint-highlight');
-            // Убираем подсветку через 5 секунд
             setTimeout(() => {
                 el.classList.remove('hint-highlight');
             }, 5000);
@@ -375,13 +1775,69 @@ function highlightHintIngredient() {
 }
 
 function closePotionModal() {
+    document.getElementById('potion-modal').classList.remove('show');
     document.getElementById('potion-overlay').classList.remove('show');
+    document.querySelectorAll('#potion-modal .btn').forEach(btn => {
+        btn.disabled = false;
+    });
 }
 
-// Запуск
-initPotionModal();
-</script>
+function showFinalScreen() {
+    document.getElementById('map-screen').classList.remove('active');
+    document.getElementById('task-screen').classList.remove('active');
+    document.getElementById('final-screen').classList.add('active');
+    document.getElementById('inventory').style.display = 'none';
+    document.getElementById('back-btn').style.display = 'none';
+    document.getElementById('reset-btn').style.display = 'none';
+    document.getElementById('status-bar').style.display = 'none';
+    document.getElementById('potion-float-btn').style.display = 'none';
+    document.getElementById('candles').style.display = 'none';
+    playFinal();
+    launchFireworks(15000);
+    const statsContainer = document.getElementById('final-stats');
+    statsContainer.innerHTML = `
+<div class="final-stat"><div class="final-stat-value">${gameState.score}</div><div class="final-stat-label">⭐ Очков</div></div>
+<div class="final-stat"><div class="final-stat-value">${gameState.completedTasks}</div><div class="final-stat-label">🎯 Заданий</div></div>
+<div class="final-stat"><div class="final-stat-value">${gameState.speedBonuses}</div><div class="final-stat-label">⚡ Бонусов</div></div>
+<div class="final-stat"><div class="final-stat-value">${gameState.secretLocationsFound}</div><div class="final-stat-label">🔮 Секретов</div></div>
+<div class="final-stat"><div class="final-stat-value">${gameState.potionsBrewed || 0}</div><div class="final-stat-label">🧪 Зелий</div></div>
+<div class="final-stat"><div class="final-stat-value">${gameState.unlockedAchievements.size}</div><div class="final-stat-label">🏆 Достижений</div></div>
+`;
+    const artifactsContainer = document.getElementById('final-artifacts');
+    artifactsContainer.innerHTML = '';
+    gameState.inventory.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'final-artifact';
+        div.setAttribute('data-name', item.name);
+        div.innerHTML = `<img src="${item.image}" alt="${item.name}">`;
+        artifactsContainer.appendChild(div);
+    });
+}
 
+document.addEventListener('DOMContentLoaded', () => {
+    createSnow();
+    createCandles();
+    loadProgress();
+    updateInventory();
+    window.addEventListener('load', () => {
+        renderMath(document.getElementById('task-text'));
+    });
+    document.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            const hintModal = document.getElementById('hint-modal');
+            const dumbledoreModal = document.getElementById('dumbledore-modal');
+            const achievementModal = document.getElementById('achievement-modal');
+            const potionModal = document.getElementById('potion-modal');
+            const infoModal = document.getElementById('info-modal');
+            if (infoModal.classList.contains('show')) closeInfoModal();
+            else if (achievementModal.classList.contains('show')) closeAchievementModal();
+            else if (potionModal.classList.contains('show')) {}
+            else if (hintModal.classList.contains('show')) checkHintAnswer();
+            else if (document.getElementById('answer-input') && document.activeElement === document.getElementById('answer-input')) checkAnswer();
+        }
+    });
+    document.addEventListener('click', () => { getAudioCtx(); }, { once: true });
+});
+</script>
 </body>
-</  </body>
 </html>
