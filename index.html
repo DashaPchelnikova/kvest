@@ -63,7 +63,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .btn-green { background: linear-gradient(135deg, #006400, #004d00); }
 .btn-green:hover { background: linear-gradient(135deg, #008000, #006400); }
 
-/* Карта */
 #map-screen { padding: 120px 20px 40px 20px; align-items: stretch; }
 #map-screen .screen-bg { background-image: url('карта хогварца.jpg'); }
 .map-header { text-align: center; margin-bottom: 30px; position: relative; z-index: 2; background: rgba(10, 10, 26, 0.75); padding: 20px; border-radius: 15px; border: 2px solid var(--gold); backdrop-filter: blur(5px); max-width: 800px; margin-left: auto; margin-right: auto; }
@@ -95,7 +94,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .location-status { font-size: 0.9em; color: #c0c0c0; word-spacing: 0.06em; }
 .lock-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5em; color: #666; text-shadow: 0 0 10px rgba(0,0,0,0.8); }
 
-/* ===== ПЛАВАЮЩАЯ КНОПКА ЗЕЛЬЕВАРЕНИЯ С КОТЛОМ ===== */
 .potion-float-btn {
     position: fixed;
     right: 15px;
@@ -150,7 +148,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
     text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
 }
 
-/* Дверь */
 .door-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 300; align-items: center; justify-content: center; flex-direction: column; }
 .door-overlay.show { display: flex; animation: fadeIn 0.3s; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -164,7 +161,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 @keyframes glowPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
 .door-text { font-family: 'Cinzel Decorative', serif; font-size: 1.8em; color: var(--gold); margin-top: 25px; text-align: center; letter-spacing: 0.05em; text-shadow: 0 0 20px rgba(212, 175, 55, 0.8); }
 
-/* Экран задания */
 #task-screen { max-width: 850px; margin: 0 auto; padding: 35px 20px; }
 #task-screen .screen-bg { background-size: cover; background-position: center; background-repeat: no-repeat; }
 #task-screen .screen-bg::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 26, 0.55); }
@@ -230,7 +226,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .achievement-modal { background: linear-gradient(135deg, #3a1a0a, #1a0a00); border-color: var(--gold-light); box-shadow: 0 0 60px rgba(255, 215, 0, 0.6); text-align: center; }
 .potion-modal { background: linear-gradient(135deg, #0a2a1a, #051a0f); border-color: var(--green); box-shadow: 0 0 60px rgba(0, 204, 102, 0.6); max-width: 700px; }
 .info-modal { background: linear-gradient(135deg, #2a0a3e, #1a0528); border-color: var(--purple); box-shadow: 0 0 60px rgba(155, 89, 182, 0.6); text-align: center; }
-.potion-hint-modal { background: linear-gradient(135deg, #1a0a3e, #0a0528); border-color: var(--purple); box-shadow: 0 0 60px rgba(155, 89, 182, 0.6); }
+.potion-hint-modal { background: linear-gradient(135deg, #1a0a3e, #0a0528); border-color: var(--purple); box-shadow: 0 0 60px rgba(155, 89, 182, 0.6); z-index: 250 !important; }
 
 .hint-modal-title, .achievement-title, .potion-title, .info-modal-title, .potion-hint-title { font-family: 'Cinzel Decorative', serif; font-size: 1.5em; color: var(--gold); margin-bottom: 15px; text-align: center; letter-spacing: 0.04em; }
 .hint-question { font-size: 1.15em; line-height: 1.6; color: var(--text-gold); margin-bottom: 15px; word-spacing: 0.1em; text-align: center; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid var(--gold-dark); }
@@ -358,18 +354,9 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
     .potion-area { flex-direction: column; }
     .cauldron { width: 120px; height: 120px; }
     .ingredient { width: 65px; height: 65px; }
-    .potion-float-btn {
-        right: 10px;
-        width: 75px;
-        padding: 8px;
-    }
-    .potion-float-btn img {
-        width: 55px;
-        height: 55px;
-    }
-    .potion-float-btn .potion-label {
-        font-size: 0.7em;
-    }
+    .potion-float-btn { right: 10px; width: 75px; padding: 8px; }
+    .potion-float-btn img { width: 55px; height: 55px; }
+    .potion-float-btn .potion-label { font-size: 0.7em; }
 }
 
 @media (max-width: 480px) {
@@ -424,7 +411,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта</button>
 <button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
 
-<!-- ПЛАВАЮЩАЯ КНОПКА ЗЕЛЬЕВАРЕНИЯ С КОТЛОМ -->
 <button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()" title="Сварить зелье">
     <img src="котел.jpg" alt="Котёл" onerror="this.style.display='none'; this.nextElementSibling.style.fontSize='2.5em';">
     <span class="potion-label">🧪 Зелье</span>
@@ -569,7 +555,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 </div>
 </div>
 
-<!-- Модальное окно подсказки для зельеварения -->
 <div class="overlay" id="potion-hint-overlay"></div>
 <div class="potion-hint-modal" id="potion-hint-modal">
 <button class="close-modal" onclick="closePotionHintModal()">✕</button>
@@ -614,11 +599,8 @@ quidditch: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0
 };
 
 const exteriorAngleSVG = `<svg class="task-figure" viewBox="0 0 400 200" style="max-width:400px;"><line x1="50" y1="170" x2="350" y2="170" stroke="#e8d5a3" stroke-width="2"/><polygon points="350,165 360,170 350,175" fill="#e8d5a3"/><polygon points="100,170 300,170 280,50" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><text x="90" y="185" fill="#ffd700" font-size="18" text-anchor="middle">A</text><text x="285" y="40" fill="#ffd700" font-size="18" text-anchor="middle">B</text><text x="305" y="185" fill="#ffd700" font-size="18" text-anchor="middle">C</text><text x="330" y="155" fill="#ff6b6b" font-size="14" text-anchor="middle">?</text></svg>`;
-
 const triangleTwoAnglesSVG = `<svg class="task-figure" viewBox="0 0 400 250" style="max-width:400px;"><polygon points="200,40 60,220 340,220" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><text x="200" y="30" fill="#ffd700" font-size="16" text-anchor="middle">72°</text><text x="50" y="235" fill="#ffd700" font-size="16" text-anchor="middle">42°</text><text x="350" y="235" fill="#ff6b6b" font-size="18" text-anchor="middle" font-weight="bold">?</text></svg>`;
-
 const parallelogramSVG = `<svg class="task-figure" viewBox="0 0 400 300" style="max-width:400px;"><polygon points="100,250 300,250 350,80 150,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><line x1="100" y1="250" x2="350" y2="80" stroke="#6ab0ff" stroke-width="2"/><line x1="300" y1="250" x2="150" y2="80" stroke="#6ab0ff" stroke-width="2"/><circle cx="225" cy="165" r="4" fill="#ff6b6b"/><text x="90" y="265" fill="#ffd700" font-size="16" text-anchor="middle">A</text><text x="310" y="265" fill="#ffd700" font-size="16" text-anchor="middle">D</text><text x="360" y="75" fill="#ffd700" font-size="16" text-anchor="middle">C</text><text x="140" y="75" fill="#ffd700" font-size="16" text-anchor="middle">B</text><text x="240" y="155" fill="#ff6b6b" font-size="16" text-anchor="middle">O</text></svg>`;
-
 const triangleGridSVG = `<svg class="task-figure" viewBox="0 0 320 360" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;"><defs><pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/></pattern></defs><rect width="320" height="360" fill="url(#grid2)"/><polygon points="96,320 224,320 192,32" fill="rgba(212,175,55,0.15)" stroke="#ffd700" stroke-width="2"/></svg>`;
 
 const questData = [
@@ -1589,7 +1571,6 @@ function closeDumbledoreModal() {
     document.getElementById('dumbledore-overlay').classList.remove('show');
 }
 
-// ====== ЗЕЛЬЕВАРЕНИЕ С ПОДСКАЗКОЙ ПОСЛЕ 5 ПОПЫТОК ======
 let currentPotionRecipe = null;
 let cauldronIngredients = [];
 let potionAttempts = 0;
@@ -1604,17 +1585,28 @@ function openPotionGameFromMap() {
     openPotionGame();
 }
 
+// ИСПРАВЛЕННАЯ ФУНКЦИЯ С РАЗБЛОКИРОВКОЙ КНОПОК
 function openPotionGame() {
     playClick();
     currentPotionRecipe = potionRecipes[Math.floor(Math.random() * potionRecipes.length)];
     cauldronIngredients = [];
     potionAttempts = 0;
-    potionHintUsed = false;  // СБРОС ФЛАГА ПОДСКАЗКИ
+    potionHintUsed = false;
     document.getElementById('potion-result').innerHTML = '';
     document.getElementById('cauldron-contents').innerHTML = '';
     document.getElementById('potion-progress').textContent = '0/3';
     document.getElementById('potion-attempts').textContent = 'Попыток: 0';
     document.getElementById('cauldron').classList.remove('brewing');
+    
+    // РАЗБЛОКИРОВКА КНОПОК И ИНГРЕДИЕНТОВ
+    document.querySelectorAll('#potion-modal .btn').forEach(btn => {
+        btn.disabled = false;
+    });
+    document.querySelectorAll('.ingredient').forEach(el => {
+        el.style.pointerEvents = 'auto';
+        el.style.opacity = '1';
+    });
+    
     document.getElementById('potion-recipe-info').innerHTML = `
 <div class="potion-recipe-name">🧪 ${currentPotionRecipe.name}</div>
 <div class="potion-recipe-effect">${currentPotionRecipe.item.effect}</div>
@@ -1705,6 +1697,7 @@ function resetCauldron() {
     playClick();
 }
 
+// ИСПРАВЛЕННАЯ ФУНКЦИЯ С ЗАКРЫТИЕМ ОСНОВНОГО ОКНА ПЕРЕД ПОДСКАЗКОЙ
 function brewPotion() {
     if (cauldronIngredients.length !== 3) {
         document.getElementById('potion-result').innerHTML = '<p style="color: #ff6b6b;">Нужно 3 ингредиента!</p>';
@@ -1712,10 +1705,12 @@ function brewPotion() {
         return;
     }
     potionAttempts++;
-    document.getElementById('potion-attempts').textContent = `Попыток: ${potionAttempts}`;
+    document.getElementById('potion-attempts').textContent = `Попыток: ${potionAttempts}/5`;
     const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
     const cauldronNames = cauldronIngredients.map(i => i.name);
     const isCorrect = recipeNames.every(name => cauldronNames.includes(name));
+    
+    console.log('Попытка:', potionAttempts, 'Правильно:', isCorrect, 'Подсказка использована:', potionHintUsed);
     
     if (isCorrect) {
         playBrewSuccess();
@@ -1748,12 +1743,14 @@ ${imageHTML}
         setTimeout(() => closePotionModal(), 3000);
     } else {
         playBrewFail();
-        document.getElementById('potion-result').innerHTML = `<p style="color: #ff6b6b; font-size: 1.05em;">❌ Взрыв! Попытка ${potionAttempts}</p>`;
+        document.getElementById('potion-result').innerHTML = `<p style="color: #ff6b6b; font-size: 1.05em;">❌ Взрыв! Попытка ${potionAttempts}/5</p>`;
         resetCauldron();
-        // После 5 попыток предлагаем подсказку
         if (potionAttempts >= 5 && !potionHintUsed) {
-            console.log('Показываем подсказку после 5 попыток');
-            setTimeout(() => showPotionHintOffer(), 800);
+            console.log('✅ Показываем подсказку после 5 попыток');
+            setTimeout(() => {
+                closePotionModal();
+                setTimeout(() => showPotionHintOffer(), 500);
+            }, 1000);
         } else if (potionAttempts >= 5 && potionHintUsed) {
             document.getElementById('potion-result').innerHTML += 
                 '<p style="color: #9b59b6; font-size: 0.9em; margin-top: 8px;">💡 Подсказка уже использована. Попробуй ещё раз!</p>';
@@ -1830,6 +1827,7 @@ function continuePotionAfterHint() {
         el.style.pointerEvents = 'auto';
         el.style.opacity = '1';
     });
+    openPotionGame();
 }
 
 function closePotionHintModal() {
@@ -1840,6 +1838,10 @@ function closePotionHintModal() {
 function closePotionModal() {
     document.getElementById('potion-modal').classList.remove('show');
     document.getElementById('potion-overlay').classList.remove('show');
+    // РАЗБЛОКИРОВКА КНОПОК ПРИ ЗАКРЫТИИ
+    document.querySelectorAll('#potion-modal .btn').forEach(btn => {
+        btn.disabled = false;
+    });
 }
 
 function showFinalScreen() {
