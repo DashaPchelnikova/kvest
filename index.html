@@ -63,7 +63,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .btn-green { background: linear-gradient(135deg, #006400, #004d00); }
 .btn-green:hover { background: linear-gradient(135deg, #008000, #006400); }
 
-/* Карта - КОМПАКТНАЯ */
+/* Карта */
 #map-screen { padding: 120px 20px 40px 20px; align-items: stretch; }
 #map-screen .screen-bg { background-image: url('карта хогварца.jpg'); }
 .map-header { text-align: center; margin-bottom: 30px; position: relative; z-index: 2; background: rgba(10, 10, 26, 0.75); padding: 20px; border-radius: 15px; border: 2px solid var(--gold); backdrop-filter: blur(5px); max-width: 800px; margin-left: auto; margin-right: auto; }
@@ -95,44 +95,59 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .location-status { font-size: 0.9em; color: #c0c0c0; word-spacing: 0.06em; }
 .lock-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5em; color: #666; text-shadow: 0 0 10px rgba(0,0,0,0.8); }
 
-/* Плавающая кнопка зельеварения */
+/* ===== ПЛАВАЮЩАЯ КНОПКА ЗЕЛЬЕВАРЕНИЯ С КОТЛОМ ===== */
 .potion-float-btn {
     position: fixed;
-    bottom: 70px;
-    left: 15px;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
     background: linear-gradient(135deg, #006400 0%, #004d00 100%);
-    border: 2px solid #00cc66;
+    border: 3px solid #00cc66;
     color: #00ff00;
-    padding: 12px 20px;
-    border-radius: 25px;
+    padding: 10px;
+    border-radius: 15px;
     cursor: pointer;
-    font-family: 'Cinzel', serif;
-    z-index: 100;
-    font-size: 0.95em;
-    letter-spacing: 0.05em;
+    z-index: 99;
     transition: all 0.3s;
-    box-shadow: 0 0 20px rgba(0, 204, 102, 0.4);
+    box-shadow: 0 0 25px rgba(0, 204, 102, 0.5);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    width: 100px;
+    animation: potionGlow 2s ease-in-out infinite alternate;
+}
+@keyframes potionGlow {
+    0% { box-shadow: 0 0 20px rgba(0, 204, 102, 0.4); }
+    100% { box-shadow: 0 0 35px rgba(0, 204, 102, 0.8), 0 0 50px rgba(0, 255, 100, 0.3); }
 }
 .potion-float-btn:hover {
+    transform: translateY(-50%) scale(1.08);
     background: linear-gradient(135deg, #008000 0%, #006400 100%);
-    transform: scale(1.05);
-    box-shadow: 0 0 30px rgba(0, 204, 102, 0.7);
+    box-shadow: 0 0 40px rgba(0, 204, 102, 0.9);
 }
 .potion-float-btn:disabled {
     opacity: 0.4;
     cursor: not-allowed;
-    transform: none;
+    transform: translateY(-50%);
+    animation: none;
 }
-.potion-float-btn .potion-count {
-    background: #00cc66;
-    color: #000;
-    padding: 2px 8px;
+.potion-float-btn img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
     border-radius: 10px;
-    font-size: 0.85em;
+    border: 2px solid #00ff00;
+    background: rgba(0,0,0,0.4);
+}
+.potion-float-btn .potion-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8em;
+    text-align: center;
+    color: #00ff00;
+    letter-spacing: 0.05em;
     font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
 }
 
 /* Дверь */
@@ -343,7 +358,18 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
     .potion-area { flex-direction: column; }
     .cauldron { width: 120px; height: 120px; }
     .ingredient { width: 65px; height: 65px; }
-    .potion-float-btn { bottom: 60px; left: 10px; padding: 10px 15px; font-size: 0.85em; }
+    .potion-float-btn {
+        right: 10px;
+        width: 75px;
+        padding: 8px;
+    }
+    .potion-float-btn img {
+        width: 55px;
+        height: 55px;
+    }
+    .potion-float-btn .potion-label {
+        font-size: 0.7em;
+    }
 }
 
 @media (max-width: 480px) {
@@ -397,7 +423,12 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 
 <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта</button>
 <button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
-<button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()">🧪 Зельеварение</button>
+
+<!-- ПЛАВАЮЩАЯ КНОПКА ЗЕЛЬЕВАРЕНИЯ С КОТЛОМ -->
+<button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()" title="Сварить зелье">
+    <img src="котел.jpg" alt="Котёл" onerror="this.style.display='none'; this.nextElementSibling.style.fontSize='2.5em';">
+    <span class="potion-label">🧪 Зелье</span>
+</button>
 
 <div class="door-overlay" id="door-overlay">
 <div class="door-container">
@@ -542,7 +573,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <div class="overlay" id="potion-hint-overlay"></div>
 <div class="potion-hint-modal" id="potion-hint-modal">
 <button class="close-modal" onclick="closePotionHintModal()">✕</button>
-<h3 class="potion-hint-title">🎓 Подсказка от профессора</h3>
+<h3 class="potion-hint-title">🎓 Помощь профессора</h3>
 <div class="info-modal-text" id="potion-hint-text"></div>
 <div id="potion-hint-question-area" style="margin-top: 15px;"></div>
 </div>
@@ -645,7 +676,6 @@ const hintQuestions = [
 { q: '√81 = ?', a: '9' }, { q: '12 × 12 = ?', a: '144' }, { q: '1000 ÷ 8 = ?', a: '125' }
 ];
 
-// Простые вопросы для подсказки в зельеварении
 const potionHintQuestions = [
 { q: 'Сколько будет 6 × 7?', a: '42', choices: ['36', '42', '48', '54'] },
 { q: 'Чему равен √144?', a: '12', choices: ['11', '12', '13', '14'] },
@@ -757,48 +787,6 @@ function playTimerWarning() { playTone(880, 0.1, 'square', 0.1); }
 function playSecretUnlock() { [392, 440, 523, 659, 784, 1047].forEach((f, i) => playTone(f, 0.25, 'sine', 0.15, i * 0.12)); }
 function playBrewSuccess() { [523, 659, 784, 1047, 1319].forEach((f, i) => playTone(f, 0.3, 'sine', 0.15, i * 0.15)); }
 function playBrewFail() { playTone(200, 0.3, 'sawtooth', 0.15, 0); playTone(150, 0.4, 'sawtooth', 0.15, 0.2); }
-
-function startMagicMusic() {
-    const ctx = getAudioCtx();
-    if (!ctx || musicPlaying) return;
-    musicPlaying = true;
-    const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63];
-    let noteIndex = 0;
-    function playNote() {
-        if (!musicPlaying) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(notes[noteIndex % notes.length], ctx.currentTime);
-        gain.gain.setValueAtTime(0, ctx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.03, ctx.currentTime + 0.5);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(ctx.currentTime);
-        osc.stop(ctx.currentTime + 2);
-        musicOscillators.push(osc);
-        noteIndex++;
-        setTimeout(playNote, 2000);
-    }
-    playNote();
-}
-function stopMagicMusic() {
-    musicPlaying = false;
-    musicOscillators.forEach(osc => { try { osc.stop(); } catch(e) {} });
-    musicOscillators = [];
-}
-function toggleMusic() {
-    const btn = document.getElementById('music-btn');
-    if (musicPlaying) {
-        stopMagicMusic();
-        btn.innerHTML = '🔇 Музыка';
-        btn.classList.remove('playing');
-    } else {
-        startMagicMusic();
-        btn.innerHTML = '🔊 Музыка';
-        btn.classList.add('playing');
-    }
-}
 
 const particlesCanvas = document.getElementById('particles-canvas');
 const pCtx = particlesCanvas.getContext('2d');
@@ -1054,7 +1042,7 @@ function showHelpModal() {
     document.getElementById('info-modal-text').innerHTML = `
 <strong>💡 Подсказка</strong> — реши простой пример, получи подсказку к задаче и <strong>+25 очков</strong>.<br><br>
 <strong>🧙‍♂️ Дамблдор</strong> — сразу даёт решение. Всего <strong>3 подсказки</strong>!<br><br>
-<strong>🧪 Зельеварение</strong> — собери 3 ингредиента в котёл:<br>
+<strong>🧪 Зельеварение</strong> (кнопка справа) — собери 3 ингредиента в котёл:<br>
 • 🧥 <strong>Мантия</strong> — пропуск задания<br>
 • ⏳ <strong>Камень</strong> — заморозка таймера<br>
 • 🍀 <strong>Феликс</strong> — +50 очков<br><br>
@@ -1223,7 +1211,6 @@ function openLocation(idx) {
     updateStatusBar();
 }
 
-// ИСПРАВЛЕННАЯ ФУНКЦИЯ showCurrentTask
 function showCurrentTask() {
     const loc = questData[gameState.currentLocationId];
     const task = loc.tasks[gameState.currentTaskIndex];
@@ -1251,7 +1238,6 @@ function showCurrentTask() {
     const dumbledoreBtn = document.getElementById('dumbledore-btn');
     const specialBar = document.getElementById('special-items-bar');
     
-    // Сброс видимости кнопок
     checkBtn.style.display = 'none';
     hintBtn.style.display = 'none';
     dumbledoreBtn.style.display = 'none';
@@ -1259,7 +1245,6 @@ function showCurrentTask() {
     answerArea.innerHTML = '';
     
     if (loc.id === 0) {
-        // Стартовая локация
         if (isTaskCompleted) {
             answerArea.innerHTML = '<p style="font-size: 1.2em; color: #00cc66; text-align: center; margin: 20px 0;">✅ Карта уже получена!</p>';
             checkBtn.textContent = '🗺️ К карте';
@@ -1272,12 +1257,10 @@ function showCurrentTask() {
         }
         stopTimer();
     } else {
-        // Обычные локации
         hintBtn.style.display = 'inline-block';
         dumbledoreBtn.style.display = 'inline-block';
         if (gameState.dumbledoreHintsLeft <= 0) dumbledoreBtn.disabled = true;
         
-        // Спецпредметы
         const cloakItem = gameState.specialItems.find(i => i.id === 'cloak');
         const timeStoneItem = gameState.specialItems.find(i => i.id === 'timeStone');
         const luckItem = gameState.specialItems.find(i => i.id === 'luck');
@@ -1291,14 +1274,12 @@ function showCurrentTask() {
         }
         
         if (isTaskCompleted) {
-            // Задание уже выполнено
             if (gameState.currentTaskIndex < loc.tasks.length - 1) {
                 answerArea.innerHTML = '<p style="font-size: 1.1em; color: #00cc66; text-align: center; margin: 15px 0;">✅ Задание выполнено!</p>';
                 checkBtn.textContent = '➡️ Следующее задание';
                 checkBtn.style.display = 'inline-block';
                 checkBtn.onclick = () => nextTask();
             } else {
-                // Все задания в локации выполнены
                 answerArea.innerHTML = '<p style="font-size: 1.2em; color: #ffd700; text-align: center; margin: 20px 0;">🎉 Локация пройдена!</p>';
                 checkBtn.textContent = '🗺️ К карте';
                 checkBtn.style.display = 'inline-block';
@@ -1306,7 +1287,6 @@ function showCurrentTask() {
             }
             stopTimer();
         } else {
-            // Задание не выполнено
             if (task.type === 'input') {
                 answerArea.innerHTML = `<input type="text" class="answer-input" id="answer-input" placeholder="Ответ..." autofocus>`;
                 checkBtn.textContent = '✨ Проверить';
@@ -1629,7 +1609,7 @@ function openPotionGame() {
     currentPotionRecipe = potionRecipes[Math.floor(Math.random() * potionRecipes.length)];
     cauldronIngredients = [];
     potionAttempts = 0;
-    potionHintUsed = false;
+    potionHintUsed = false;  // СБРОС ФЛАГА ПОДСКАЗКИ
     document.getElementById('potion-result').innerHTML = '';
     document.getElementById('cauldron-contents').innerHTML = '';
     document.getElementById('potion-progress').textContent = '0/3';
@@ -1736,6 +1716,7 @@ function brewPotion() {
     const recipeNames = currentPotionRecipe.ingredients.map(i => i.name);
     const cauldronNames = cauldronIngredients.map(i => i.name);
     const isCorrect = recipeNames.every(name => cauldronNames.includes(name));
+    
     if (isCorrect) {
         playBrewSuccess();
         const item = { ...currentPotionRecipe.item, count: currentPotionRecipe.item.count };
@@ -1771,18 +1752,22 @@ ${imageHTML}
         resetCauldron();
         // После 5 попыток предлагаем подсказку
         if (potionAttempts >= 5 && !potionHintUsed) {
-            setTimeout(() => showPotionHintOffer(), 1000);
+            console.log('Показываем подсказку после 5 попыток');
+            setTimeout(() => showPotionHintOffer(), 800);
+        } else if (potionAttempts >= 5 && potionHintUsed) {
+            document.getElementById('potion-result').innerHTML += 
+                '<p style="color: #9b59b6; font-size: 0.9em; margin-top: 8px;">💡 Подсказка уже использована. Попробуй ещё раз!</p>';
         }
     }
 }
 
 function showPotionHintOffer() {
+    console.log('Функция showPotionHintOffer вызвана');
     document.getElementById('potion-hint-title').textContent = '🎓 Помощь профессора';
     document.getElementById('potion-hint-text').innerHTML = `
 <p style="font-size: 1.1em; color: var(--gold); margin-bottom: 15px;">Ты уже сделал 5 попыток!</p>
 <p style="color: var(--text-light); line-height: 1.6;">Реши простое задание с выбором ответа, и я подскажу тебе <strong>один из нужных ингредиентов</strong> для этого зелья!</p>
 `;
-    // Генерируем вопрос
     const question = potionHintQuestions[Math.floor(Math.random() * potionHintQuestions.length)];
     currentPotionHintQuestion = question;
     let choicesHTML = '<div class="choices" style="margin-top: 15px;">';
@@ -1803,7 +1788,6 @@ function selectPotionHintChoice(btn) {
     playClick();
     document.querySelectorAll('#potion-hint-modal .choice-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
-    btn.dataset.selected = 'true';
 }
 
 function checkPotionHintAnswer() {
@@ -1815,14 +1799,14 @@ function checkPotionHintAnswer() {
     const userAnswer = selectedBtn.dataset.value;
     if (userAnswer === currentPotionHintQuestion.a) {
         playSuccess();
-        // Показываем подсказку об одном ингредиенте
         const neededIngredient = currentPotionRecipe.ingredients[Math.floor(Math.random() * currentPotionRecipe.ingredients.length)];
         document.getElementById('potion-hint-question-area').innerHTML = `
 <p style="color: #00ff00; font-size: 1.2em; margin: 15px 0; text-align: center;">✅ Правильно!</p>
 <p style="color: var(--gold-light); font-size: 1.1em; text-align: center; margin: 15px 0;">Один из нужных ингредиентов:</p>
 <div style="text-align: center; font-size: 3em; margin: 15px 0;">${neededIngredient.emoji}</div>
 <p style="color: var(--text-light); font-size: 1.1em; text-align: center;">${neededIngredient.name}</p>
-<button class="btn btn-small" onclick="closePotionHintModal()" style="margin-top: 15px; width: 100%;">Продолжить варку</button>
+<p style="color: #6ab0ff; font-size: 0.9em; text-align: center; margin-top: 10px;">Теперь найди его среди ингредиентов!</p>
+<button class="btn btn-small btn-green" onclick="continuePotionAfterHint()" style="margin-top: 15px; width: 100%;">🧪 Продолжить варку</button>
 `;
         potionHintUsed = true;
         spawnMagicParticles(window.innerWidth / 2, window.innerHeight / 2, 30);
@@ -1831,9 +1815,21 @@ function checkPotionHintAnswer() {
         document.getElementById('potion-hint-question-area').innerHTML = `
 <p style="color: #ff6b6b; font-size: 1.1em; margin: 15px 0; text-align: center;">❌ Неверно! Правильный ответ: ${currentPotionHintQuestion.a}</p>
 <p style="color: var(--text-light); font-size: 1em; text-align: center; margin: 15px 0;">Попробуй ещё раз сварить зелье!</p>
-<button class="btn btn-small" onclick="closePotionHintModal()" style="margin-top: 15px; width: 100%;">Продолжить</button>
+<button class="btn btn-small" onclick="continuePotionAfterHint()" style="margin-top: 15px; width: 100%;">🧪 Продолжить варку</button>
 `;
     }
+}
+
+function continuePotionAfterHint() {
+    closePotionHintModal();
+    resetCauldron();
+    document.getElementById('potion-result').innerHTML = 
+        '<p style="color: #9b59b6; font-size: 0.95em;">💡 Подсказка получена. Попробуй ещё раз!</p>';
+    document.querySelectorAll('#potion-modal .btn').forEach(btn => btn.disabled = false);
+    document.querySelectorAll('.ingredient').forEach(el => {
+        el.style.pointerEvents = 'auto';
+        el.style.opacity = '1';
+    });
 }
 
 function closePotionHintModal() {
@@ -1856,7 +1852,6 @@ function showFinalScreen() {
     document.getElementById('status-bar').style.display = 'none';
     document.getElementById('potion-float-btn').style.display = 'none';
     document.getElementById('candles').style.display = 'none';
-    stopMagicMusic();
     playFinal();
     launchFireworks(15000);
     const statsContainer = document.getElementById('final-stats');
