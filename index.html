@@ -420,6 +420,9 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 </div>
 
 <div class="status-bar" id="status-bar" style="display: none;">
+<div>📍 <span id="status-location">—</span></div>
+<div>🎯 <span id="status-progress">0</span>/<span id="status-total">23</span></div>
+<div>🔮 <span id="status-hints">3</span></div>
 <div class="progress-bar-container">
 <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
 </div>
@@ -444,7 +447,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 </div>
 
 <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта</button>
-<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()"> Сброс</button>
+<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
 <button class="music-btn" id="music-btn" onclick="toggleMusic()" style="display: none;">🔊</button>
 
 <button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()" title="Сварить зелье">
@@ -593,7 +596,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 
 <div class="screen" id="final-screen">
 <div class="screen-bg"></div>
-<h1 class="final-title"> МАГИЧЕСКИЙ УСПЕХ! </h1>
+<h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
 <div class="final-stats" id="final-stats"></div>
 <div class="final-artifacts" id="final-artifacts"></div>
 <div class="final-message">
@@ -604,7 +607,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <p>Желаю крутых оценок, верных друзей и никаких «хвостов». Помни: ты уже волшебник! 🦉</p>
 <p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
 </div>
-<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();"> Ещё раз</button>
+<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();">🔄 Ещё раз</button>
 </div>
 
 <script>
@@ -1363,7 +1366,7 @@ function showCurrentTask() {
         if (isTaskCompleted) {
             if (gameState.currentTaskIndex < loc.tasks.length - 1) {
                 answerArea.innerHTML = '<p style="font-size: 1.1em; color: #00cc66; text-align: center; margin: 15px 0;">✅ Задание выполнено!</p>';
-                checkBtn.textContent = 'Следующее задание';
+                checkBtn.textContent = '➡️ Следующее задание';
                 checkBtn.style.display = 'inline-block';
                 checkBtn.onclick = () => nextTask();
             } else {
@@ -1548,7 +1551,7 @@ function completeCurrentTask() {
 <div class="reward-title">✅ Готово!</div>
 <div class="reward-text">Следующее задание...</div>
 <div class="reward-points">+${points} очков</div>
-<button class="btn" onclick="nextTask()" style="margin-top: 15px;">Далее</button>
+<button class="btn" onclick="nextTask()" style="margin-top: 15px;">➡️ Далее</button>
 `;
             reward.classList.add('show');
             saveProgress();
