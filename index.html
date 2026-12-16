@@ -93,7 +93,34 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .location-progress { font-size: 0.85em; color: var(--gold-light); margin-bottom: 5px; font-family: 'Cinzel', serif; }
 .location-status { font-size: 0.9em; color: #c0c0c0; word-spacing: 0.06em; }
 .lock-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5em; color: #666; text-shadow: 0 0 10px rgba(0,0,0,0.8); }
-
+.music-btn {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 30, 0.95);
+    border: 2px solid #6ab0ff;
+    color: #6ab0ff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    z-index: 100;
+    font-size: 0.9em;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.music-btn:hover {
+    background: rgba(26, 58, 106, 0.95);
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 0 20px rgba(106, 176, 255, 0.5);
+}
+.music-btn.muted {
+    border-color: #666;
+    color: #666;
+}
 .potion-float-btn {
     position: fixed;
     right: 15px;
@@ -391,9 +418,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 </div>
 
 <div class="status-bar" id="status-bar" style="display: none;">
-<div>📍 <span id="status-location">—</span></div>
-<div>🎯 <span id="status-progress">0</span>/<span id="status-total">23</span></div>
-<div>🔮 <span id="status-hints">3</span></div>
 <div class="progress-bar-container">
 <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
 </div>
@@ -418,7 +442,8 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 </div>
 
 <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта</button>
-<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
+<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()"> Сброс</button>
+<button class="music-btn" id="music-btn" onclick="toggleMusic()" style="display: none;">🔊</button>
 
 <button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()" title="Сварить зелье">
     <img src="котел.jpg" alt="Котёл" onerror="this.style.display='none'; this.nextElementSibling.style.fontSize='2.5em';">
@@ -455,16 +480,15 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 Пройди через все локации замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
 🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре!<br><br>
 🧪 <strong>Мини-игра:</strong> собери ингредиенты для зелья и получи магические предметы!<br><br>
-<span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
+<span class="signature">С верой в тебя,<br>Альбус Дамблдор </span>
 </div>
-<button class="btn" onclick="startQuest()">🗺️ Начать</button>
+<button class="btn" onclick="startQuest()"> Начать</button>
 </div>
 
 <div class="screen" id="map-screen">
 <div class="screen-bg"></div>
 <div class="map-header">
 <h2 class="map-title">🗺️ Карта Хогвартса</h2>
-<p class="map-subtitle">Выбери локацию и пройди все задания. Пройди ВСЕ локации для финала!</p>
 </div>
 <div class="map-container">
 <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
@@ -547,7 +571,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <div class="potion-attempts" id="potion-attempts">Попыток: 0/5</div>
 <div style="display: flex; gap: 8px; margin-top: 8px;">
 <button class="btn btn-small btn-green" onclick="brewPotion()">⚗️ Сварить</button>
-<button class="btn btn-small" onclick="resetCauldron()" style="background: linear-gradient(135deg, #5c0000, #3a0000);">🔄 Сброс</button>
+<button class="btn btn-small" onclick="resetCauldron()" style="background: linear-gradient(135deg, #5c0000, #3a0000);">Сброс</button>
 </div>
 </div>
 </div>
@@ -566,7 +590,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 
 <div class="screen" id="final-screen">
 <div class="screen-bg"></div>
-<h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
+<h1 class="final-title"> МАГИЧЕСКИЙ УСПЕХ! </h1>
 <div class="final-stats" id="final-stats"></div>
 <div class="final-artifacts" id="final-artifacts"></div>
 <div class="final-message">
@@ -575,9 +599,9 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <p><strong>С Новым 2027 годом! ✨🎆</strong></p>
 <p>Пусть в новом году твои нейронные связи работают быстрее, чем «Молния», а любые задачи щёлкаются как орешки!</p>
 <p>Желаю крутых оценок, верных друзей и никаких «хвостов». Помни: ты уже волшебник! 🦉</p>
-<p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
+<p><em>С верой в твой успех!<br>Твой репетитор.</em></p>
 </div>
-<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();">🔄 Ещё раз</button>
+<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();"> Ещё раз</button>
 </div>
 
 <script>
@@ -626,7 +650,9 @@ const questData = [
 { type: 'input', text: 'Найдите значение: $$\\dfrac{16^4}{8^6}$$', answer: '0.25', hint: '$16 = 2^4$, $8 = 2^3$', dumbledore: '$\\frac{2^{16}}{2^{18}} = 2^{-2} = 0{,}25$', timer: 50 }
 ], reward: { name: 'Звёздный компас', image: itemImages.compass } },
 { id: 5, name: 'Комната предсказаний', icon: locationIcons.predictions, bgImage: locationImages.predictions, scene: 'Хрустальный шар показывает будущее через прогрессии...', tasks: [
-{ type: 'input', text: 'Автомобиль проехал 15 м за 1-ю сек, каждую следующую на 2 м меньше. Сколько метров за 5 сек?', answer: '55', hint: '$a_1 = 15$, $d = -2$. $S_5 = ?$', dumbledore: '$S_5 = \\frac{2 \\cdot 15 + (-2) \\cdot 4}{2} \\cdot 5 = 55$ м' },
+{ type: 'input', text: 'Автомобиль проехал 15 м за 1-ю сек, каждую следующую на 2 м меньше. Сколько метров за 5 сек?', answer: '55', 
+hint: 'Арифметическая прогрессия: $a_1 = 15$, $d = -2$, $n = 5$. Формула суммы: $S_n = \\frac{2a_1 + d(n-1)}{2} \\cdot n$', 
+dumbledore: '$S_5 = \\frac{2 \\cdot 15 + (-2) \\cdot 4}{2} \\cdot 5 = \\frac{30 - 8}{2} \\cdot 5 = 11 \\cdot 5 = 55$ м' }
 { type: 'input', text: 'В амфитеатре 14 рядов. В первом 16 мест, в каждом следующем на 2 больше. Сколько всего мест?', answer: '406', hint: '$a_1 = 16$, $d = 2$, $n = 14$', dumbledore: '$S_{14} = 29 \\cdot 14 = 406$', timer: 55 }
 ], reward: { name: 'Хрустальный шар', image: itemImages.crystalBall } },
 { id: 6, name: 'Запретный лес', icon: locationIcons.forest, bgImage: locationImages.forest, scene: 'Единорог преградил путь. Реши задачи по геометрии...', tasks: [
@@ -642,7 +668,7 @@ const questData = [
 { type: 'choice', text: 'Какие утверждения истинны?<br>1) Равносторонние треугольники подобны<br>2) В прямоугольнике диагонали перпендикулярны<br>3) Все диаметры окружности равны', answer: '1, 3', choices: ['1, 2', '1, 3', '2, 3', '1, 2, 3'], hint: '2) только в ромбе', dumbledore: '1) ✓ 2) ✗ 3) ✓ Ответ: 1, 3' }
 ], reward: { name: 'Философский камень', image: itemImages.stone } },
 { id: 9, name: 'Парадный зал', icon: locationIcons.paradeHall, bgImage: locationImages.paradeHall, scene: 'Финальные испытания!', tasks: [
-{ type: 'input', text: 'Решите: $$x^2 - 10x + 24 = 0$$ Запишите меньший корень.', answer: '4', hint: '$D = 100 - 96 = 4$', dumbledore: '$x_1 = 4$, $x_2 = 6$. Меньший: 4' },
+{ type: 'input', text: 'Решите: $$x^2 - 10x + 24 = 0$$ Запишите меньший корень.', answer: '4', hint: 'Квадратное уравнение $ax^2 + bx + c = 0$. Формула дискриминанта: $D = b^2 - 4ac$. Корни: $x = \\frac{-b \\pm \\sqrt{D}}{2a}$', dumbledore: '$x_1 = 4$, $x_2 = 6$. Меньший: 4' },
 { type: 'input', text: 'На клетчатой бумаге (1×1) изображена трапеция. Найдите площадь.<br><br><svg class="task-figure" viewBox="0 0 320 360" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/></pattern></defs><rect width="320" height="360" fill="url(#grid)"/><polygon points="80,320 280,320 240,80 160,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/></svg>', answer: '21', hint: '$S = \\frac{a+b}{2} \\cdot h$. Посчитай по клеткам.', dumbledore: '$a=2, b=5, h=6$. $S = \\frac{7}{2} \\cdot 6 = 21$', timer: 40 }
 ], reward: { name: 'Новогодняя звезда', image: itemImages.star } },
 { id: 10, name: '🔮 Тайная комната', icon: locationIcons.secretRoom, bgImage: locationImages.secretRoom, scene: 'Ты нашёл скрытую комнату!', tasks: [
@@ -651,7 +677,7 @@ const questData = [
 ], reward: { name: 'Камень времени', image: itemImages.timeStone }, secret: true, unlockCondition: s => s.completedTasks >= 5 && s.score >= 500 },
 { id: 11, name: '🏆 Поле для квиддича', icon: locationIcons.quidditch, bgImage: locationImages.quidditch, scene: 'Ты поймал золотой снитч!', tasks: [
 { type: 'input', text: 'Поезд за 1-ю сек сдвинулся на 0,2 м, каждую следующую на 0,6 м больше. Сколько метров за 8 сек?', answer: '18.4', hint: '$a_1 = 0.2$, $d = 0.6$, $n = 8$', dumbledore: '$S_8 = 2.3 \\cdot 8 = 18.4$ м', timer: 50 },
-{ type: 'input', text: 'На клетчатой бумаге изображён треугольник. Найдите площадь.<br><br>' + triangleGridSVG, answer: '18', hint: '$S = \\frac{a \\cdot h}{2}$. Посчитай по клеткам.', dumbledore: '$a = 4$, $h = 9$. $S = \\frac{4 \\cdot 9}{2} = 18$' }
+{ type: 'input', text: 'На клетчатой бумаге изображён треугольник. Найдите площадь.<br><br>' + triangleGridSVG, answer: '18', hint: 'Формула площади треугольника: $S = \\frac{1}{2} \\cdot a \\cdot h$, где $a$ — основание, $h$ — высота. Посчитай по клеткам: основание и высоту.', dumbledore: '$a = 4$, $h = 9$. $S = \\frac{4 \\cdot 9}{2} = 18$' }
 ], reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch }, secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.completedTasks >= 8 }
 ];
 
@@ -670,9 +696,9 @@ const potionRecipes = [
 
 const achievements = [
 { id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено 1 задание', check: s => s.completedTasks >= 1 },
-{ id: 'quarter', name: 'Ученик', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.completedTasks >= 5 },
+{ id: 'quarter', name: 'Ученик волшебника', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.completedTasks >= 5 },
 { id: 'halfway', name: 'Половина пути', icon: '⭐', desc: 'Пройдено 9 заданий', check: s => s.completedTasks >= 9 },
-{ id: 'wizard', name: 'Волшебник', icon: '🧙', desc: 'Все задания пройдены!', check: s => s.completedTasks >= 23 },
+{ id: 'wizard', name: 'Настоящий волшебник', icon: '🧙', desc: 'Все задания пройдены!', check: s => s.completedTasks >= 23 },
 { id: 'no_hints', name: 'Самостоятельный', icon: '🎓', desc: 'Без подсказок Дамблдора', check: s => s.completedTasks >= 23 && s.dumbledoreHintsUsed === 0 },
 { id: 'dumbledore_friend', name: 'Друг Дамблдора', icon: '🤝', desc: 'Все подсказки использованы', check: s => s.dumbledoreHintsUsed >= 3 },
 { id: 'quick_mind', name: 'Быстрый ум', icon: '⚡', desc: '3 правильных примера подряд', check: s => s.consecutiveHintCorrect >= 3 },
@@ -730,7 +756,83 @@ function resetProgress() {
     }
 }
 
-let audioCtx = null, musicPlaying = false, musicOscillators = [];
+// ====== ФОНОВАЯ МУЗЫКА ======
+let bgMusic = null;
+let musicMuted = false;
+
+function initBackgroundMusic() {
+    // Создаём аудиообъект
+    bgMusic = new Audio('21071.mp3');
+    bgMusic.loop = true;
+    bgMusic.volume = 0.35; // Тихая громкость, чтобы не мешать
+    
+    // Восстанавливаем состояние mute из localStorage
+    const savedMuted = localStorage.getItem('hogwarts_music_muted');
+    if (savedMuted === 'true') {
+        musicMuted = true;
+        bgMusic.volume = 0;
+    }
+    
+    // Обновляем кнопку
+    updateMusicButton();
+    
+    // Обработка ошибок загрузки файла
+    bgMusic.onerror = function() {
+        console.warn('Не удалось загрузить 21071.mp3');
+        const btn = document.getElementById('music-btn');
+        if (btn) btn.style.display = 'none';
+    };
+}
+
+function playBackgroundMusic() {
+    if (!bgMusic) initBackgroundMusic();
+    
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+        playPromise.then(() => {
+            console.log('🎵 Музыка играет');
+        }).catch(error => {
+            console.warn('Браузер заблокировал автозапуск:', error);
+        });
+    }
+}
+
+function toggleMusic() {
+    if (!bgMusic) initBackgroundMusic();
+    
+    musicMuted = !musicMuted;
+    bgMusic.volume = musicMuted ? 0 : 0.35;
+    
+    if (!musicMuted) {
+        // Если включаем — запускаем если не играет
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(() => {});
+        }
+    }
+    
+    localStorage.setItem('hogwarts_music_muted', musicMuted);
+    updateMusicButton();
+}
+
+function updateMusicButton() {
+    const btn = document.getElementById('music-btn');
+    if (!btn) return;
+    
+    if (musicMuted) {
+        btn.innerHTML = '🔇';
+        btn.classList.add('muted');
+    } else {
+        btn.innerHTML = '🔊';
+        btn.classList.remove('muted');
+    }
+}
+
+function stopBackgroundMusic() {
+    if (bgMusic) {
+        bgMusic.pause();
+    }
+}
 function getAudioCtx() {
     if (!audioCtx) {
         try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) { return null; }
@@ -997,6 +1099,11 @@ function freezeTimer() {
 
 function startQuest() {
     playClick();
+    // Запускаем фоновую музыку после первого клика пользователя
+    playBackgroundMusic();
+    document.getElementById('music-btn').style.display = 'flex';
+    
+    document.getElementById('start-screen').classList.remove('active');
     document.getElementById('start-screen').classList.remove('active');
     document.getElementById('map-screen').classList.add('active');
     document.getElementById('inventory').style.display = 'block';
@@ -1017,11 +1124,12 @@ function showHelpModal() {
     document.getElementById('info-modal-text').innerHTML = `
 <strong>💡 Подсказка</strong> — реши простой пример, получи подсказку к задаче и <strong>+25 очков</strong>.<br><br>
 <strong>🧙‍♂️ Дамблдор</strong> — сразу даёт решение. Всего <strong>3 подсказки</strong>!<br><br>
-<strong>🧪 Зельеварение</strong> (кнопка справа) — собери 3 ингредиента в котёл:<br>
+<strong>🧪 Зельеварение</strong> — собери 3 ингредиента в котёл:<br>
 • 🧥 <strong>Мантия</strong> — пропуск задания<br>
 • ⏳ <strong>Камень</strong> — заморозка таймера<br>
 • 🍀 <strong>Феликс</strong> — +50 очков<br><br>
-<strong>🎓 Подсказка в зельеварении:</strong> после 5 неудачных попыток нужный ингредиент подсветится зелёным, и попытки станут безлимитными!<br><br>
+<strong>🎓 Подсказка в зельеварении:</strong> после 5 неудачных попыток нужный ингредиент подсветится зелёным, и попытки станут безлимитными!<br>
+При открытие игры вид зелья выбирается рандомно<br><br>
 <span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий. Пройди ВСЕ локации для финала!
 `;
     document.getElementById('info-modal').classList.add('show');
