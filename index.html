@@ -23,21 +23,12 @@
     --text-gold: #f0e6d2;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { 
-    font-family: Georgia, serif; 
-    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 50%, #0f1a3a 100%); 
-    min-height: 100vh; 
-    color: var(--text-light); 
-    overflow-x: hidden; 
-    position: relative;
-}
+body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-mid) 50%, #0f1a3a 100%); min-height: 100vh; color: var(--text-light); overflow-x: hidden; position: relative; }
 
-/* Снег */
 .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .snowflake { position: absolute; top: -10px; color: white; animation: fall linear infinite; opacity: 0.8; user-select: none; }
 @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
 
-/* Свечи */
 .candles-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .candle { position: absolute; width: 4px; height: 30px; background: linear-gradient(to bottom, #f5e6c8, #d4a574); border-radius: 2px; transform-origin: bottom center; animation: sway 2s ease-in-out infinite; }
 .candle::before { content: ''; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 12px; height: 18px; background: radial-gradient(ellipse at center, #ffeb3b 0%, #ff9800 40%, #ff5722 70%, transparent 100%); border-radius: 50% 50% 20% 20%; animation: flicker 0.3s infinite alternate; box-shadow: 0 0 20px #ff9800, 0 0 40px #ff5722; }
@@ -73,11 +64,11 @@ body {
 .btn-green:hover { background: linear-gradient(135deg, #008000, #006400); }
 
 /* Карта - КОМПАКТНАЯ */
-#map-screen { padding: 110px 20px 30px 20px; align-items: stretch; }
+#map-screen { padding: 120px 20px 40px 20px; align-items: stretch; }
 #map-screen .screen-bg { background-image: url('карта хогварца.jpg'); }
-.map-header { text-align: center; margin-bottom: 25px; position: relative; z-index: 2; }
-.map-title { font-family: 'Cinzel Decorative', serif; font-size: 2.2em; color: var(--gold); letter-spacing: 0.05em; margin-bottom: 8px; text-shadow: 0 0 15px rgba(0,0,0,0.8); }
-.map-subtitle { font-size: 1em; color: var(--text-light); word-spacing: 0.1em; text-shadow: 0 0 10px rgba(0,0,0,0.9); }
+.map-header { text-align: center; margin-bottom: 30px; position: relative; z-index: 2; background: rgba(10, 10, 26, 0.75); padding: 20px; border-radius: 15px; border: 2px solid var(--gold); backdrop-filter: blur(5px); max-width: 800px; margin-left: auto; margin-right: auto; }
+.map-title { font-family: 'Cinzel Decorative', serif; font-size: 2.2em; color: var(--gold-light); letter-spacing: 0.05em; margin-bottom: 10px; text-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 2px 2px 4px rgba(0,0,0,0.9); }
+.map-subtitle { font-size: 1.05em; color: #f0e6d2; word-spacing: 0.1em; text-shadow: 1px 1px 3px rgba(0,0,0,0.9); line-height: 1.5; }
 .map-container { position: relative; max-width: 1200px; margin: 0 auto; width: 100%; z-index: 2; }
 .map-path-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .path-line { stroke: var(--gold); stroke-width: 3; fill: none; stroke-dasharray: 8, 6; opacity: 0.5; }
@@ -86,10 +77,8 @@ body {
 .path-line.secret { stroke: var(--purple); stroke-width: 4; opacity: 0.9; stroke-dasharray: 4, 4; }
 @keyframes pathPulse { 0%, 100% { stroke-opacity: 1; stroke-width: 3; } 50% { stroke-opacity: 0.5; stroke-width: 5; } }
 
-/* Компактная сетка локаций */
 .locations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; position: relative; z-index: 2; }
 
-/* Компактные карточки */
 .location-card { background: rgba(20, 20, 40, 0.88); border: 3px solid var(--gold); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .location-card:hover:not(.locked):not(.completed) { transform: translateY(-6px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5); border-color: var(--gold-light); }
 .location-card.locked { opacity: 0.4; cursor: not-allowed; border-color: #555; filter: grayscale(0.7); }
@@ -105,6 +94,46 @@ body {
 .location-progress { font-size: 0.85em; color: var(--gold-light); margin-bottom: 5px; font-family: 'Cinzel', serif; }
 .location-status { font-size: 0.9em; color: #c0c0c0; word-spacing: 0.06em; }
 .lock-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5em; color: #666; text-shadow: 0 0 10px rgba(0,0,0,0.8); }
+
+/* Плавающая кнопка зельеварения */
+.potion-float-btn {
+    position: fixed;
+    bottom: 70px;
+    left: 15px;
+    background: linear-gradient(135deg, #006400 0%, #004d00 100%);
+    border: 2px solid #00cc66;
+    color: #00ff00;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    z-index: 100;
+    font-size: 0.95em;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    box-shadow: 0 0 20px rgba(0, 204, 102, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.potion-float-btn:hover {
+    background: linear-gradient(135deg, #008000 0%, #006400 100%);
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 204, 102, 0.7);
+}
+.potion-float-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+.potion-float-btn .potion-count {
+    background: #00cc66;
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
 
 /* Дверь */
 .door-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 300; align-items: center; justify-content: center; flex-direction: column; }
@@ -178,16 +207,17 @@ body {
 .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); z-index: 150; }
 .overlay.show { display: block; }
 
-.hint-modal, .dumbledore-modal, .achievement-modal, .potion-modal, .info-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 3px solid var(--gold); border-radius: 15px; padding: 30px; max-width: 600px; width: 90%; z-index: 200; max-height: 90vh; overflow-y: auto; }
+.hint-modal, .dumbledore-modal, .achievement-modal, .potion-modal, .info-modal, .potion-hint-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 3px solid var(--gold); border-radius: 15px; padding: 30px; max-width: 600px; width: 90%; z-index: 200; max-height: 90vh; overflow-y: auto; }
 .hint-modal { background: linear-gradient(135deg, #1a1a3e, #0a0a2e); box-shadow: 0 0 60px rgba(212, 175, 55, 0.6); }
-.hint-modal.show, .dumbledore-modal.show, .achievement-modal.show, .potion-modal.show, .info-modal.show { display: block; animation: modalSlide 0.4s; }
+.hint-modal.show, .dumbledore-modal.show, .achievement-modal.show, .potion-modal.show, .info-modal.show, .potion-hint-modal.show { display: block; animation: modalSlide 0.4s; }
 @keyframes modalSlide { from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 .dumbledore-modal { background: linear-gradient(135deg, #1a3a6a, #0a1a3a); border-color: #6ab0ff; box-shadow: 0 0 60px rgba(106, 176, 255, 0.6); }
 .achievement-modal { background: linear-gradient(135deg, #3a1a0a, #1a0a00); border-color: var(--gold-light); box-shadow: 0 0 60px rgba(255, 215, 0, 0.6); text-align: center; }
 .potion-modal { background: linear-gradient(135deg, #0a2a1a, #051a0f); border-color: var(--green); box-shadow: 0 0 60px rgba(0, 204, 102, 0.6); max-width: 700px; }
 .info-modal { background: linear-gradient(135deg, #2a0a3e, #1a0528); border-color: var(--purple); box-shadow: 0 0 60px rgba(155, 89, 182, 0.6); text-align: center; }
+.potion-hint-modal { background: linear-gradient(135deg, #1a0a3e, #0a0528); border-color: var(--purple); box-shadow: 0 0 60px rgba(155, 89, 182, 0.6); }
 
-.hint-modal-title, .achievement-title, .potion-title, .info-modal-title { font-family: 'Cinzel Decorative', serif; font-size: 1.5em; color: var(--gold); margin-bottom: 15px; text-align: center; letter-spacing: 0.04em; }
+.hint-modal-title, .achievement-title, .potion-title, .info-modal-title, .potion-hint-title { font-family: 'Cinzel Decorative', serif; font-size: 1.5em; color: var(--gold); margin-bottom: 15px; text-align: center; letter-spacing: 0.04em; }
 .hint-question { font-size: 1.15em; line-height: 1.6; color: var(--text-gold); margin-bottom: 15px; word-spacing: 0.1em; text-align: center; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; border: 1px solid var(--gold-dark); }
 .hint-input { width: 100%; padding: 12px; font-size: 1.1em; font-family: Georgia, serif; background: rgba(255, 255, 255, 0.08); border: 2px solid var(--gold); border-radius: 5px; color: var(--gold); margin-bottom: 12px; letter-spacing: 0.05em; }
 .hint-input:focus { outline: none; border-color: var(--gold-light); }
@@ -237,7 +267,6 @@ body {
 .potion-progress { margin-top: 10px; font-family: 'Cinzel', serif; color: var(--green); font-size: 1em; }
 .potion-attempts { margin-top: 6px; font-size: 0.85em; color: #a0a0a0; }
 
-/* Компактный инвентарь */
 .inventory { position: fixed; top: 15px; right: 15px; background: rgba(10, 10, 30, 0.95); border: 2px solid var(--gold); border-radius: 10px; padding: 12px; z-index: 100; max-width: 240px; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
 .inventory-title { font-family: 'Cinzel', serif; font-size: 1em; margin-bottom: 8px; text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 6px; letter-spacing: 0.05em; color: var(--gold); }
 .inventory-section { margin-bottom: 8px; }
@@ -252,7 +281,6 @@ body {
 
 .potion-result-image { width: 80px; height: 80px; border-radius: 10px; border: 3px solid var(--gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); object-fit: cover; margin: 8px auto; display: block; }
 
-/* Компактный статус-бар */
 .status-bar { position: fixed; top: 15px; left: 15px; background: rgba(10, 10, 30, 0.95); border: 2px solid var(--gold); border-radius: 10px; padding: 10px 15px; z-index: 100; font-family: 'Cinzel', serif; font-size: 0.9em; color: var(--gold); box-shadow: 0 5px 20px rgba(0,0,0,0.5); min-width: 200px; }
 .status-bar div { margin: 3px 0; word-spacing: 0.06em; }
 .progress-bar-container { width: 100%; height: 10px; background: rgba(0,0,0,0.5); border-radius: 5px; margin-top: 6px; overflow: hidden; border: 1px solid var(--gold); }
@@ -293,7 +321,6 @@ body {
 .toast-title { font-family: 'Cinzel Decorative', serif; color: var(--gold-light); font-size: 1em; letter-spacing: 0.04em; }
 .toast-name { color: var(--text-light); font-size: 0.9em; word-spacing: 0.08em; }
 
-/* Адаптивность */
 @media (max-width: 768px) {
     .title { font-size: 1.8em; }
     .map-title { font-size: 1.6em; }
@@ -316,6 +343,7 @@ body {
     .potion-area { flex-direction: column; }
     .cauldron { width: 120px; height: 120px; }
     .ingredient { width: 65px; height: 65px; }
+    .potion-float-btn { bottom: 60px; left: 10px; padding: 10px 15px; font-size: 0.85em; }
 }
 
 @media (max-width: 480px) {
@@ -369,6 +397,7 @@ body {
 
 <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта</button>
 <button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
+<button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()">🧪 Зельеварение</button>
 
 <div class="door-overlay" id="door-overlay">
 <div class="door-container">
@@ -377,7 +406,7 @@ body {
 <div class="door" id="door"><div class="door-handle"></div></div>
 </div>
 </div>
-<div class="door-text" id="door-text">Открываем дверь...</div>
+<div class="door-text" id="door-text">Открываем...</div>
 </div>
 
 <div class="screen active" id="start-screen">
@@ -435,7 +464,6 @@ body {
 <button class="hint-button dumbledore-hint-btn" id="dumbledore-btn" onclick="showDumbledoreHint()">
 🧙‍♂️ Дамблдор<span class="hint-count" id="dumbledore-count">3</span>
 </button>
-<button class="btn btn-green" id="potion-btn" onclick="openPotionGame()" style="display: none;">🧪 Зелье</button>
 </div>
 <div class="feedback" id="feedback"></div>
 <div class="reward" id="reward"></div>
@@ -510,6 +538,15 @@ body {
 </div>
 </div>
 
+<!-- Модальное окно подсказки для зельеварения -->
+<div class="overlay" id="potion-hint-overlay"></div>
+<div class="potion-hint-modal" id="potion-hint-modal">
+<button class="close-modal" onclick="closePotionHintModal()">✕</button>
+<h3 class="potion-hint-title">🎓 Подсказка от профессора</h3>
+<div class="info-modal-text" id="potion-hint-text"></div>
+<div id="potion-hint-question-area" style="margin-top: 15px;"></div>
+</div>
+
 <div class="screen" id="final-screen">
 <div class="screen-bg"></div>
 <h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
@@ -523,11 +560,10 @@ body {
 <p>Желаю крутых оценок, верных друзей и никаких «хвостов». Помни: ты уже волшебник! 🦉</p>
 <p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
 </div>
-<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v8'); location.reload();">🔄 Ещё раз</button>
+<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();">🔄 Ещё раз</button>
 </div>
 
 <script>
-// ====== ДАННЫЕ ======
 const locationImages = { greatHall: 'большой зал.jpg', map: 'карта хогварца.jpg', library: 'библиотека.jpg', greenhouse: 'оранжерея.jpg', potions: 'класс зельеварения.jpg', astronomy: 'башня астрономии.jpg', predictions: 'комната предсказаний.jpg', forest: 'запретный лес.jpg', requirements: 'комната требований.jpg', basement: 'подвал.jpg', paradeHall: 'парадный зал.jpg', secretRoom: 'комната требований.jpg', quidditch: 'большой зал.jpg' };
 const itemImages = { map: 'карта хогварца.jpg', key: 'ключ.jpg', branch: 'ветка.jpg', invisibility: 'зелье невидимости.jpg', compass: 'звёздный компас.jpg', crystalBall: 'хрустальный шар.jpg', staff: 'волшебный посох.jpg', basementKey: 'ключ от подвала.jpg', stone: 'философский камень.jpg', star: 'новогодняя звезда.jpg', timeStone: 'камень времени.jpg', goldenSnitch: 'золотой снитч.jpg', luck: 'зелье удачи.jpg', cloak: 'мантия невидимка.jpg' };
 
@@ -546,13 +582,13 @@ secretRoom: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#
 quidditch: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#0a1a3e" stroke="#ffd700" stroke-width="3"/><circle cx="100" cy="100" r="15" fill="#ffd700"><animate attributeName="r" values="15;18;15" dur="1s" repeatCount="indefinite"/></circle><path d="M85,100 Q70,80 60,90" stroke="#ffd700" stroke-width="2" fill="none"><animate attributeName="d" values="M85,100 Q70,80 60,90;M85,100 Q70,120 60,110;M85,100 Q70,80 60,90" dur="2s" repeatCount="indefinite"/></path><path d="M115,100 Q130,80 140,90" stroke="#ffd700" stroke-width="2" fill="none"><animate attributeName="d" values="M115,100 Q130,80 140,90;M115,100 Q130,120 140,110;M115,100 Q130,80 140,90" dur="2s" repeatCount="indefinite"/></path></svg>`
 };
 
-const exteriorAngleSVG = `<svg class="task-figure" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;"><line x1="50" y1="170" x2="350" y2="170" stroke="#e8d5a3" stroke-width="2"/><polygon points="350,165 360,170 350,175" fill="#e8d5a3"/><polygon points="100,170 300,170 280,50" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><text x="90" y="185" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">A</text><text x="285" y="40" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">B</text><text x="305" y="185" fill="#ffd700" font-size="18" text-anchor="middle" font-family="Georgia">C</text><text x="330" y="155" fill="#ff6b6b" font-size="14" text-anchor="middle" font-family="Georgia">?</text></svg>`;
+const exteriorAngleSVG = `<svg class="task-figure" viewBox="0 0 400 200" style="max-width:400px;"><line x1="50" y1="170" x2="350" y2="170" stroke="#e8d5a3" stroke-width="2"/><polygon points="350,165 360,170 350,175" fill="#e8d5a3"/><polygon points="100,170 300,170 280,50" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><text x="90" y="185" fill="#ffd700" font-size="18" text-anchor="middle">A</text><text x="285" y="40" fill="#ffd700" font-size="18" text-anchor="middle">B</text><text x="305" y="185" fill="#ffd700" font-size="18" text-anchor="middle">C</text><text x="330" y="155" fill="#ff6b6b" font-size="14" text-anchor="middle">?</text></svg>`;
 
-const triangleTwoAnglesSVG = `<svg class="task-figure" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;"><polygon points="200,40 60,220 340,220" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><text x="200" y="30" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">72°</text><text x="50" y="235" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">42°</text><text x="350" y="235" fill="#ff6b6b" font-size="18" text-anchor="middle" font-family="Georgia" font-weight="bold">?</text></svg>`;
+const triangleTwoAnglesSVG = `<svg class="task-figure" viewBox="0 0 400 250" style="max-width:400px;"><polygon points="200,40 60,220 340,220" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><text x="200" y="30" fill="#ffd700" font-size="16" text-anchor="middle">72°</text><text x="50" y="235" fill="#ffd700" font-size="16" text-anchor="middle">42°</text><text x="350" y="235" fill="#ff6b6b" font-size="18" text-anchor="middle" font-weight="bold">?</text></svg>`;
 
-const parallelogramSVG = `<svg class="task-figure" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="max-width:400px;"><polygon points="100,250 300,250 350,80 150,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><line x1="100" y1="250" x2="350" y2="80" stroke="#6ab0ff" stroke-width="2"/><line x1="300" y1="250" x2="150" y2="80" stroke="#6ab0ff" stroke-width="2"/><circle cx="225" cy="165" r="4" fill="#ff6b6b"/><text x="90" y="265" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">A</text><text x="310" y="265" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">D</text><text x="360" y="75" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">C</text><text x="140" y="75" fill="#ffd700" font-size="16" text-anchor="middle" font-family="Georgia">B</text><text x="240" y="155" fill="#ff6b6b" font-size="16" text-anchor="middle" font-family="Georgia">O</text></svg>`;
+const parallelogramSVG = `<svg class="task-figure" viewBox="0 0 400 300" style="max-width:400px;"><polygon points="100,250 300,250 350,80 150,80" fill="rgba(212,175,55,0.1)" stroke="#ffd700" stroke-width="2"/><line x1="100" y1="250" x2="350" y2="80" stroke="#6ab0ff" stroke-width="2"/><line x1="300" y1="250" x2="150" y2="80" stroke="#6ab0ff" stroke-width="2"/><circle cx="225" cy="165" r="4" fill="#ff6b6b"/><text x="90" y="265" fill="#ffd700" font-size="16" text-anchor="middle">A</text><text x="310" y="265" fill="#ffd700" font-size="16" text-anchor="middle">D</text><text x="360" y="75" fill="#ffd700" font-size="16" text-anchor="middle">C</text><text x="140" y="75" fill="#ffd700" font-size="16" text-anchor="middle">B</text><text x="240" y="155" fill="#ff6b6b" font-size="16" text-anchor="middle">O</text></svg>`;
 
-const triangleGridSVG = `<svg class="task-figure" viewBox="0 0 320 360" xmlns="http://www.w3.org/2000/svg" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;"><defs><pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/></pattern></defs><rect width="320" height="360" fill="url(#grid2)"/><polygon points="96,320 224,320 192,32" fill="rgba(212,175,55,0.15)" stroke="#ffd700" stroke-width="2"/></svg>`;
+const triangleGridSVG = `<svg class="task-figure" viewBox="0 0 320 360" style="max-width:320px; background: rgba(255,255,255,0.05); border-radius: 8px;"><defs><pattern id="grid2" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#8b6914" stroke-width="0.5" opacity="0.5"/></pattern></defs><rect width="320" height="360" fill="url(#grid2)"/><polygon points="96,320 224,320 192,32" fill="rgba(212,175,55,0.15)" stroke="#ffd700" stroke-width="2"/></svg>`;
 
 const questData = [
 { id: 0, name: 'Большой Зал', icon: locationIcons.greatHall, bgImage: locationImages.greatHall, scene: 'Ты входишь в Большой Зал. Свечи мерцают, но ёлка погасла. Дамблдор вручает тебе карту...', tasks: [{ type: 'start', text: 'Добро пожаловать! Нажми кнопку, чтобы получить карту.', answer: null }], reward: { name: 'Карта Хогвартса', image: itemImages.map } },
@@ -609,6 +645,18 @@ const hintQuestions = [
 { q: '√81 = ?', a: '9' }, { q: '12 × 12 = ?', a: '144' }, { q: '1000 ÷ 8 = ?', a: '125' }
 ];
 
+// Простые вопросы для подсказки в зельеварении
+const potionHintQuestions = [
+{ q: 'Сколько будет 6 × 7?', a: '42', choices: ['36', '42', '48', '54'] },
+{ q: 'Чему равен √144?', a: '12', choices: ['11', '12', '13', '14'] },
+{ q: 'Сколько будет 15 × 4?', a: '60', choices: ['55', '58', '60', '65'] },
+{ q: 'Чему равен 2⁵?', a: '32', choices: ['16', '24', '32', '64'] },
+{ q: 'Сколько будет 81 ÷ 9?', a: '9', choices: ['7', '8', '9', '10'] },
+{ q: 'Чему равен куб числа 4?', a: '64', choices: ['16', '32', '48', '64'] },
+{ q: 'Сколько будет 13 × 5?', a: '65', choices: ['60', '63', '65', '70'] },
+{ q: 'Чему равен √225?', a: '15', choices: ['13', '14', '15', '16'] }
+];
+
 const potionRecipes = [
 { name: 'Зелье невидимости', item: { name: 'Мантия-невидимка', icon: '🧥', id: 'cloak', effect: 'Пропуск задания', count: 1, image: itemImages.cloak }, ingredients: [{ name: 'Корень мандрагоры', emoji: '🌱' }, { name: 'Слеза единорога', emoji: '💧' }, { name: 'Паутина акромантула', emoji: '🕸️' }] },
 { name: 'Зелье заморозки', item: { name: 'Камень времени', icon: '⏳', id: 'timeStone', effect: 'Заморозка таймера', count: 1, image: itemImages.timeStone }, ingredients: [{ name: 'Песок часов', emoji: '⌛' }, { name: 'Светлячок', emoji: '✨' }, { name: 'Лунный камень', emoji: '🌙' }] },
@@ -641,7 +689,6 @@ timerActive: false, timerValue: 0, timerInterval: null, timerFrozen: false,
 helpShown: false
 };
 
-// ====== УТИЛИТЫ ======
 function normalizeAnswer(str) {
     if (!str) return '';
     return String(str).trim().replace(/\s+/g, '').replace(',', '.').replace('−', '-').replace('–', '-').replace('—', '-').toLowerCase();
@@ -649,7 +696,7 @@ function normalizeAnswer(str) {
 
 function loadProgress() {
     try {
-        const saved = localStorage.getItem('hogwarts_quest_v8');
+        const saved = localStorage.getItem('hogwarts_quest_v9');
         if (saved) {
             const parsed = JSON.parse(saved);
             gameState = { ...gameState, ...parsed };
@@ -664,7 +711,7 @@ function loadProgress() {
 
 function saveProgress() {
     try {
-        localStorage.setItem('hogwarts_quest_v8', JSON.stringify({
+        localStorage.setItem('hogwarts_quest_v9', JSON.stringify({
             ...gameState,
             unlockedAchievements: Array.from(gameState.unlockedAchievements)
         }));
@@ -673,12 +720,11 @@ function saveProgress() {
 
 function resetProgress() {
     if (confirm('Сбросить весь прогресс?')) {
-        localStorage.removeItem('hogwarts_quest_v8');
+        localStorage.removeItem('hogwarts_quest_v9');
         location.reload();
     }
 }
 
-// ====== ЗВУКИ ======
 let audioCtx = null, musicPlaying = false, musicOscillators = [];
 function getAudioCtx() {
     if (!audioCtx) {
@@ -754,7 +800,6 @@ function toggleMusic() {
     }
 }
 
-// ====== ЧАСТИЦЫ ======
 const particlesCanvas = document.getElementById('particles-canvas');
 const pCtx = particlesCanvas.getContext('2d');
 let particles = [];
@@ -788,7 +833,6 @@ function animateParticles() {
 }
 animateParticles();
 
-// ====== ФЕЙЕРВЕРКИ ======
 const fwCanvas = document.getElementById('fireworks-canvas');
 const fwCtx = fwCanvas.getContext('2d');
 let fireworks = [];
@@ -851,7 +895,6 @@ function launchFireworks(duration = 10000) {
     const interval = setInterval(() => { fireworks.push(new Firework()); if (Date.now() - start > duration) clearInterval(interval); }, 400);
 }
 
-// ====== СНЕГ И СВЕЧИ ======
 function createSnow() {
     const container = document.getElementById('snow');
     for (let i = 0; i < 50; i++) {
@@ -877,7 +920,6 @@ function createCandles() {
     });
 }
 
-// ====== ДОСТИЖЕНИЯ ======
 function checkAchievements() {
     achievements.forEach(ach => {
         if (!gameState.unlockedAchievements.has(ach.id) && ach.check(gameState)) {
@@ -907,7 +949,6 @@ function closeAchievementModal() {
     document.getElementById('achievement-overlay').classList.remove('show');
 }
 
-// ====== ПЕЧАТНАЯ МАШИНКА ======
 function typeWriter(element, text, speed = 25) {
     element.textContent = '';
     let i = 0;
@@ -921,7 +962,6 @@ function typeWriter(element, text, speed = 25) {
     type();
 }
 
-// ====== KaTeX ======
 function renderMath(el) {
     if (!el) return;
     if (typeof window.renderMathInElement === 'function') {
@@ -937,7 +977,6 @@ function renderMath(el) {
     }
 }
 
-// ====== ТАЙМЕР ======
 function startTimer(seconds) {
     stopTimer();
     gameState.timerValue = seconds;
@@ -993,7 +1032,6 @@ function freezeTimer() {
     return true;
 }
 
-// ====== ОСНОВНАЯ ЛОГИКА ======
 function startQuest() {
     playClick();
     document.getElementById('start-screen').classList.remove('active');
@@ -1005,6 +1043,7 @@ function startQuest() {
     checkSecretLocations();
     updateStatusBar();
     renderMap();
+    updatePotionFloatBtn();
     if (!gameState.helpShown) {
         showHelpModal();
     }
@@ -1019,6 +1058,7 @@ function showHelpModal() {
 • 🧥 <strong>Мантия</strong> — пропуск задания<br>
 • ⏳ <strong>Камень</strong> — заморозка таймера<br>
 • 🍀 <strong>Феликс</strong> — +50 очков<br><br>
+<strong>🎓 Подсказка в зельеварении:</strong> после 5 неудачных попыток можно получить подсказку об одном ингредиенте, решив простое задание!<br><br>
 <span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий. Пройди ВСЕ локации для финала!
 `;
     document.getElementById('info-modal').classList.add('show');
@@ -1074,6 +1114,15 @@ function updateStatusBar() {
     document.getElementById('progress-bar-fill').style.width = progress + '%';
     if (gameState.dumbledoreHintsLeft <= 0) {
         document.getElementById('dumbledore-btn').disabled = true;
+    }
+}
+
+function updatePotionFloatBtn() {
+    const potionFloatBtn = document.getElementById('potion-float-btn');
+    if (gameState.completedTasks >= 3) {
+        potionFloatBtn.style.display = 'flex';
+    } else {
+        potionFloatBtn.style.display = 'none';
     }
 }
 
@@ -1167,49 +1216,68 @@ function openLocation(idx) {
     const loc = questData[idx];
     document.getElementById('map-screen').classList.remove('active');
     document.getElementById('task-screen').classList.add('active');
+    document.getElementById('potion-float-btn').style.display = 'none';
     const taskBg = document.getElementById('task-bg');
     taskBg.style.backgroundImage = `url('${loc.bgImage}')`;
     showCurrentTask();
     updateStatusBar();
 }
 
+// ИСПРАВЛЕННАЯ ФУНКЦИЯ showCurrentTask
 function showCurrentTask() {
     const loc = questData[gameState.currentLocationId];
     const task = loc.tasks[gameState.currentTaskIndex];
+    const taskKey = gameState.currentLocationId + '_' + gameState.currentTaskIndex;
+    const isTaskCompleted = gameState.completedLocations.includes(taskKey);
+    
     document.getElementById('task-location').textContent = loc.name;
     document.getElementById('task-progress-indicator').textContent = `${gameState.currentTaskIndex + 1}/${loc.tasks.length}`;
+    
     const sceneEl = document.getElementById('task-scene');
     if (gameState.currentTaskIndex === 0) {
         typeWriter(sceneEl, loc.scene, 20);
     } else {
         sceneEl.textContent = 'Продолжаем...';
     }
+    
     document.getElementById('task-text').innerHTML = task.text;
     document.getElementById('feedback').className = 'feedback';
     document.getElementById('feedback').style.display = 'none';
     document.getElementById('reward').classList.remove('show');
+    
     const answerArea = document.getElementById('answer-area');
     const checkBtn = document.getElementById('check-btn');
     const hintBtn = document.getElementById('hint-btn');
     const dumbledoreBtn = document.getElementById('dumbledore-btn');
-    const potionBtn = document.getElementById('potion-btn');
     const specialBar = document.getElementById('special-items-bar');
-    checkBtn.style.display = 'inline-block';
+    
+    // Сброс видимости кнопок
+    checkBtn.style.display = 'none';
     hintBtn.style.display = 'none';
     dumbledoreBtn.style.display = 'none';
-    potionBtn.style.display = 'none';
     specialBar.style.display = 'none';
+    answerArea.innerHTML = '';
+    
     if (loc.id === 0) {
-        hintBtn.style.display = 'none';
-        dumbledoreBtn.style.display = 'none';
-        potionBtn.style.display = 'none';
+        // Стартовая локация
+        if (isTaskCompleted) {
+            answerArea.innerHTML = '<p style="font-size: 1.2em; color: #00cc66; text-align: center; margin: 20px 0;">✅ Карта уже получена!</p>';
+            checkBtn.textContent = '🗺️ К карте';
+            checkBtn.style.display = 'inline-block';
+            checkBtn.onclick = () => showMap();
+        } else {
+            checkBtn.textContent = '🗺️ Получить карту';
+            checkBtn.style.display = 'inline-block';
+            checkBtn.onclick = () => completeCurrentTask();
+        }
+        stopTimer();
     } else {
+        // Обычные локации
         hintBtn.style.display = 'inline-block';
         dumbledoreBtn.style.display = 'inline-block';
         if (gameState.dumbledoreHintsLeft <= 0) dumbledoreBtn.disabled = true;
-        if (gameState.completedTasks >= 3 && !loc.secret) {
-            potionBtn.style.display = 'inline-block';
-        }
+        
+        // Спецпредметы
         const cloakItem = gameState.specialItems.find(i => i.id === 'cloak');
         const timeStoneItem = gameState.specialItems.find(i => i.id === 'timeStone');
         const luckItem = gameState.specialItems.find(i => i.id === 'luck');
@@ -1221,31 +1289,48 @@ function showCurrentTask() {
             specialBar.innerHTML = specialHTML;
             specialBar.style.display = 'flex';
         }
+        
+        if (isTaskCompleted) {
+            // Задание уже выполнено
+            if (gameState.currentTaskIndex < loc.tasks.length - 1) {
+                answerArea.innerHTML = '<p style="font-size: 1.1em; color: #00cc66; text-align: center; margin: 15px 0;">✅ Задание выполнено!</p>';
+                checkBtn.textContent = '➡️ Следующее задание';
+                checkBtn.style.display = 'inline-block';
+                checkBtn.onclick = () => nextTask();
+            } else {
+                // Все задания в локации выполнены
+                answerArea.innerHTML = '<p style="font-size: 1.2em; color: #ffd700; text-align: center; margin: 20px 0;">🎉 Локация пройдена!</p>';
+                checkBtn.textContent = '🗺️ К карте';
+                checkBtn.style.display = 'inline-block';
+                checkBtn.onclick = () => showMap();
+            }
+            stopTimer();
+        } else {
+            // Задание не выполнено
+            if (task.type === 'input') {
+                answerArea.innerHTML = `<input type="text" class="answer-input" id="answer-input" placeholder="Ответ..." autofocus>`;
+                checkBtn.textContent = '✨ Проверить';
+                checkBtn.style.display = 'inline-block';
+                checkBtn.onclick = checkAnswer;
+                setTimeout(() => document.getElementById('answer-input').focus(), 100);
+                if (task.timer) startTimer(task.timer);
+                else stopTimer();
+            } else if (task.type === 'choice') {
+                let choicesHTML = '<div class="choices">';
+                task.choices.forEach(choice => {
+                    choicesHTML += `<button class="choice-btn" data-value="${choice}" onclick="selectChoice(this)">${choice}</button>`;
+                });
+                choicesHTML += '</div>';
+                answerArea.innerHTML = choicesHTML;
+                checkBtn.textContent = '✨ Проверить';
+                checkBtn.style.display = 'inline-block';
+                checkBtn.onclick = checkAnswer;
+                if (task.timer) startTimer(task.timer);
+                else stopTimer();
+            }
+        }
     }
-    if (task.type === 'start') {
-        answerArea.innerHTML = '';
-        checkBtn.textContent = '🗺️ Получить карту';
-        checkBtn.onclick = () => completeCurrentTask();
-        stopTimer();
-    } else if (task.type === 'input') {
-        answerArea.innerHTML = `<input type="text" class="answer-input" id="answer-input" placeholder="Ответ..." autofocus>`;
-        checkBtn.textContent = '✨ Проверить';
-        checkBtn.onclick = checkAnswer;
-        setTimeout(() => document.getElementById('answer-input').focus(), 100);
-        if (task.timer) startTimer(task.timer);
-        else stopTimer();
-    } else if (task.type === 'choice') {
-        let choicesHTML = '<div class="choices">';
-        task.choices.forEach(choice => {
-            choicesHTML += `<button class="choice-btn" data-value="${choice}" onclick="selectChoice(this)">${choice}</button>`;
-        });
-        choicesHTML += '</div>';
-        answerArea.innerHTML = choicesHTML;
-        checkBtn.textContent = '✨ Проверить';
-        checkBtn.onclick = checkAnswer;
-        if (task.timer) startTimer(task.timer);
-        else stopTimer();
-    }
+    
     setTimeout(() => {
         renderMath(document.getElementById('task-text'));
         renderMath(answerArea);
@@ -1455,6 +1540,7 @@ function showMap() {
     updateInventory();
     renderMap();
     updateStatusBar();
+    updatePotionFloatBtn();
 }
 
 function showHintModal() {
@@ -1523,15 +1609,27 @@ function closeDumbledoreModal() {
     document.getElementById('dumbledore-overlay').classList.remove('show');
 }
 
-// ====== ЗЕЛЬЯ ======
+// ====== ЗЕЛЬЕВАРЕНИЕ С ПОДСКАЗКОЙ ПОСЛЕ 5 ПОПЫТОК ======
 let currentPotionRecipe = null;
 let cauldronIngredients = [];
 let potionAttempts = 0;
+let potionHintUsed = false;
+let currentPotionHintQuestion = null;
+
+function openPotionGameFromMap() {
+    if (gameState.completedTasks < 3) {
+        alert('Зельеварение откроется после выполнения 3 заданий!');
+        return;
+    }
+    openPotionGame();
+}
+
 function openPotionGame() {
     playClick();
     currentPotionRecipe = potionRecipes[Math.floor(Math.random() * potionRecipes.length)];
     cauldronIngredients = [];
     potionAttempts = 0;
+    potionHintUsed = false;
     document.getElementById('potion-result').innerHTML = '';
     document.getElementById('cauldron-contents').innerHTML = '';
     document.getElementById('potion-progress').textContent = '0/3';
@@ -1581,6 +1679,7 @@ function openPotionGame() {
         bubblesContainer.appendChild(bubble);
     }
 }
+
 function dragIngredient(e, ingredient) {
     e.dataTransfer.setData('text/plain', JSON.stringify(ingredient));
     e.target.classList.add('dragging');
@@ -1625,6 +1724,7 @@ function resetCauldron() {
     document.getElementById('potion-progress').textContent = '0/3';
     playClick();
 }
+
 function brewPotion() {
     if (cauldronIngredients.length !== 3) {
         document.getElementById('potion-result').innerHTML = '<p style="color: #ff6b6b;">Нужно 3 ингредиента!</p>';
@@ -1669,14 +1769,83 @@ ${imageHTML}
         playBrewFail();
         document.getElementById('potion-result').innerHTML = `<p style="color: #ff6b6b; font-size: 1.05em;">❌ Взрыв! Попытка ${potionAttempts}</p>`;
         resetCauldron();
+        // После 5 попыток предлагаем подсказку
+        if (potionAttempts >= 5 && !potionHintUsed) {
+            setTimeout(() => showPotionHintOffer(), 1000);
+        }
     }
 }
+
+function showPotionHintOffer() {
+    document.getElementById('potion-hint-title').textContent = '🎓 Помощь профессора';
+    document.getElementById('potion-hint-text').innerHTML = `
+<p style="font-size: 1.1em; color: var(--gold); margin-bottom: 15px;">Ты уже сделал 5 попыток!</p>
+<p style="color: var(--text-light); line-height: 1.6;">Реши простое задание с выбором ответа, и я подскажу тебе <strong>один из нужных ингредиентов</strong> для этого зелья!</p>
+`;
+    // Генерируем вопрос
+    const question = potionHintQuestions[Math.floor(Math.random() * potionHintQuestions.length)];
+    currentPotionHintQuestion = question;
+    let choicesHTML = '<div class="choices" style="margin-top: 15px;">';
+    question.choices.forEach(choice => {
+        choicesHTML += `<button class="choice-btn" data-value="${choice}" onclick="selectPotionHintChoice(this)">${choice}</button>`;
+    });
+    choicesHTML += '</div>';
+    document.getElementById('potion-hint-question-area').innerHTML = `
+<p style="color: var(--gold-light); font-size: 1.15em; margin: 15px 0; text-align: center;"><strong>${question.q}</strong></p>
+${choicesHTML}
+<button class="btn btn-small" onclick="checkPotionHintAnswer()" style="margin-top: 15px; width: 100%;">Проверить</button>
+`;
+    document.getElementById('potion-hint-modal').classList.add('show');
+    document.getElementById('potion-hint-overlay').classList.add('show');
+}
+
+function selectPotionHintChoice(btn) {
+    playClick();
+    document.querySelectorAll('#potion-hint-modal .choice-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    btn.dataset.selected = 'true';
+}
+
+function checkPotionHintAnswer() {
+    const selectedBtn = document.querySelector('#potion-hint-modal .choice-btn.selected');
+    if (!selectedBtn) {
+        alert('Выбери ответ!');
+        return;
+    }
+    const userAnswer = selectedBtn.dataset.value;
+    if (userAnswer === currentPotionHintQuestion.a) {
+        playSuccess();
+        // Показываем подсказку об одном ингредиенте
+        const neededIngredient = currentPotionRecipe.ingredients[Math.floor(Math.random() * currentPotionRecipe.ingredients.length)];
+        document.getElementById('potion-hint-question-area').innerHTML = `
+<p style="color: #00ff00; font-size: 1.2em; margin: 15px 0; text-align: center;">✅ Правильно!</p>
+<p style="color: var(--gold-light); font-size: 1.1em; text-align: center; margin: 15px 0;">Один из нужных ингредиентов:</p>
+<div style="text-align: center; font-size: 3em; margin: 15px 0;">${neededIngredient.emoji}</div>
+<p style="color: var(--text-light); font-size: 1.1em; text-align: center;">${neededIngredient.name}</p>
+<button class="btn btn-small" onclick="closePotionHintModal()" style="margin-top: 15px; width: 100%;">Продолжить варку</button>
+`;
+        potionHintUsed = true;
+        spawnMagicParticles(window.innerWidth / 2, window.innerHeight / 2, 30);
+    } else {
+        playError();
+        document.getElementById('potion-hint-question-area').innerHTML = `
+<p style="color: #ff6b6b; font-size: 1.1em; margin: 15px 0; text-align: center;">❌ Неверно! Правильный ответ: ${currentPotionHintQuestion.a}</p>
+<p style="color: var(--text-light); font-size: 1em; text-align: center; margin: 15px 0;">Попробуй ещё раз сварить зелье!</p>
+<button class="btn btn-small" onclick="closePotionHintModal()" style="margin-top: 15px; width: 100%;">Продолжить</button>
+`;
+    }
+}
+
+function closePotionHintModal() {
+    document.getElementById('potion-hint-modal').classList.remove('show');
+    document.getElementById('potion-hint-overlay').classList.remove('show');
+}
+
 function closePotionModal() {
     document.getElementById('potion-modal').classList.remove('show');
     document.getElementById('potion-overlay').classList.remove('show');
 }
 
-// ====== ФИНАЛ ======
 function showFinalScreen() {
     document.getElementById('map-screen').classList.remove('active');
     document.getElementById('task-screen').classList.remove('active');
@@ -1685,6 +1854,7 @@ function showFinalScreen() {
     document.getElementById('back-btn').style.display = 'none';
     document.getElementById('reset-btn').style.display = 'none';
     document.getElementById('status-bar').style.display = 'none';
+    document.getElementById('potion-float-btn').style.display = 'none';
     document.getElementById('candles').style.display = 'none';
     stopMagicMusic();
     playFinal();
@@ -1709,7 +1879,6 @@ function showFinalScreen() {
     });
 }
 
-// ====== ИНИЦИАЛИЗАЦИЯ ======
 document.addEventListener('DOMContentLoaded', () => {
     createSnow();
     createCandles();
@@ -1725,7 +1894,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const achievementModal = document.getElementById('achievement-modal');
             const potionModal = document.getElementById('potion-modal');
             const infoModal = document.getElementById('info-modal');
-            if (infoModal.classList.contains('show')) closeInfoModal();
+            const potionHintModal = document.getElementById('potion-hint-modal');
+            if (potionHintModal.classList.contains('show')) {
+                const selectedBtn = document.querySelector('#potion-hint-modal .choice-btn.selected');
+                if (selectedBtn) checkPotionHintAnswer();
+            }
+            else if (infoModal.classList.contains('show')) closeInfoModal();
             else if (achievementModal.classList.contains('show')) closeAchievementModal();
             else if (potionModal.classList.contains('show')) {}
             else if (hintModal.classList.contains('show')) checkHintAnswer();
