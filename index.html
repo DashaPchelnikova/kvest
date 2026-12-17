@@ -71,7 +71,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .map-container { position: relative; max-width: 1200px; margin: 0 auto; width: 100%; z-index: 2; }
 .map-path-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .path-line { stroke: var(--gold); stroke-width: 3; fill: none; stroke-dasharray: 8, 6; opacity: 0.5; }
-.path-line.completed { stroke: var(--green); opacity: 0.8; stroke-dasharray: none; }
+.path-line.leted { stroke: var(--green); opacity: 0.8; stroke-dasharray: none; }
 .path-line.current { stroke: #ff6b6b; opacity: 1; stroke-dasharray: none; animation: pathPulse 1.5s infinite; }
 .path-line.secret { stroke: var(--purple); stroke-width: 4; opacity: 0.9; stroke-dasharray: 4, 4; }
 @keyframes pathPulse { 0%, 100% { stroke-opacity: 1; stroke-width: 3; } 50% { stroke-opacity: 0.5; stroke-width: 5; } }
@@ -79,9 +79,9 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .locations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; position: relative; z-index: 2; }
 
 .location-card { background: rgba(20, 20, 40, 0.88); border: 3px solid var(--gold); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.location-card:hover:not(.locked):not(.completed) { transform: translateY(-6px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5); border-color: var(--gold-light); }
+.location-card:hover:not(.locked):not(.leted) { transform: translateY(-6px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5); border-color: var(--gold-light); }
 .location-card.locked { opacity: 0.4; cursor: not-allowed; border-color: #555; filter: grayscale(0.7); }
-.location-card.completed { border-color: var(--green); background: rgba(0, 204, 102, 0.15); }
+.location-card.leted { border-color: var(--green); background: rgba(0, 204, 102, 0.15); }
 .location-card.current { border-color: #ff6b6b; animation: pulse-border 2s infinite; }
 .location-card.secret { border-color: var(--purple); background: linear-gradient(135deg, rgba(155, 89, 182, 0.2), rgba(20, 20, 40, 0.88)); box-shadow: 0 0 25px rgba(155, 89, 182, 0.5); }
 .location-card.secret::before { content: '✨ СЕКРЕТНАЯ'; position: absolute; top: 8px; right: -28px; background: var(--purple); color: white; padding: 2px 30px; font-size: 0.65em; font-family: 'Cinzel', serif; transform: rotate(45deg); letter-spacing: 1px; }
@@ -713,7 +713,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 
 <div class="screen" id="final-screen">
 <div class="screen-bg"></div>
-<h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
+<h1 class="final-title"> МАГИЧЕСКИЙ УСПЕХ! </h1>
 <div class="final-stats" id="final-stats"></div>
 <div class="final-artifacts" id="final-artifacts"></div>
 <div class="final-message">
@@ -730,7 +730,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <script>
 // ====== ДАННЫЕ ======
 const locationImages = { greatHall: 'большой зал.jpg', map: 'карта хогварца.jpg', library: 'библиотека.jpg', greenhouse: 'оранжерея.jpg', potions: 'класс зельеварения.jpg', astronomy: 'башня астрономии.jpg', predictions: 'комната предсказаний.jpg', forest: 'запретный лес.jpg', requirements: 'комната требований.jpg', basement: 'подвал.jpg', paradeHall: 'парадный зал.jpg', secretRoom: 'комната требований.jpg', quidditch: 'большой зал.jpg' };
-const itemImages = { map: 'карта хогварца.jpg', key: 'ключ.jpg', branch: 'ветка.jpg', invisibility: 'зелье невидимости.jpg', compass: 'звёздный компас.jpg', crystalBall: 'хрустальный шар.jpg', staff: 'волшебный посох.jpg', basementKey: 'ключ от подвала.jpg', stone: 'философский камень.jpg', star: 'новогодняя звезда.jpg', timeStone: 'камень времени.jpg', goldenSnitch: 'золотой снитч.jpg', luck: 'зелье удачи.jpg', cloak: 'мантия невидимка.jpg' };
+const itemImages = { map: 'карта хогварца.jpg', key: 'ключ.jpg', branch: 'ветка.jpg', invisibility: 'зелье невидимости.jpg', ass: 'звёздный компас.jpg', crystalBall: 'хрустальный шар.jpg', staff: 'волшебный посох.jpg', basementKey: 'ключ от подвала.jpg', stone: 'философский камень.jpg', star: 'новогодняя звезда.jpg', timeStone: 'камень времени.jpg', goldenSnitch: 'золотой снитч.jpg', luck: 'зелье удачи.jpg', cloak: 'мантия невидимка.jpg' };
 
 const locationIcons = {
 greatHall: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a0a" stroke="#d4af37" stroke-width="3"/><rect x="40" y="110" width="120" height="50" fill="#8b0000" opacity="0.7" rx="3"/><path d="M50,110 L50,80 L100,60 L150,80 L150,110" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="70" cy="95" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/></circle><circle cx="100" cy="85" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="130" cy="95" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.3s" repeatCount="indefinite"/></circle></svg>`,
@@ -772,7 +772,7 @@ const questData = [
 { id: 4, name: 'Башня астрономии', icon: locationIcons.astronomy, bgImage: locationImages.astronomy, scene: 'Профессор Синистра показывает задачи с формулами...', tasks: [
 { type: 'input', text: 'Формула $t_C = \\frac{5}{9}(t_F - 32)$. Сколько °C соответствует 5°F?', answer: '-15', hint: '$t_C = \\frac{5}{9}(5 - 32)$', dumbledore: '$t_C = \\frac{5}{9} \\cdot (-27) = -15$' },
 { type: 'input', text: 'Найдите значение: $$\\dfrac{16^4}{8^6}$$', answer: '0.25', hint: '$16 = 2^4$, $8 = 2^3$', dumbledore: '$\\frac{2^{16}}{2^{18}} = 2^{-2} = 0{,}25$', timer: 50 }
-], reward: { name: 'Звёздный компас', image: itemImages.compass } },
+], reward: { name: 'Звёздный компас', image: itemImages.ass } },
 { id: 5, name: 'Комната предсказаний', icon: locationIcons.predictions, bgImage: locationImages.predictions, scene: 'Хрустальный шар показывает будущее через прогрессии...', tasks: [
 { type: 'input', text: 'Автомобиль проехал 15 м за 1-ю сек, каждую следующую на 2 м меньше. Сколько метров за 5 сек?', answer: '55', hint: 'Арифметическая прогрессия: $a_1 = 15$, $d = -2$, $n = 5$. Формула суммы: $S_n = \\frac{2a_1 + d(n-1)}{2} \\cdot n$', dumbledore: '$S_5 = \\frac{2 \\cdot 15 + (-2) \\cdot 4}{2} \\cdot 5 = 55$ м' },
 { type: 'input', text: 'В амфитеатре 14 рядов. В первом 16 мест, в каждом следующем на 2 больше. Сколько всего мест?', answer: '406', hint: '$a_1 = 16$, $d = 2$, $n = 14$', dumbledore: '$S_{14} = 29 \\cdot 14 = 406$', timer: 55 }
@@ -796,11 +796,11 @@ const questData = [
 { id: 10, name: '🔮 Тайная комната', icon: locationIcons.secretRoom, bgImage: locationImages.secretRoom, scene: 'Ты нашёл скрытую комнату!', tasks: [
 { type: 'input', text: 'Найдите значение: $$\\dfrac{9}{5} \\cdot \\dfrac{2}{3}$$', answer: '1.2', hint: '$\\frac{9 \\cdot 2}{5 \\cdot 3} = \\frac{18}{15}$', dumbledore: '$\\frac{18}{15} = \\frac{6}{5} = 1{,}2$', timer: 45 },
 { type: 'input', text: 'Найдите значение: $$4{,}4 - 1{,}7$$', answer: '2.7', hint: 'Вычитание десятичных дробей', dumbledore: '$4{,}4 - 1{,}7 = 2{,}7$' }
-], reward: { name: 'Камень времени', image: itemImages.timeStone }, secret: true, unlockCondition: s => s.completedTasks >= 5 && s.score >= 500 },
+], reward: { name: 'Камень времени', image: itemImages.timeStone }, secret: true, unlockCondition: s => s.letedTasks >= 5 && s.score >= 500 },
 { id: 11, name: '🏆 Поле для квиддича', icon: locationIcons.quidditch, bgImage: locationImages.quidditch, scene: 'Ты поймал золотой снитч!', tasks: [
 { type: 'input', text: 'Поезд за 1-ю сек сдвинулся на 0,2 м, каждую следующую на 0,6 м больше. Сколько метров за 8 сек?', answer: '18.4', hint: '$a_1 = 0.2$, $d = 0.6$, $n = 8$', dumbledore: '$S_8 = 2.3 \\cdot 8 = 18.4$ м', timer: 50 },
 { type: 'input', text: 'На клетчатой бумаге изображён треугольник. Найдите площадь.<br><br>' + triangleGridSVG, answer: '18', hint: 'Формула площади треугольника: $S = \\frac{1}{2} \\cdot a \\cdot h$, где $a$ — основание, $h$ — высота. Посчитай по клеткам.', dumbledore: '$a = 4$, $h = 9$. $S = \\frac{1}{2} \\cdot 4 \\cdot 9 = 18$' }
-], reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch }, secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.completedTasks >= 8 }
+], reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch }, secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.letedTasks >= 8 }
 ];
 
 const hintQuestions = [
@@ -817,11 +817,11 @@ const potionRecipes = [
 ];
 
 const achievements = [
-{ id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено 1 задание', check: s => s.completedTasks >= 1 },
-{ id: 'quarter', name: 'Ученик', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.completedTasks >= 5 },
-{ id: 'halfway', name: 'Половина пути', icon: '⭐', desc: 'Пройдено 9 заданий', check: s => s.completedTasks >= 9 },
-{ id: 'wizard', name: 'Волшебник', icon: '🧙', desc: 'Все задания пройдены!', check: s => s.completedTasks >= 23 },
-{ id: 'no_hints', name: 'Самостоятельный', icon: '🎓', desc: 'Без подсказок Дамблдора', check: s => s.completedTasks >= 23 && s.dumbledoreHintsUsed === 0 },
+{ id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено 1 задание', check: s => s.letedTasks >= 1 },
+{ id: 'quarter', name: 'Ученик', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.letedTasks >= 5 },
+{ id: 'halfway', name: 'Половина пути', icon: '⭐', desc: 'Пройдено 9 заданий', check: s => s.letedTasks >= 9 },
+{ id: 'wizard', name: 'Волшебник', icon: '🧙', desc: 'Все задания пройдены!', check: s => s.letedTasks >= 23 },
+{ id: 'no_hints', name: 'Самостоятельный', icon: '🎓', desc: 'Без подсказок Дамблдора', check: s => s.letedTasks >= 23 && s.dumbledoreHintsUsed === 0 },
 { id: 'dumbledore_friend', name: 'Друг Дамблдора', icon: '🤝', desc: 'Все подсказки использованы', check: s => s.dumbledoreHintsUsed >= 3 },
 { id: 'quick_mind', name: 'Быстрый ум', icon: '⚡', desc: '3 правильных примера подряд', check: s => s.consecutiveHintCorrect >= 3 },
 { id: 'collector', name: 'Коллекционер', icon: '🎒', desc: 'Собрано 5 артефактов', check: s => s.inventory.length >= 5 },
@@ -833,7 +833,7 @@ const achievements = [
 
 let gameState = {
 currentLocationId: null, currentTaskIndex: 0, selectedChoice: null,
-completedLocations: [], completedTasks: 0, inventory: [], specialItems: [],
+letedLocations: [], letedTasks: 0, inventory: [], specialItems: [],
 dumbledoreHintsLeft: 3, dumbledoreHintsUsed: 0,
 unlockedLocations: [0], score: 0, hintsCorrect: 0, hintsWrong: 0,
 consecutiveHintCorrect: 0, unlockedAchievements: new Set(),
@@ -856,7 +856,7 @@ function loadProgress() {
             gameState = { ...gameState, ...parsed };
             gameState.unlockedAchievements = new Set(parsed.unlockedAchievements || []);
             gameState.unlockedLocations = parsed.unlockedLocations || [0];
-            gameState.completedLocations = parsed.completedLocations || [];
+            gameState.letedLocations = parsed.letedLocations || [];
             gameState.inventory = parsed.inventory || [];
             gameState.specialItems = parsed.specialItems || [];
         }
@@ -1300,12 +1300,12 @@ function getTotalTasks() {
 function updateStatusBar() {
     const currentLoc = gameState.currentLocationId !== null ? questData[gameState.currentLocationId] : null;
     document.getElementById('status-location').textContent = currentLoc ? currentLoc.name : '—';
-    document.getElementById('status-progress').textContent = gameState.completedTasks;
+    document.getElementById('status-progress').textContent = gameState.letedTasks;
     document.getElementById('status-total').textContent = getTotalTasks();
     document.getElementById('status-hints').textContent = gameState.dumbledoreHintsLeft;
     document.getElementById('dumbledore-count').textContent = gameState.dumbledoreHintsLeft;
     document.getElementById('score-value').textContent = gameState.score;
-    const progress = (gameState.completedTasks / getTotalTasks()) * 100;
+    const progress = (gameState.letedTasks / getTotalTasks()) * 100;
     document.getElementById('progress-bar-fill').style.width = progress + '%';
     if (gameState.dumbledoreHintsLeft <= 0) {
         document.getElementById('dumbledore-btn').disabled = true;
@@ -1314,7 +1314,7 @@ function updateStatusBar() {
 
 function updatePotionFloatBtn() {
     const potionFloatBtn = document.getElementById('potion-float-btn');
-    if (gameState.completedTasks >= 3) {
+    if (gameState.letedTasks >= 3) {
         potionFloatBtn.style.display = 'flex';
     } else {
         potionFloatBtn.style.display = 'none';
@@ -1329,14 +1329,14 @@ function renderMap() {
         card.className = 'location-card';
         const isUnlocked = gameState.unlockedLocations.includes(idx);
         const isCompleted = gameState.completedLocations.includes(idx);
-       const completedInLoc = loc.tasks.filter((, i) => gameState.completedLocations.includes(idx + '' + i)).length;
+        const completedInLoc = loc.tasks.filter((_, i) => gameState.completedLocations.includes(idx + '_' + i)).length;
         const isCurrent = !isCompleted && isUnlocked && idx === Math.min(...gameState.unlockedLocations.filter(i => !gameState.completedLocations.includes(i) && typeof i === 'number'));
         if (!isUnlocked) card.classList.add('locked');
         if (isCompleted) card.classList.add('completed');
         if (isCurrent) card.classList.add('current');
         if (loc.secret && isUnlocked) card.classList.add('secret');
         let statusText = '';
-        if (isCompleted) statusText = '';
+        if (isCompleted) statusText = '✅';
         else if (isUnlocked) statusText = loc.secret ? '✨' : '🔓';
         else statusText = '🔒';
         const progressText = isUnlocked && !isCompleted ? `${completedInLoc}/${loc.tasks.length}` : '';
@@ -1356,7 +1356,6 @@ ${!isUnlocked ? '<div class="lock-icon">🔒</div>' : ''}
     });
     setTimeout(drawMapPath, 100);
 }
-
 function drawMapPath() {
     const svg = document.getElementById('map-path-svg');
     svg.innerHTML = '';
