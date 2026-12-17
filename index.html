@@ -539,12 +539,11 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <div class="status-bar" id="status-bar" style="display: none;">
 <div>📍 <span id="status-location">—</span></div>
 <div>🎯 <span id="status-progress">0</span>/<span id="status-total">23</span></div>
-<div>🔮 <span id="status-hints">3</span></div>
 <div class="progress-bar-container">
 <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
 </div>
 <div class="score-display">⭐ <span id="score-value">0</span></div>
-<div class="secrets-info">🔮 <strong>Секреты:</strong><br>• 5 заданий + 500 очков<br>• 8 заданий без подсказок</div>
+<div class="secrets-info">🔮 <strong>Секреты:</strong><br>• 5 заданий + 500 очков<br>• 8 заданий без подсказок Дамблдора</div>
 </div>
 
 <div class="inventory" id="inventory" style="display: none;">
@@ -564,7 +563,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 </div>
 
 <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта</button>
-<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
+<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">Сброс</button>
 <button class="music-btn" id="music-btn" onclick="toggleMusic()" style="display: none;">🔊</button>
 
 <button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()" title="Сварить зелье">
@@ -1253,7 +1252,8 @@ function showHelpModal() {
 • 🧥 <strong>Мантия</strong> — пропуск задания<br>
 • ⏳ <strong>Камень</strong> — заморозка таймера<br>
 • 🍀 <strong>Феликс</strong> — +50 очков<br><br>
-<strong>🎓 Подсказка в зельеварении:</strong> после 5 неудачных попыток нужный ингредиент подсветится зелёным, и попытки станут безлимитными!<br><br>
+<strong>🎓 Подсказка в зельеварении:</strong> после 5 неудачных попыток нужный ингредиент подсветится зелёным, и попытки станут безлимитными!<br>
+При входе в мини-игру зелье выбирается рандомно<br><br>
 <span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий. Пройди ВСЕ локации для финала!
 `;
     document.getElementById('info-modal').classList.add('show');
@@ -1481,8 +1481,8 @@ function showCurrentTask() {
         
         if (isTaskCompleted) {
             if (gameState.currentTaskIndex < loc.tasks.length - 1) {
-                answerArea.innerHTML = '<p style="font-size: 1.1em; color: #00cc66; text-align: center; margin: 15px 0;">✅ Задание выполнено!</p>';
-                checkBtn.textContent = '➡️ Следующее задание';
+                answerArea.innerHTML = '<p style="font-size: 1.1em; color: #00cc66; text-align: center; margin: 15px 0;"> Задание выполнено!</p>';
+                checkBtn.textContent = ' Следующее задание';
                 checkBtn.style.display = 'inline-block';
                 checkBtn.onclick = () => nextTask();
             } else {
@@ -1664,10 +1664,10 @@ function completeCurrentTask() {
             if (allLocationsCompleted) setTimeout(showFinalScreen, 3000);
         } else {
             reward.innerHTML = `
-<div class="reward-title">✅ Готово!</div>
+<div class="reward-title"> Готово!</div>
 <div class="reward-text">Следующее задание...</div>
 <div class="reward-points">+${points} очков</div>
-<button class="btn" onclick="nextTask()" style="margin-top: 15px;">➡️ Далее</button>
+<button class="btn" onclick="nextTask()" style="margin-top: 15px;"> Далее</button>
 `;
             reward.classList.add('show');
             saveProgress();
@@ -1952,7 +1952,7 @@ function brewPotion() {
         gameState.potionsBrewed = (gameState.potionsBrewed || 0) + 1;
         const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
         document.getElementById('potion-result').innerHTML = `
-<p style="color: #00ff00; font-size: 1.2em; font-weight: bold;">✅ Зелье готово!</p>
+<p style="color: #00ff00; font-size: 1.2em; font-weight: bold;"> Зелье готово!</p>
 ${imageHTML}
 <p style="color: var(--gold); font-size: 1.05em;">${item.name}</p>
 <p style="color: var(--text-light); font-size: 0.9em;">${item.effect} (${item.count} шт.)</p>
