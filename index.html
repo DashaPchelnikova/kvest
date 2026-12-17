@@ -71,7 +71,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .map-container { position: relative; max-width: 1200px; margin: 0 auto; width: 100%; z-index: 2; }
 .map-path-svg { display: none; }
 .path-line { stroke: var(--gold); stroke-width: 3; fill: none; stroke-dasharray: 8, 6; opacity: 0.5; }
-.path-line.leted { stroke: var(--green); opacity: 0.8; stroke-dasharray: none; }
+.path-line.completed { stroke: var(--green); opacity: 0.8; stroke-dasharray: none; }
 .path-line.current { stroke: #ff6b6b; opacity: 1; stroke-dasharray: none; animation: pathPulse 1.5s infinite; }
 .path-line.secret { stroke: var(--purple); stroke-width: 4; opacity: 0.9; stroke-dasharray: 4, 4; }
 @keyframes pathPulse { 0%, 100% { stroke-opacity: 1; stroke-width: 3; } 50% { stroke-opacity: 0.5; stroke-width: 5; } }
@@ -79,9 +79,9 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .locations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; position: relative; z-index: 2; }
 
 .location-card { background: rgba(20, 20, 40, 0.88); border: 3px solid var(--gold); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.location-card:hover:not(.locked):not(.leted) { transform: translateY(-6px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5); border-color: var(--gold-light); }
+.location-card:hover:not(.locked):not(.completed) { transform: translateY(-6px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5); border-color: var(--gold-light); }
 .location-card.locked { opacity: 0.4; cursor: not-allowed; border-color: #555; filter: grayscale(0.7); }
-.location-card.leted { border-color: var(--green); background: rgba(0, 204, 102, 0.15); }
+.location-card.completed { border-color: var(--green); background: rgba(0, 204, 102, 0.15); }
 .location-card.current { border-color: #ff6b6b; animation: pulse-border 2s infinite; }
 .location-card.secret { border-color: var(--purple); background: linear-gradient(135deg, rgba(155, 89, 182, 0.2), rgba(20, 20, 40, 0.88)); box-shadow: 0 0 25px rgba(155, 89, 182, 0.5); }
 .location-card.secret::before { content: '✨ СЕКРЕТНАЯ'; position: absolute; top: 8px; right: -28px; background: var(--purple); color: white; padding: 2px 30px; font-size: 0.65em; font-family: 'Cinzel', serif; transform: rotate(45deg); letter-spacing: 1px; }
@@ -316,7 +316,6 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .potion-progress { margin-top: 10px; font-family: 'Cinzel', serif; color: var(--green); font-size: 1em; }
 .potion-attempts { margin-top: 6px; font-size: 0.85em; color: #a0a0a0; }
 
-/* ===== ИНВЕНТАРЬ (РАСТЁТ ВЛЕВО) ===== */
 .inventory {
     position: fixed;
     top: 15px;
@@ -327,96 +326,28 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
     padding: 10px 12px;
     z-index: 100;
     box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-    /* Фиксируем высоту — растём только в ширину (влево) */
     max-height: 140px;
-    /* Убираем ограничение ширины — блок будет расширяться влево */
     width: auto;
     max-width: calc(100vw - 30px);
-    /* Горизонтальная прокрутка если предметов очень много */
     overflow-x: auto;
     overflow-y: hidden;
-    /* Делает блок "правым" — растёт влево */
     display: flex;
     align-items: flex-start;
     gap: 15px;
 }
+.inventory::-webkit-scrollbar { height: 6px; }
+.inventory::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 3px; }
+.inventory::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+.inventory::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
-/* Стилизуем скроллбар */
-.inventory::-webkit-scrollbar {
-    height: 6px;
-}
-.inventory::-webkit-scrollbar-track {
-    background: rgba(0,0,0,0.3);
-    border-radius: 3px;
-}
-.inventory::-webkit-scrollbar-thumb {
-    background: var(--gold-dark);
-    border-radius: 3px;
-}
-.inventory::-webkit-scrollbar-thumb:hover {
-    background: var(--gold);
-}
-
-.inventory-title {
-    display: none; /* Прячем заголовок, чтобы не мешал */
-}
-
-.inventory-section {
-    margin-bottom: 0;
-    flex-shrink: 0;
-    min-width: 100px;
-}
-
-.inventory-section-title {
-    font-size: 0.75em;
-    color: #a0a0a0;
-    margin-bottom: 4px;
-    text-align: center;
-    font-style: italic;
-    white-space: nowrap;
-}
-
-.inventory-items {
-    display: grid;
-    /* 3 колонки по 36px = 108px в ширину на секцию */
-    grid-template-columns: repeat(3, 36px);
-    gap: 5px;
-    justify-content: center;
-    min-height: 40px;
-}
-
-/* Уменьшенные иконки предметов */
-.inventory-item {
-    width: 36px;
-    height: 36px;
-    background: rgba(212, 175, 55, 0.25);
-    border: 1px solid var(--gold);
-    border-radius: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: help;
-    position: relative;
-    transition: transform 0.2s;
-    overflow: hidden;
-}
-
-.inventory-item:hover {
-    transform: scale(1.25);
-    z-index: 102;
-}
-
-.inventory-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.inventory-item.special {
-    background: rgba(155, 89, 182, 0.3);
-    border-color: var(--purple);
-}
-
+.inventory-title { display: none; }
+.inventory-section { margin-bottom: 0; flex-shrink: 0; min-width: 100px; }
+.inventory-section-title { font-size: 0.75em; color: #a0a0a0; margin-bottom: 4px; text-align: center; font-style: italic; white-space: nowrap; }
+.inventory-items { display: grid; grid-template-columns: repeat(3, 36px); gap: 5px; justify-content: center; min-height: 40px; }
+.inventory-item { width: 36px; height: 36px; background: rgba(212, 175, 55, 0.25); border: 1px solid var(--gold); border-radius: 5px; display: flex; align-items: center; justify-content: center; cursor: help; position: relative; transition: transform 0.2s; overflow: hidden; }
+.inventory-item:hover { transform: scale(1.25); z-index: 102; }
+.inventory-item img { width: 100%; height: 100%; object-fit: cover; }
+.inventory-item.special { background: rgba(155, 89, 182, 0.3); border-color: var(--purple); }
 .inventory-item:hover::after {
     content: attr(data-name);
     position: absolute;
@@ -435,15 +366,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
     border: 1px solid var(--gold);
     pointer-events: none;
 }
-
-.inventory-empty {
-    color: #666;
-    font-size: 0.75em;
-    font-style: italic;
-    text-align: center;
-    width: 100%;
-    grid-column: 1 / -1;
-}
+.inventory-empty { color: #666; font-size: 0.75em; font-style: italic; text-align: center; width: 100%; grid-column: 1 / -1; }
 
 .potion-result-image { width: 80px; height: 80px; border-radius: 10px; border: 3px solid var(--gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); object-fit: cover; margin: 8px auto; display: block; }
 
@@ -539,6 +462,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <div class="status-bar" id="status-bar" style="display: none;">
 <div>📍 <span id="status-location">—</span></div>
 <div>🎯 <span id="status-progress">0</span>/<span id="status-total">23</span></div>
+<div>🔮 <span id="status-hints">3</span></div>
 <div class="progress-bar-container">
 <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
 </div>
@@ -563,7 +487,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 </div>
 
 <button class="back-btn" id="back-btn" style="display: none;" onclick="showMap()">← Карта</button>
-<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">Сброс</button>
+<button class="reset-btn" id="reset-btn" style="display: none;" onclick="resetProgress()">🔄 Сброс</button>
 <button class="music-btn" id="music-btn" onclick="toggleMusic()" style="display: none;">🔊</button>
 
 <button class="potion-float-btn" id="potion-float-btn" style="display: none;" onclick="openPotionGameFromMap()" title="Сварить зелье">
@@ -601,7 +525,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 Пройди через все локации замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
 🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре!<br><br>
 🧪 <strong>Мини-игра:</strong> собери ингредиенты для зелья и получи магические предметы!<br><br>
-<span class="signature">С верой в тебя,<br>Альбус Дамблдор </span>
+<span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
 </div>
 <button class="btn" onclick="startQuest()">🗺️ Начать</button>
 </div>
@@ -609,8 +533,8 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <div class="screen" id="map-screen">
 <div class="screen-bg"></div>
 <div class="map-header">
-<h2 class="map-title"> Карта Хогвартса</h2>
-
+<h2 class="map-title">🗺️ Карта Хогвартса</h2>
+<p class="map-subtitle">Выбери локацию и пройди все задания. Пройди ВСЕ локации для финала!</p>
 </div>
 <div class="map-container">
 <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
@@ -712,7 +636,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 
 <div class="screen" id="final-screen">
 <div class="screen-bg"></div>
-<h1 class="final-title"> МАГИЧЕСКИЙ УСПЕХ! </h1>
+<h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
 <div class="final-stats" id="final-stats"></div>
 <div class="final-artifacts" id="final-artifacts"></div>
 <div class="final-message">
@@ -723,13 +647,13 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <p>Желаю крутых оценок, верных друзей и никаких «хвостов». Помни: ты уже волшебник! 🦉</p>
 <p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
 </div>
-<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();"> Ещё раз</button>
+<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();">🔄 Ещё раз</button>
 </div>
 
 <script>
 // ====== ДАННЫЕ ======
 const locationImages = { greatHall: 'большой зал.jpg', map: 'карта хогварца.jpg', library: 'библиотека.jpg', greenhouse: 'оранжерея.jpg', potions: 'класс зельеварения.jpg', astronomy: 'башня астрономии.jpg', predictions: 'комната предсказаний.jpg', forest: 'запретный лес.jpg', requirements: 'комната требований.jpg', basement: 'подвал.jpg', paradeHall: 'парадный зал.jpg', secretRoom: 'комната требований.jpg', quidditch: 'большой зал.jpg' };
-const itemImages = { map: 'карта хогварца.jpg', key: 'ключ.jpg', branch: 'ветка.jpg', invisibility: 'зелье невидимости.jpg', ass: 'звёздный компас.jpg', crystalBall: 'хрустальный шар.jpg', staff: 'волшебный посох.jpg', basementKey: 'ключ от подвала.jpg', stone: 'философский камень.jpg', star: 'новогодняя звезда.jpg', timeStone: 'камень времени.jpg', goldenSnitch: 'золотой снитч.jpg', luck: 'зелье удачи.jpg', cloak: 'мантия невидимка.jpg' };
+const itemImages = { map: 'карта хогварца.jpg', key: 'ключ.jpg', branch: 'ветка.jpg', invisibility: 'зелье невидимости.jpg', compass: 'звёздный компас.jpg', crystalBall: 'хрустальный шар.jpg', staff: 'волшебный посох.jpg', basementKey: 'ключ от подвала.jpg', stone: 'философский камень.jpg', star: 'новогодняя звезда.jpg', timeStone: 'камень времени.jpg', goldenSnitch: 'золотой снитч.jpg', luck: 'зелье удачи.jpg', cloak: 'мантия невидимка.jpg' };
 
 const locationIcons = {
 greatHall: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="#1a0a0a" stroke="#d4af37" stroke-width="3"/><rect x="40" y="110" width="120" height="50" fill="#8b0000" opacity="0.7" rx="3"/><path d="M50,110 L50,80 L100,60 L150,80 L150,110" fill="none" stroke="#d4af37" stroke-width="2"/><circle cx="70" cy="95" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/></circle><circle cx="100" cy="85" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="130" cy="95" r="4" fill="#ffd700"><animate attributeName="opacity" values="1;0.3;1" dur="1.3s" repeatCount="indefinite"/></circle></svg>`,
@@ -771,7 +695,7 @@ const questData = [
 { id: 4, name: 'Башня астрономии', icon: locationIcons.astronomy, bgImage: locationImages.astronomy, scene: 'Профессор Синистра показывает задачи с формулами...', tasks: [
 { type: 'input', text: 'Формула $t_C = \\frac{5}{9}(t_F - 32)$. Сколько °C соответствует 5°F?', answer: '-15', hint: '$t_C = \\frac{5}{9}(5 - 32)$', dumbledore: '$t_C = \\frac{5}{9} \\cdot (-27) = -15$' },
 { type: 'input', text: 'Найдите значение: $$\\dfrac{16^4}{8^6}$$', answer: '0.25', hint: '$16 = 2^4$, $8 = 2^3$', dumbledore: '$\\frac{2^{16}}{2^{18}} = 2^{-2} = 0{,}25$', timer: 50 }
-], reward: { name: 'Звёздный компас', image: itemImages.ass } },
+], reward: { name: 'Звёздный компас', image: itemImages.compass } },
 { id: 5, name: 'Комната предсказаний', icon: locationIcons.predictions, bgImage: locationImages.predictions, scene: 'Хрустальный шар показывает будущее через прогрессии...', tasks: [
 { type: 'input', text: 'Автомобиль проехал 15 м за 1-ю сек, каждую следующую на 2 м меньше. Сколько метров за 5 сек?', answer: '55', hint: 'Арифметическая прогрессия: $a_1 = 15$, $d = -2$, $n = 5$. Формула суммы: $S_n = \\frac{2a_1 + d(n-1)}{2} \\cdot n$', dumbledore: '$S_5 = \\frac{2 \\cdot 15 + (-2) \\cdot 4}{2} \\cdot 5 = 55$ м' },
 { type: 'input', text: 'В амфитеатре 14 рядов. В первом 16 мест, в каждом следующем на 2 больше. Сколько всего мест?', answer: '406', hint: '$a_1 = 16$, $d = 2$, $n = 14$', dumbledore: '$S_{14} = 29 \\cdot 14 = 406$', timer: 55 }
@@ -795,11 +719,11 @@ const questData = [
 { id: 10, name: '🔮 Тайная комната', icon: locationIcons.secretRoom, bgImage: locationImages.secretRoom, scene: 'Ты нашёл скрытую комнату!', tasks: [
 { type: 'input', text: 'Найдите значение: $$\\dfrac{9}{5} \\cdot \\dfrac{2}{3}$$', answer: '1.2', hint: '$\\frac{9 \\cdot 2}{5 \\cdot 3} = \\frac{18}{15}$', dumbledore: '$\\frac{18}{15} = \\frac{6}{5} = 1{,}2$', timer: 45 },
 { type: 'input', text: 'Найдите значение: $$4{,}4 - 1{,}7$$', answer: '2.7', hint: 'Вычитание десятичных дробей', dumbledore: '$4{,}4 - 1{,}7 = 2{,}7$' }
-], reward: { name: 'Камень времени', image: itemImages.timeStone }, secret: true, unlockCondition: s => s.letedTasks >= 5 && s.score >= 500 },
+], reward: { name: 'Камень времени', image: itemImages.timeStone }, secret: true, unlockCondition: s => s.completedTasks >= 5 && s.score >= 500 },
 { id: 11, name: '🏆 Поле для квиддича', icon: locationIcons.quidditch, bgImage: locationImages.quidditch, scene: 'Ты поймал золотой снитч!', tasks: [
 { type: 'input', text: 'Поезд за 1-ю сек сдвинулся на 0,2 м, каждую следующую на 0,6 м больше. Сколько метров за 8 сек?', answer: '18.4', hint: '$a_1 = 0.2$, $d = 0.6$, $n = 8$', dumbledore: '$S_8 = 2.3 \\cdot 8 = 18.4$ м', timer: 50 },
 { type: 'input', text: 'На клетчатой бумаге изображён треугольник. Найдите площадь.<br><br>' + triangleGridSVG, answer: '18', hint: 'Формула площади треугольника: $S = \\frac{1}{2} \\cdot a \\cdot h$, где $a$ — основание, $h$ — высота. Посчитай по клеткам.', dumbledore: '$a = 4$, $h = 9$. $S = \\frac{1}{2} \\cdot 4 \\cdot 9 = 18$' }
-], reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch }, secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.letedTasks >= 8 }
+], reward: { name: 'Золотой снитч', image: itemImages.goldenSnitch }, secret: true, unlockCondition: s => s.dumbledoreHintsUsed === 0 && s.completedTasks >= 8 }
 ];
 
 const hintQuestions = [
@@ -816,11 +740,11 @@ const potionRecipes = [
 ];
 
 const achievements = [
-{ id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено 1 задание', check: s => s.letedTasks >= 1 },
-{ id: 'quarter', name: 'Ученик', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.letedTasks >= 5 },
-{ id: 'halfway', name: 'Половина пути', icon: '⭐', desc: 'Пройдено 9 заданий', check: s => s.letedTasks >= 9 },
-{ id: 'wizard', name: 'Волшебник', icon: '🧙', desc: 'Все задания пройдены!', check: s => s.letedTasks >= 23 },
-{ id: 'no_hints', name: 'Самостоятельный', icon: '🎓', desc: 'Без подсказок Дамблдора', check: s => s.letedTasks >= 23 && s.dumbledoreHintsUsed === 0 },
+{ id: 'first_step', name: 'Первые шаги', icon: '👣', desc: 'Пройдено 1 задание', check: s => s.completedTasks >= 1 },
+{ id: 'quarter', name: 'Ученик', icon: '🌟', desc: 'Пройдено 5 заданий', check: s => s.completedTasks >= 5 },
+{ id: 'halfway', name: 'Половина пути', icon: '⭐', desc: 'Пройдено 9 заданий', check: s => s.completedTasks >= 9 },
+{ id: 'wizard', name: 'Волшебник', icon: '🧙', desc: 'Все задания пройдены!', check: s => s.completedTasks >= 23 },
+{ id: 'no_hints', name: 'Самостоятельный', icon: '🎓', desc: 'Без подсказок Дамблдора', check: s => s.completedTasks >= 23 && s.dumbledoreHintsUsed === 0 },
 { id: 'dumbledore_friend', name: 'Друг Дамблдора', icon: '🤝', desc: 'Все подсказки использованы', check: s => s.dumbledoreHintsUsed >= 3 },
 { id: 'quick_mind', name: 'Быстрый ум', icon: '⚡', desc: '3 правильных примера подряд', check: s => s.consecutiveHintCorrect >= 3 },
 { id: 'collector', name: 'Коллекционер', icon: '🎒', desc: 'Собрано 5 артефактов', check: s => s.inventory.length >= 5 },
@@ -832,7 +756,7 @@ const achievements = [
 
 let gameState = {
 currentLocationId: null, currentTaskIndex: 0, selectedChoice: null,
-letedLocations: [], letedTasks: 0, inventory: [], specialItems: [],
+completedLocations: [], completedTasks: 0, inventory: [], specialItems: [],
 dumbledoreHintsLeft: 3, dumbledoreHintsUsed: 0,
 unlockedLocations: [0], score: 0, hintsCorrect: 0, hintsWrong: 0,
 consecutiveHintCorrect: 0, unlockedAchievements: new Set(),
@@ -855,7 +779,7 @@ function loadProgress() {
             gameState = { ...gameState, ...parsed };
             gameState.unlockedAchievements = new Set(parsed.unlockedAchievements || []);
             gameState.unlockedLocations = parsed.unlockedLocations || [0];
-            gameState.letedLocations = parsed.letedLocations || [];
+            gameState.completedLocations = parsed.completedLocations || [];
             gameState.inventory = parsed.inventory || [];
             gameState.specialItems = parsed.specialItems || [];
         }
@@ -917,47 +841,34 @@ let bgMusic = null;
 let musicMuted = false;
 
 function initBackgroundMusic() {
-    if (bgMusic) return; // Уже инициализирована
+    if (bgMusic) return;
     bgMusic = new Audio('21071.mp3');
     bgMusic.loop = true;
     bgMusic.volume = 0.35;
-    
     const savedMuted = localStorage.getItem('hogwarts_music_muted');
     if (savedMuted === 'true') {
         musicMuted = true;
         bgMusic.volume = 0;
     }
-    
     updateMusicButton();
-    
-    bgMusic.onerror = function() {
-        console.warn('Не удалось загрузить 21071.mp3');
-    };
+    bgMusic.onerror = function() { console.warn('Не удалось загрузить 21071.mp3'); };
 }
 
 function playBackgroundMusic() {
     initBackgroundMusic();
     if (!bgMusic) return;
-    
     const playPromise = bgMusic.play();
     if (playPromise !== undefined) {
-        playPromise.catch(error => {
-            console.warn('Браузер заблокировал автозапуск:', error);
-        });
+        playPromise.catch(error => { console.warn('Браузер заблокировал автозапуск:', error); });
     }
 }
 
 function toggleMusic() {
     initBackgroundMusic();
     if (!bgMusic) return;
-    
     musicMuted = !musicMuted;
     bgMusic.volume = musicMuted ? 0 : 0.35;
-    
-    if (!musicMuted && bgMusic.paused) {
-        bgMusic.play().catch(() => {});
-    }
-    
+    if (!musicMuted && bgMusic.paused) { bgMusic.play().catch(() => {}); }
     localStorage.setItem('hogwarts_music_muted', musicMuted);
     updateMusicButton();
 }
@@ -965,14 +876,8 @@ function toggleMusic() {
 function updateMusicButton() {
     const btn = document.getElementById('music-btn');
     if (!btn) return;
-    
-    if (musicMuted) {
-        btn.innerHTML = '🔇';
-        btn.classList.add('muted');
-    } else {
-        btn.innerHTML = '🔊';
-        btn.classList.remove('muted');
-    }
+    if (musicMuted) { btn.innerHTML = '🔇'; btn.classList.add('muted'); }
+    else { btn.innerHTML = '🔊'; btn.classList.remove('muted'); }
 }
 
 // ====== ЧАСТИЦЫ ======
@@ -1217,27 +1122,19 @@ function freezeTimer() {
 // ====== ОСНОВНАЯ ЛОГИКА ======
 function startQuest() {
     playClick();
-    
-    // Инициализируем и запускаем музыку
     initBackgroundMusic();
     playBackgroundMusic();
     document.getElementById('music-btn').style.display = 'flex';
-    
-    // Переключаем экраны
     document.getElementById('start-screen').classList.remove('active');
     document.getElementById('map-screen').classList.add('active');
-    
-    // Показываем UI элементы
     document.getElementById('inventory').style.display = 'block';
     document.getElementById('back-btn').style.display = 'block';
     document.getElementById('reset-btn').style.display = 'block';
     document.getElementById('status-bar').style.display = 'block';
-    
     checkSecretLocations();
     updateStatusBar();
     renderMap();
     updatePotionFloatBtn();
-    
     if (!gameState.helpShown) {
         showHelpModal();
     }
@@ -1252,8 +1149,7 @@ function showHelpModal() {
 • 🧥 <strong>Мантия</strong> — пропуск задания<br>
 • ⏳ <strong>Камень</strong> — заморозка таймера<br>
 • 🍀 <strong>Феликс</strong> — +50 очков<br><br>
-<strong>🎓 Подсказка в зельеварении:</strong> после 5 неудачных попыток нужный ингредиент подсветится зелёным, и попытки станут безлимитными!<br>
-При входе в мини-игру зелье выбирается рандомно<br><br>
+<strong>🎓 Подсказка в зельеварении:</strong> после 5 неудачных попыток нужный ингредиент подсветится зелёным, и попытки станут безлимитными!<br><br>
 <span class="secret-highlight">🔮 Тайные комнаты</span> открываются при выполнении условий. Пройди ВСЕ локации для финала!
 `;
     document.getElementById('info-modal').classList.add('show');
@@ -1300,12 +1196,12 @@ function getTotalTasks() {
 function updateStatusBar() {
     const currentLoc = gameState.currentLocationId !== null ? questData[gameState.currentLocationId] : null;
     document.getElementById('status-location').textContent = currentLoc ? currentLoc.name : '—';
-    document.getElementById('status-progress').textContent = gameState.letedTasks;
+    document.getElementById('status-progress').textContent = gameState.completedTasks;
     document.getElementById('status-total').textContent = getTotalTasks();
     document.getElementById('status-hints').textContent = gameState.dumbledoreHintsLeft;
     document.getElementById('dumbledore-count').textContent = gameState.dumbledoreHintsLeft;
     document.getElementById('score-value').textContent = gameState.score;
-    const progress = (gameState.letedTasks / getTotalTasks()) * 100;
+    const progress = (gameState.completedTasks / getTotalTasks()) * 100;
     document.getElementById('progress-bar-fill').style.width = progress + '%';
     if (gameState.dumbledoreHintsLeft <= 0) {
         document.getElementById('dumbledore-btn').disabled = true;
@@ -1314,7 +1210,7 @@ function updateStatusBar() {
 
 function updatePotionFloatBtn() {
     const potionFloatBtn = document.getElementById('potion-float-btn');
-    if (gameState.letedTasks >= 3) {
+    if (gameState.completedTasks >= 3) {
         potionFloatBtn.style.display = 'flex';
     } else {
         potionFloatBtn.style.display = 'none';
@@ -1356,6 +1252,7 @@ ${!isUnlocked ? '<div class="lock-icon">🔒</div>' : ''}
     });
     setTimeout(drawMapPath, 100);
 }
+
 function drawMapPath() {
     const svg = document.getElementById('map-path-svg');
     svg.innerHTML = '';
@@ -1481,8 +1378,8 @@ function showCurrentTask() {
         
         if (isTaskCompleted) {
             if (gameState.currentTaskIndex < loc.tasks.length - 1) {
-                answerArea.innerHTML = '<p style="font-size: 1.1em; color: #00cc66; text-align: center; margin: 15px 0;"> Задание выполнено!</p>';
-                checkBtn.textContent = ' Следующее задание';
+                answerArea.innerHTML = '<p style="font-size: 1.1em; color: #00cc66; text-align: center; margin: 15px 0;">✅ Задание выполнено!</p>';
+                checkBtn.textContent = '➡️ Следующее задание';
                 checkBtn.style.display = 'inline-block';
                 checkBtn.onclick = () => nextTask();
             } else {
@@ -1664,10 +1561,10 @@ function completeCurrentTask() {
             if (allLocationsCompleted) setTimeout(showFinalScreen, 3000);
         } else {
             reward.innerHTML = `
-<div class="reward-title"> Готово!</div>
+<div class="reward-title">✅ Готово!</div>
 <div class="reward-text">Следующее задание...</div>
 <div class="reward-points">+${points} очков</div>
-<button class="btn" onclick="nextTask()" style="margin-top: 15px;"> Далее</button>
+<button class="btn" onclick="nextTask()" style="margin-top: 15px;">➡️ Далее</button>
 `;
             reward.classList.add('show');
             saveProgress();
@@ -1952,7 +1849,7 @@ function brewPotion() {
         gameState.potionsBrewed = (gameState.potionsBrewed || 0) + 1;
         const imageHTML = item.image ? `<img class="potion-result-image" src="${item.image}" alt="${item.name}">` : `<div style="font-size: 3em;">${item.icon}</div>`;
         document.getElementById('potion-result').innerHTML = `
-<p style="color: #00ff00; font-size: 1.2em; font-weight: bold;"> Зелье готово!</p>
+<p style="color: #00ff00; font-size: 1.2em; font-weight: bold;">✅ Зелье готово!</p>
 ${imageHTML}
 <p style="color: var(--gold); font-size: 1.05em;">${item.name}</p>
 <p style="color: var(--text-light); font-size: 0.9em;">${item.effect} (${item.count} шт.)</p>
