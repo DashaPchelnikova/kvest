@@ -401,6 +401,13 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .final-artifact:nth-child(3) { animation-delay: 0.4s; }
 .final-artifact:nth-child(4) { animation-delay: 0.6s; }
 .final-artifact:nth-child(5) { animation-delay: 0.8s; }
+.final-artifact:nth-child(6) { animation-delay: 1s; } 
+.final-artifact:nth-child(7) { animation-delay: 1.2s; }
+.final-artifact:nth-child(8) { animation-delay: 1.4s; }
+.final-artifact:nth-child(9) { animation-delay: 1.6s; }
+.final-artifact:nth-child(10) { animation-delay: 1.8s; }
+.final-artifact:nth-child(11) { animation-delay: 2s; }  
+.final-artifact:nth-child(12) { animation-delay: 2.2s; } 
 
 .achievement-toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #3a1a0a, #1a0a00); border: 3px solid var(--gold-light); border-radius: 12px; padding: 12px 20px; z-index: 400; display: none; align-items: center; gap: 12px; box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); animation: toastSlide 0.5s; }
 .achievement-toast.show { display: flex; }
@@ -462,7 +469,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <div class="status-bar" id="status-bar" style="display: none;">
 <div>📍 <span id="status-location">—</span></div>
 <div>🎯 <span id="status-progress">0</span>/<span id="status-total">23</span></div>
-<div>🔮 <span id="status-hints">3</span></div>
+
 <div class="progress-bar-container">
 <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%"></div>
 </div>
@@ -525,7 +532,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 Пройди через все локации замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
 🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре!<br><br>
 🧪 <strong>Мини-игра:</strong> собери ингредиенты для зелья и получи магические предметы!<br><br>
-<span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
+<span class="signature">С верой в тебя,<br>Альбус Дамблдор </span>
 </div>
 <button class="btn" onclick="startQuest()">🗺️ Начать</button>
 </div>
@@ -636,7 +643,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 
 <div class="screen" id="final-screen">
 <div class="screen-bg"></div>
-<h1 class="final-title">🪄 МАГИЧЕСКИЙ УСПЕХ! 🪄</h1>
+<h1 class="final-title"> МАГИЧЕСКИЙ УСПЕХ! </h1>
 <div class="final-stats" id="final-stats"></div>
 <div class="final-artifacts" id="final-artifacts"></div>
 <div class="final-message">
@@ -1927,7 +1934,7 @@ function showFinalScreen() {
 <div class="final-stat"><div class="final-stat-value">${gameState.score}</div><div class="final-stat-label">⭐ Очков</div></div>
 <div class="final-stat"><div class="final-stat-value">${gameState.completedTasks}</div><div class="final-stat-label">🎯 Заданий</div></div>
 <div class="final-stat"><div class="final-stat-value">${gameState.speedBonuses}</div><div class="final-stat-label">⚡ Бонусов</div></div>
-<div class="final-stat"><div class="final-stat-value">${gameState.secretLocationsFound}</div><div class="final-stat-label">🔮 Секретов</div></div>
+<div class="final-stat"><div class="final-stat-value">${gameState.secretLocationsFound}</div><div class="final-stat-label">🔮 Подсказок</div></div>
 <div class="final-stat"><div class="final-stat-value">${gameState.potionsBrewed || 0}</div><div class="final-stat-label">🧪 Зелий</div></div>
 <div class="final-stat"><div class="final-stat-value">${gameState.unlockedAchievements.size}</div><div class="final-stat-label">🏆 Достижений</div></div>
 `;
