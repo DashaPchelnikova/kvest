@@ -316,17 +316,134 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .potion-progress { margin-top: 10px; font-family: 'Cinzel', serif; color: var(--green); font-size: 1em; }
 .potion-attempts { margin-top: 6px; font-size: 0.85em; color: #a0a0a0; }
 
-.inventory { position: fixed; top: 15px; right: 15px; background: rgba(10, 10, 30, 0.95); border: 2px solid var(--gold); border-radius: 10px; padding: 12px; z-index: 100; max-width: 240px; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
-.inventory-title { font-family: 'Cinzel', serif; font-size: 1em; margin-bottom: 8px; text-align: center; border-bottom: 1px solid var(--gold); padding-bottom: 6px; letter-spacing: 0.05em; color: var(--gold); }
-.inventory-section { margin-bottom: 8px; }
-.inventory-section-title { font-size: 0.8em; color: #a0a0a0; margin-bottom: 4px; text-align: center; font-style: italic; }
-.inventory-items { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; min-height: 40px; }
-.inventory-item { width: 48px; height: 48px; background: rgba(212, 175, 55, 0.25); border: 1px solid var(--gold); border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: help; position: relative; transition: transform 0.2s; overflow: hidden; }
-.inventory-item:hover { transform: scale(1.15); }
-.inventory-item img { width: 100%; height: 100%; object-fit: cover; }
-.inventory-item.special { background: rgba(155, 89, 182, 0.3); border-color: var(--purple); }
-.inventory-item:hover::after { content: attr(data-name); position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.95); padding: 4px 8px; border-radius: 5px; font-size: 0.7em; white-space: nowrap; z-index: 101; font-family: Georgia, serif; color: var(--text-light); border: 1px solid var(--gold); }
-.inventory-empty { color: #666; font-size: 0.85em; font-style: italic; text-align: center; width: 100%; }
+/* ===== ИНВЕНТАРЬ (РАСТЁТ ВЛЕВО) ===== */
+.inventory {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background: rgba(10, 10, 30, 0.95);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 10px 12px;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    /* Фиксируем высоту — растём только в ширину (влево) */
+    max-height: 140px;
+    /* Убираем ограничение ширины — блок будет расширяться влево */
+    width: auto;
+    max-width: calc(100vw - 30px);
+    /* Горизонтальная прокрутка если предметов очень много */
+    overflow-x: auto;
+    overflow-y: hidden;
+    /* Делает блок "правым" — растёт влево */
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+/* Стилизуем скроллбар */
+.inventory::-webkit-scrollbar {
+    height: 6px;
+}
+.inventory::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.3);
+    border-radius: 3px;
+}
+.inventory::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border-radius: 3px;
+}
+.inventory::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+.inventory-title {
+    display: none; /* Прячем заголовок, чтобы не мешал */
+}
+
+.inventory-section {
+    margin-bottom: 0;
+    flex-shrink: 0;
+    min-width: 100px;
+}
+
+.inventory-section-title {
+    font-size: 0.75em;
+    color: #a0a0a0;
+    margin-bottom: 4px;
+    text-align: center;
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.inventory-items {
+    display: grid;
+    /* 3 колонки по 36px = 108px в ширину на секцию */
+    grid-template-columns: repeat(3, 36px);
+    gap: 5px;
+    justify-content: center;
+    min-height: 40px;
+}
+
+/* Уменьшенные иконки предметов */
+.inventory-item {
+    width: 36px;
+    height: 36px;
+    background: rgba(212, 175, 55, 0.25);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    position: relative;
+    transition: transform 0.2s;
+    overflow: hidden;
+}
+
+.inventory-item:hover {
+    transform: scale(1.25);
+    z-index: 102;
+}
+
+.inventory-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.inventory-item.special {
+    background: rgba(155, 89, 182, 0.3);
+    border-color: var(--purple);
+}
+
+.inventory-item:hover::after {
+    content: attr(data-name);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 6px;
+    background: rgba(0, 0, 0, 0.95);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.7em;
+    white-space: nowrap;
+    z-index: 101;
+    font-family: Georgia, serif;
+    color: var(--text-light);
+    border: 1px solid var(--gold);
+    pointer-events: none;
+}
+
+.inventory-empty {
+    color: #666;
+    font-size: 0.75em;
+    font-style: italic;
+    text-align: center;
+    width: 100%;
+    grid-column: 1 / -1;
+}
 
 .potion-result-image { width: 80px; height: 80px; border-radius: 10px; border: 3px solid var(--gold); box-shadow: 0 0 20px rgba(212, 175, 55, 0.6); object-fit: cover; margin: 8px auto; display: block; }
 
@@ -485,7 +602,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 Пройди через все локации замка, решая магические задачи — и верни артефакты до боя курантов!<br><br>
 🔮 <strong>Тайные комнаты</strong> откроются при выполнении особых условий — следи за подсказками в статус-баре!<br><br>
 🧪 <strong>Мини-игра:</strong> собери ингредиенты для зелья и получи магические предметы!<br><br>
-<span class="signature">С верой в тебя,<br>Альбус Дамблдор 🧙‍♂️</span>
+<span class="signature">С верой в тебя,<br>Альбус Дамблдор </span>
 </div>
 <button class="btn" onclick="startQuest()">🗺️ Начать</button>
 </div>
@@ -493,8 +610,8 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <div class="screen" id="map-screen">
 <div class="screen-bg"></div>
 <div class="map-header">
-<h2 class="map-title">🗺️ Карта Хогвартса</h2>
-<p class="map-subtitle">Выбери локацию и пройди все задания. Пройди ВСЕ локации для финала!</p>
+<h2 class="map-title"> Карта Хогвартса</h2>
+
 </div>
 <div class="map-container">
 <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 1300 800" preserveAspectRatio="none"></svg>
@@ -607,7 +724,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 <p>Желаю крутых оценок, верных друзей и никаких «хвостов». Помни: ты уже волшебник! 🦉</p>
 <p><em>С верой в твой успех!<br>Твой репетитор 🏆</em></p>
 </div>
-<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();">🔄 Ещё раз</button>
+<button class="btn" onclick="localStorage.removeItem('hogwarts_quest_v9'); location.reload();"> Ещё раз</button>
 </div>
 
 <script>
@@ -708,7 +825,7 @@ const achievements = [
 { id: 'dumbledore_friend', name: 'Друг Дамблдора', icon: '🤝', desc: 'Все подсказки использованы', check: s => s.dumbledoreHintsUsed >= 3 },
 { id: 'quick_mind', name: 'Быстрый ум', icon: '⚡', desc: '3 правильных примера подряд', check: s => s.consecutiveHintCorrect >= 3 },
 { id: 'collector', name: 'Коллекционер', icon: '🎒', desc: 'Собрано 5 артефактов', check: s => s.inventory.length >= 5 },
-{ id: 'master', name: 'Мастер', icon: '👑', desc: 'Все артефакты собраны', check: s => s.inventory.length >= 11 },
+{ id: 'master', name: 'Мастер', icon: '👑', desc: 'Все артефакты собраны', check: s => s.inventory.length >= 12 },
 { id: 'speed_demon', name: 'Демон скорости', icon: '💨', desc: 'Бонус за скорость', check: s => s.speedBonuses >= 1 },
 { id: 'secret_finder', name: 'Искатель секретов', icon: '🔮', desc: 'Найдена секретная локация', check: s => s.secretLocationsFound >= 1 },
 { id: 'alchemist', name: 'Алхимик', icon: '⚗️', desc: 'Сварено 3 зелья', check: s => s.potionsBrewed >= 3 }
@@ -1212,14 +1329,14 @@ function renderMap() {
         card.className = 'location-card';
         const isUnlocked = gameState.unlockedLocations.includes(idx);
         const isCompleted = gameState.completedLocations.includes(idx);
-        const completedInLoc = loc.tasks.filter((_, i) => gameState.completedLocations.includes(idx + '_' + i)).length;
+       const completedInLoc = loc.tasks.filter((, i) => gameState.completedLocations.includes(idx + '' + i)).length;
         const isCurrent = !isCompleted && isUnlocked && idx === Math.min(...gameState.unlockedLocations.filter(i => !gameState.completedLocations.includes(i) && typeof i === 'number'));
         if (!isUnlocked) card.classList.add('locked');
         if (isCompleted) card.classList.add('completed');
         if (isCurrent) card.classList.add('current');
         if (loc.secret && isUnlocked) card.classList.add('secret');
         let statusText = '';
-        if (isCompleted) statusText = '✅';
+        if (isCompleted) statusText = '';
         else if (isUnlocked) statusText = loc.secret ? '✨' : '🔓';
         else statusText = '🔒';
         const progressText = isUnlocked && !isCompleted ? `${completedInLoc}/${loc.tasks.length}` : '';
