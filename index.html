@@ -326,7 +326,7 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
     padding: 10px 12px;
     z-index: 100;
     box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-    max-height: 200px;
+    max-height: 300px;
     width: auto;
     max-width: calc(100vw - 30px);
     overflow-x: auto;
@@ -343,8 +343,8 @@ body { font-family: Georgia, serif; background: linear-gradient(135deg, var(--bg
 .inventory-title { display: none; }
 .inventory-section { margin-bottom: 0; flex-shrink: 0; min-width: 100px; }
 .inventory-section-title { font-size: 0.75em; color: #a0a0a0; margin-bottom: 4px; text-align: center; font-style: italic; white-space: nowrap; }
-.inventory-items { display: grid; grid-template-columns: repeat(4, 36px); gap: 5px; justify-content: center; min-height: 40px; }
-.inventory-item { width: 36px; height: 36px; background: rgba(212, 175, 55, 0.25); border: 1px solid var(--gold); border-radius: 5px; display: flex; align-items: center; justify-content: center; cursor: help; position: relative; transition: transform 0.2s; overflow: hidden; }
+.inventory-items { display: grid; grid-template-columns: repeat(4, 40px); gap: 5px; justify-content: center; min-height: 44px; }
+.inventory-item { width: 40px; height: 40px; background: rgba(212, 175, 55, 0.25); border: 1px solid var(--gold); border-radius: 5px; display: flex; align-items: center; justify-content: center; cursor: help; position: relative; transition: transform 0.2s; overflow: hidden; }
 .inventory-item:hover { transform: scale(1.25); z-index: 102; }
 .inventory-item img { width: 100%; height: 100%; object-fit: cover; }
 .inventory-item.special { background: rgba(155, 89, 182, 0.3); border-color: var(--purple); }
